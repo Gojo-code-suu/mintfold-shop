@@ -87,10 +87,6 @@ function pick(p) {
 $('#picks').onclick = e => { const p = picks.find(p => p.id === e.target.dataset.id); if (p) { change('picking', () => pick(p)); count('sample/' + p.id) } }
 pick(picks[0])
 
-// The big sentence lights up word by word as it scrolls into view.
-const read = $('.read')
-read.innerHTML = read.textContent.split(' ').map((w, i, all) => `<span style="--at:${(i / all.length).toFixed(3)}">${w}</span>`).join(' ')
-
 // Links such as index.html#business open the planners with that group chosen, and #saved shows the saved ones.
 // Short links such as index.html#habits go to that planner's page.
 function route() {
@@ -109,24 +105,94 @@ const cta = new IntersectionObserver(list => {
   list.forEach(x => x.isIntersecting ? shown.add(x.target) : shown.delete(x.target))
   $('.stick').classList.toggle('on', !shown.size)
 })
-document.querySelectorAll('.hero, #planners, footer').forEach(s => cta.observe(s))
+document.querySelectorAll('.showroom, #planners, footer').forEach(s => cta.observe(s))
 
-// The live 3D laptop is a big file, so it comes last, and only where a graphics chip can draw it.
-// Everyone sees the still picture first, and it stays if any of this fails.
-function strongEnough() {
-  const net = navigator.connection
-  if (calm.matches || net?.saveData || /2g|3g/.test(net?.effectiveType) || navigator.deviceMemory < 4) return false
-  const gl = document.createElement('canvas').getContext('webgl2')
-  if (!gl) return false
-  const info = gl.getExtension('WEBGL_debug_renderer_info'), chip = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : ''
-  gl.getExtension('WEBGL_lose_context')?.loseContext()
-  return !/swiftshader|llvmpipe|software|basic render/i.test(chip)
+// Keep the product grid and shop usable without motion or accelerated graphics.
+function setupShowroom() {
+  const reel = $('.showroom')
+  const stage = reel.querySelector('.showframe')
+  const machine = reel.querySelector('.machine')
+  const shadow = reel.querySelector('.floor-shadow')
+  const lid = reel.querySelector('.display-lid')
+  const progress = reel.querySelector('.scene-progress')
+  const titles = [...reel.querySelector('.chapter-title').children]
+  const captions = [...reel.querySelector('.captions').children]
+  const screens = [...reel.querySelectorAll('.display-glass picture')]
+  const nav = reel.querySelector('.scene-nav')
+  const next = nav.querySelector('.scene-next')
+  const number = nav.querySelector('.scene-num')
+  const dots = [...nav.querySelectorAll('.scene-dots button')]
+  const phone = matchMedia('(max-width:740px) and (orientation:portrait)')
+  const keys = reel.querySelector('.keyboard')
+  for (let k=0; k<79; k++) keys.append(document.createElement('i'))
+  let step=-1, frame=0, x=0, y=0, aimX=0, aimY=0
+  const clamp = n => Math.min(1,Math.max(0,n))
+  const smooth = n => n*n*(3-2*n)
+  const range = () => Math.max(1,reel.offsetHeight-stage.offsetHeight)
+  function jump(i) {
+    const top = reel.getBoundingClientRect().top + scrollY + range()*i/3
+    if (glide && !calm.matches) glide.scrollTo(top,{duration:.85})
+    else window.scrollTo({top,behavior:calm.matches?'instant':'smooth'})
+  }
+  dots.forEach((dot,i)=>dot.onclick=()=>jump(i))
+  next.onclick=()=>{
+    if(step<3) jump(step+1)
+    else reel.querySelector('.caption:last-child a').click()
+  }
+  function drawScene() {
+    frame=0
+    const rect = reel.getBoundingClientRect()
+    if (rect.bottom < 0 && !calm.matches) return
+    const p = calm.matches ? 0 : 3*clamp(-rect.top/range())
+    const i=Math.min(2,Math.floor(p)), t=smooth(clamp((p-i-.12)/.76))
+    const blend = a=>a[i]+(a[i+1]-a[i])*t
+    const current=i+(t>=.5?1:0)
+    const lift=Math.sin(t*Math.PI)
+    if(step!==current) {
+      step=current
+      stage.dataset.step=String(step)
+      titles.forEach((el,k)=>el.hidden=k!==step)
+      captions.forEach((el,k)=>el.hidden=k!==step)
+      dots.forEach((el,k)=>el.setAttribute('aria-pressed',String(step===k)))
+      number.textContent='0'+(step+1)+' / 04'
+      next.textContent=step===3?'See all planners ↓':'Scroll to explore ↓'
+    }
+    const fade = Math.min(1,.27+Math.abs(2*t-1)*1.6)
+    titles[step].style.opacity=String(fade)
+    captions[step].style.opacity=String(fade)
+    screens[1].style.opacity=String(blend([0,1,0,0]))
+    screens[2].style.opacity=String(blend([0,0,1,0]))
+    stage.style.setProperty('--blue',blend([0,1,1,0]))
+    stage.style.setProperty('--orange',blend([0,0,1,1]))
+    progress.style.transform='scaleX('+p/3+')'
+    x+=(aimX-x)*.13
+    y+=(aimY-y)*.13
+    const shift=phone.matches?0:blend([0,19,-19,0])
+    const turn=blend([-12,-23,23,1])*(phone.matches ? .62 : 1)
+    const size=phone.matches?1:blend([1,.88,.88,1])
+    machine.style.transform='translate(-50%,-50%) translate3d('+shift+'vw,0,'+(-lift*85)+'px) rotateX('+(-5+y-5*lift)+'deg) rotateY('+(turn+x)+'deg) rotateZ('+blend([-3,3,-3,0])+'deg) scale('+size+')'
+    lid.style.transform='rotateX('+(lift*19)+'deg)'
+    shadow.style.transform='translateX(-50%) translateX('+shift+'vw) scale('+(size-.2*lift)+')'
+    if(Math.abs(aimX-x)+Math.abs(aimY-y)>.02) schedule()
+  }
+  function schedule(){if(!frame) frame=requestAnimationFrame(drawScene)}
+  function mode(){
+    reel.classList.toggle('animating',!calm.matches)
+    nav.hidden=calm.matches
+    aimX=aimY=x=y=0
+    schedule()
+  }
+  stage.addEventListener('pointermove',e=>{
+    if(calm.matches || e.pointerType!=='mouse') return
+    aimX=(e.clientX/innerWidth-.5)*10
+    aimY=(e.clientY/innerHeight-.5)*5
+    schedule()
+  },{passive:true})
+  stage.addEventListener('pointerleave',()=>{aimX=aimY=0;schedule()})
+  addEventListener('scroll',schedule,{passive:true})
+  addEventListener('resize',schedule)
+  addEventListener('pageshow',schedule)
+  calm.addEventListener('change',mode)
+  mode()
 }
-const addLaptop = () => {
-  if (!strongEnough()) return
-  const s = document.createElement('script')
-  s.src = 'laptop.js'
-  document.body.append(s)
-}
-const idle = window.requestIdleCallback || (go => setTimeout(go, 200))
-if (document.readyState === 'complete') idle(addLaptop); else addEventListener('load', () => idle(addLaptop))
+setupShowroom()

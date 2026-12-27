@@ -2,7 +2,7 @@
 
 Read this before you change anything. Update it in the same commit as every change.
 
-**Last updated:** 27 December 2026, 01:33 UK time, by Claude
+**Last updated:** 27 December 2026, 01:49 UK time, by ChatGPT
 
 ## Now
 
@@ -17,6 +17,7 @@ Read this before you change anything. Update it in the same commit as every chan
 
 | When (UK) | Who | What |
 | --- | --- | --- |
+| 27 Dec 2026, 01:49 | ChatGPT | Owner approved the 3D preview for GitHub Pages. Replaced the homepage hero and budget intro in index.html with a scroll-driven CSS laptop, real planner images, four scenes and tap controls. Motion and navigation live in home.js and showroom.css. The previous WebGL loader is retired. choices.js only prompts when a counter is configured. Catalogue, Payhip, noindex and domain unchanged. Recovery point 9a7bff3. |
 | 27 Dec 2026, 01:33 | Claude | The preview is on. Tested at its real address in Chromium at 1440 and 390 wide: all 14 pages, the page not found page, https, and the Habit Tracker's Buy button up to the checkout. No payment was made. |
 | 27 Dec 2026, 01:28 | Claude | Set up the GitHub Pages preview. The page not found page now works at that address. |
 | 27 Dec 2026, 01:21 | Claude | Added this file and `AGENTS.md`. The site's pages didn't change. |
@@ -27,7 +28,7 @@ The 01:15 changes were tested in Chromium at phone, tablet and desktop sizes. Th
 
 ## Next
 
-1. The owner says what they like or dislike about the look. Make those changes first.
+1. Pull main before editing. The PC folder and its two parent logs were read-only for ChatGPT. Record this entry in both after syncing. Check the latest GitHub Pages preview on a physical phone and Safari. Keep the shop build script's generated blocks intact.
 2. Before launch, the owner fills in the seller details (`TRADER` in `mintfold-shop-build.js`).
 3. Launching at mintfoldnorth.co.uk needs the owner's clear yes. The steps are in `README.txt`.
 

@@ -26,7 +26,7 @@ function choose(answer) {
 }
 
 // The first question. Accept and Reject are the same size and one press each.
-if ($('meta[name=ask-about-visits]') && store.get('visits', null) === null && !navigator.globalPrivacyControl) {
+if (counter && $('meta[name=ask-about-visits]') && store.get('visits', null) === null && !navigator.globalPrivacyControl) {
   const ask = document.createElement('section')
   ask.className = 'ask-visits'; ask.setAttribute('aria-label', 'Cookie and visit choices')
   ask.innerHTML = `<h2>May we count visits?</h2>
