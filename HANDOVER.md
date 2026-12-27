@@ -2,7 +2,7 @@
 
 Read this before you change anything. Update it in the same commit as every change.
 
-**Last updated:** 27 December 2026, 01:28 UK time, by Claude
+**Last updated:** 27 December 2026, 01:33 UK time, by Claude
 
 ## Now
 
@@ -17,6 +17,7 @@ Read this before you change anything. Update it in the same commit as every chan
 
 | When (UK) | Who | What |
 | --- | --- | --- |
+| 27 Dec 2026, 01:33 | Claude | The preview is on. Tested at its real address in Chromium at 1440 and 390 wide: all 14 pages, the page not found page, https, and the Habit Tracker's Buy button up to the checkout. No payment was made. |
 | 27 Dec 2026, 01:28 | Claude | Set up the GitHub Pages preview. The page not found page now works at that address. |
 | 27 Dec 2026, 01:21 | Claude | Added this file and `AGENTS.md`. The site's pages didn't change. |
 | 27 Dec 2026, 01:15 | Claude | Commit 3fa92c1. Each planner card has its own colour, phones show two planners per row after the first, the menu bar is solid, and the How it works steps have pictures. |
