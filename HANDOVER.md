@@ -2,7 +2,7 @@
 
 Read this before you change anything. Update it in the same commit as every change.
 
-**Last updated:** 27 December 2026, 02:06 UK time, by ChatGPT
+**Last updated:** 27 December 2026, 02:07 UK time, by ChatGPT
 
 ## Now
 
@@ -17,6 +17,7 @@ Read this before you change anything. Update it in the same commit as every chan
 
 | When (UK) | Who | What |
 | --- | --- | --- |
+| 27 Dec 2026, 02:07 | ChatGPT | Tested eda6ec3 on Pages. Drag rotated the laptop and returned it to its initial angle without vertical page movement or logged errors. Intro, drag, return and reduced motion passed simulated phone and desktop logic checks. A 360×800 capture showed a diagonal seam. Lifted the display 1px above the bezel and refreshed the CSS version. Physical phone and Safari still untested. |
 | 27 Dec 2026, 02:06 | ChatGPT | Added one 2.4s opening turn after the Habit Tracker image loads, horizontal pointer drag with eased return, and clearer Spin 360° replay. Native vertical scrolling, pinch zoom and reduced motion preserved. Refined phone headline, copy, buttons, progress controls and spacing. Changed home.js, index.html and showroom.css. Owner asked to leave the photos alone. Catalogue, checkout and domain unchanged. Previous revision 0285ead. The two local logs remain outside this session's writable folder. |
 | 27 Dec 2026, 02:04 | ChatGPT | Owner requested spin, phone polish and new product photography on the Pages preview. Added a scroll-driven turn into Budget, a 360° replay button, metallic lid with brand mark, phone typography and controls in index.html, home.js and showroom.css. The 11 catalogue tiles use AI-generated lifestyle imagery from img/collection-studio.jpg (~441 KB) behind existing product previews. ID-based positioning keeps images matched when filtering. No paid downloads, checkout URLs, analytics or domain settings changed. Previous version e634cd9. Checked Pages 0331aea at 1280×720: rear logo, direct 360° replay returning in place, A–Z sort and all 11 ID/photo positions, 11 Payhip links, no logged errors. Reviewed 375×812 mobile homepage capture. No real device or transaction test. Pull main before editing and mirror these notes into both local logs when writable. |
 | 27 Dec 2026, 01:52 | ChatGPT | GitHub Pages rendered the new design. Found inherited picture display and nested scrolling issues at 1280×720. Set picture to block, clipped the stage, loosened heading spacing and adjusted short landscape layouts. All 11 checkout URLs preserved. Verified 56945d8 on Pages: all four scenes at 1280×720, correct laptop screens, catalogue jump, 11 buy links, no browser errors. Visually checked the opening scene at 320×568 and 390×844 via mobile captures. Physical touch, Safari and payments untested. No domain or Payhip changes. |

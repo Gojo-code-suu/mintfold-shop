@@ -223,3 +223,7 @@
  .scene-nav .scene-next{display:none}
  .scene-nav{grid-template-columns:auto 1fr}
 }
+
+/* Keep the screen and camera above the coplanar bezel on mobile GPUs. */
+.display-glass{transform:translateZ(1px)}
+.display-lid:after{transform:translateZ(1px)}
