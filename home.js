@@ -128,9 +128,28 @@ function setupShowroom() {
   let step=-1, frame=0, x=0, y=0, aimX=0, aimY=0
   const clamp = n => Math.min(1,Math.max(0,n))
   const smooth = n => n*n*(3-2*n)
-  const range = () => Math.max(1,reel.offsetHeight-stage.offsetHeight)
+  const blue = reel.querySelector('.aura'), orange = reel.querySelector('.sunset')
+  const widePhone = matchMedia('(orientation:landscape) and (max-height:430px)')
+  let topY=0, travel=1, bottomY=0, width=1, dirty=true, visible=false
+  let position=null, lastTime=0, lastPaint=-1
+  // Batch reads on resize. A moving laptop does not change its layout width.
+  function measure(){
+    topY = reel.getBoundingClientRect().top + scrollY
+    const height = reel.offsetHeight
+    travel = Math.max(1,height-stage.offsetHeight)
+    bottomY = topY+height
+    width = machine.offsetWidth
+    dirty=false
+    lastPaint=-1
+  }
+  function resize(){dirty=true; schedule()}
+  if('ResizeObserver' in window){
+    const observer=new ResizeObserver(resize)
+    for(const el of [machine,stage,reel]) observer.observe(el)
+  }
   function jump(i) {
-    const top = reel.getBoundingClientRect().top + scrollY + range()*i/3
+    if(dirty) measure()
+    const top = topY + travel*i/3
     if (glide && !calm.matches) glide.scrollTo(top,{duration:1.25})
     else window.scrollTo({top,behavior:calm.matches?'instant':'smooth'})
   }
@@ -143,18 +162,19 @@ function setupShowroom() {
   // Vertical gestures stay native, including on touchscreens.
   const replay = nav.querySelector('.turn-button')
   let motion = null, drag = null, degrees = 0, introPending = true
-  function animateTo(to, duration, intro=false) {
-    motion = {from:degrees, to, duration, intro, start:performance.now(), top:scrollY}
+  function animateTo(to, duration) {
+    motion = {from:degrees, to, duration, start:performance.now(), top:scrollY}
     schedule()
   }
   function settle() {
     const target = Math.round(degrees/360)*360
     animateTo(target, 420+Math.abs(target-degrees)*2.6)
+    motion.settling=true
   }
   function spinOnce(intro=false) {
-    if(calm.matches || drag) return
+    if(calm.matches || drag || (motion && !motion.settling)) return
     introPending=false
-    animateTo((Math.floor((degrees+25)/360)+1)*360, intro?3600:2700, intro)
+    animateTo((Math.floor((degrees+25)/360)+1)*360, intro?3600:2700)
   }
   replay.onclick=()=>spinOnce()
   const firstScreen = screens[0].querySelector('img')
@@ -166,7 +186,7 @@ function setupShowroom() {
   machine.addEventListener('pointerdown',e=>{
     if(calm.matches || !e.isPrimary || e.button!==0) return
     introPending=false
-    drag={id:e.pointerId, x:e.clientX, from:degrees, width:machine.offsetWidth}
+    drag={id:e.pointerId, x:e.clientX, from:degrees, width}
     machine.setPointerCapture(e.pointerId)
     motion=null
     aimX=aimY=0
@@ -182,18 +202,30 @@ function setupShowroom() {
     settle()
   }
   for(const event of ['pointercancel','pointerup','lostpointercapture']) machine.addEventListener(event,release)
-  function drawScene() {
+  function drawScene(now=performance.now()) {
     frame=0
-    const rect = reel.getBoundingClientRect()
-    if(rect.bottom<0 && !calm.matches){motion=null;degrees=0;return}
-    if(motion && Math.abs(scrollY-motion.top)>5 && motion.intro) settle()
+    if(dirty) measure()
+    const offset=scrollY
+    const onStage=offset<bottomY
+    if(onStage!==visible){visible=onStage;reel.classList.toggle('in-view',visible)}
+    if(!visible){motion=null;degrees=0;position=null;lastTime=0;return}
+    const dt=lastTime ? Math.min(48, Math.max(1,now-lastTime)) : 16.67
+    lastTime=now
+    const target=calm.matches ? 0 : 3*clamp((offset-topY)/travel)
+    // Touch scroll can arrive in uneven bursts. Smooth the model, never the page.
+    if(position===null || glide || calm.matches || Math.abs(target-position)>.85) position=target
+    else position+=(target-position)*(1-Math.exp(-dt/52))
+    if(Math.abs(target-position)<.0006) position=target
+    if(motion && Math.abs(offset-motion.top)>6 && !motion.settling){
+      settle()
+    }
     if(motion){
       const time=clamp((performance.now()-motion.start)/motion.duration)
       degrees=motion.from+(motion.to-motion.from)*smooth(time)
       if(time>=1){motion=null;degrees=0}
     }
     const spin=degrees/360
-    const p = calm.matches ? 0 : 3*clamp(-rect.top/range())
+    const p = position
     const i=Math.min(2,Math.floor(p)), t=smooth(clamp((p-i-.10)/.80))
     const blend = a=>a[i]+(a[i+1]-a[i])*t
     const current=i+(t>=.5?1:0)
@@ -207,34 +239,39 @@ function setupShowroom() {
       number.textContent='0'+(step+1)+' / 04'
       next.textContent=step===3?'See all planners ↓':'Scroll to explore ↓'
     }
-    const fade = Math.min(1,.68+Math.abs(2*t-1)*.9)
-    titles[step].style.opacity=String(fade)
-    captions[step].style.opacity=String(fade)
-    screens[1].style.opacity=String(blend([0,1,0,0]))
-    screens[2].style.opacity=String(blend([0,0,1,0]))
-    stage.style.setProperty('--blue',blend([0,1,1,0]))
-    stage.style.setProperty('--orange',blend([0,0,1,1]))
-    progress.style.transform='scaleX('+p/3+')'
-    x+=(aimX-x)*.13
-    y+=(aimY-y)*.13
-    const shift=phone.matches?0:blend([0,19,-19,0])
+    if(p!==lastPaint){
+      lastPaint=p
+      const fade = Math.min(1,.55+Math.abs(2*t-1)*2.4)
+      titles[step].style.opacity=String(fade)
+      captions[step].style.opacity=String(fade)
+      screens[1].style.opacity=String(blend([0,1,0,0]))
+      screens[2].style.opacity=String(blend([0,0,1,0]))
+      blue.style.opacity=String(blend([0,1,1,0]))
+      orange.style.opacity=String(blend([0,0,1,0]))
+      progress.style.transform='scaleX('+p/3+')'
+    }
+    const response=1-Math.exp(-dt/105)
+    x+=(aimX-x)*response
+    y+=(aimY-y)*response
+    const shift=phone.matches?0:widePhone.matches?blend([18,19,-19,18]):blend([0,19,-19,0])
     const rotation = 360*(i===0?t:1)+degrees
     const turn = rotation+blend([-14,-27,26,1])*(phone.matches ? .73 : 1)
     const side = Math.abs(Math.sin(turn*Math.PI/180))
     const roll = Math.abs(Math.sin(spin*Math.PI))
     const retreat = lift*70 + roll*80 + side*side*65
-    const pivot = machine.offsetWidth*.21
-    machine.style.setProperty('--reflection', (50+44*Math.sin(turn*Math.PI/180))+'%')
+    const pivot=width*.21
     const size=phone.matches?1:blend([1,.88,.88,1])
     machine.style.transform='translate(-50%,-50%) translate3d('+shift+'vw,0,'+(pivot-retreat)+'px) rotateX('+(-5+y-4*lift-6*roll)+'deg) rotateY('+(turn+x)+'deg) rotateZ('+blend([-3,3,-3,0])+'deg) translateZ('+(-pivot)+'px) scale('+size+')'
     lid.style.transform='rotateX('+(lift*8+roll*6)+'deg)'
     shadow.style.transform='translateX(-50%) translateX('+shift+'vw) scale('+(size-.2*lift-.16*roll)+')'
-    if(motion || Math.abs(aimX-x)+Math.abs(aimY-y)>.02) schedule()
+    if(motion || position!==target || Math.abs(aimX-x)+Math.abs(aimY-y)>.02) schedule()
+    else lastTime=0
   }
   function schedule(){if(!frame) frame=requestAnimationFrame(drawScene)}
   function mode(){
     reel.classList.toggle('animating',!calm.matches)
     nav.hidden=calm.matches
+    dirty=true;position=null
     motion=drag=null
     degrees=0
     aimX=aimY=x=y=0
@@ -248,8 +285,8 @@ function setupShowroom() {
   },{passive:true})
   stage.addEventListener('pointerleave',()=>{aimX=aimY=0;schedule()})
   addEventListener('scroll',schedule,{passive:true})
-  addEventListener('resize',schedule)
-  addEventListener('pageshow',schedule)
+  addEventListener('resize',resize)
+  addEventListener('pageshow',resize)
   calm.addEventListener('change',mode)
   mode()
 }

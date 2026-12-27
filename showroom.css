@@ -3,9 +3,9 @@
 .showroom.animating{height:400vh;height:calc(100dvh + 300svh)}
 .showframe{position:sticky;top:0;height:100vh;height:100dvh;min-height:520px;overflow:clip;isolation:isolate;background:radial-gradient(ellipse at 50% 47%,#23755a,#073e31 54%,#05271f);--accent:#b5f5d4}
 .showframe [hidden]{display:none!important}
-.showframe .aura,.showframe .aura:after{position:absolute;inset:0;pointer-events:none}
-.showframe .aura{background:radial-gradient(ellipse at 66% 47%,#4a72ba,#203f7c 58%,#11234b);opacity:var(--blue,0)}
-.showframe .aura:after{content:"";background:radial-gradient(ellipse at 35% 48%,#d66e38,#973b26 55%,#551d16);opacity:var(--orange,0)}
+.showframe .aura,.showframe .sunset{position:absolute;inset:0;pointer-events:none}
+.showframe .aura{background:radial-gradient(ellipse at 66% 47%,#4a72ba,#203f7c 58%,#11234b);opacity:0}
+.showframe .sunset{content:"";background:radial-gradient(ellipse at 35% 48%,#d66e38,#973b26 55%,#551d16);opacity:0}
 .showframe[data-step="1"]{--accent:#d6eaff}
 .showframe[data-step="2"]{--accent:#ffe0bb}
 .orbitals,.orbitals:before,.orbitals:after{position:absolute;border-radius:50%;border:1px solid #ffffff13;pointer-events:none}
@@ -30,10 +30,10 @@
 .deck{position:absolute;inset:99% -.5% auto;height:88%;transform-origin:50% 0;transform:rotateX(86deg);transform-style:preserve-3d;border-radius:2% 2% 5% 5%;background:linear-gradient(112deg,#40665a,#9dbfae 40%,#6a9986 78%,#395a50);box-shadow:inset 0 0 0 1px #ccffef66}
 .deck:after{content:"";position:absolute;bottom:0;left:2%;right:2%;height:3.5%;background:linear-gradient(90deg,#1c342b,#659583 5%,#325246 45%,#17372b 50%,#325246 56%,#658c7f 94%,#17342a);transform-origin:bottom;transform:rotateX(-90deg);border-radius:0 0 12px 12px}
 .keyboard{position:absolute;inset:6% 6% 37%;background:#3f5e52;display:grid;grid-template-columns:repeat(14,1fr);grid-template-rows:repeat(6,1fr);gap:2.5% .8%;padding:.7%;border-radius:3% / 8%;box-shadow:inset 0 2px 4px #0008}
-.keyboard i{background:linear-gradient(#283d36,#0b1511);border-radius:14%;box-shadow:0 1px 1px #000,0 -1px 1px #dae8db55;transform:translateZ(1px)}
+.keyboard i{background:linear-gradient(#283d36,#0b1511);border-radius:14%;box-shadow:0 1px 1px #000,0 -1px 1px #dae8db55}
 .keyboard i:nth-child(75){grid-column:span 6}
 .touchpad{position:absolute;inset:66% 32% 4%;border:1px solid #112b2299;border-radius:5%;background:#ffffff12}
-.floor-shadow{position:absolute;left:50%;top:69%;width:min(52vw,70svh);height:8%;border-radius:50%;background:#0006;filter:blur(20px);transform:translateX(-50%)}
+.floor-shadow{position:absolute;left:50%;top:69%;width:min(52vw,70svh);height:8%;border-radius:50%;background:radial-gradient(ellipse closest-side,#0006,transparent);transform:translateX(-50%)}
 .caption{position:absolute;bottom:9%;left:5%;width:90%;text-align:center}
 .caption p{font-size:clamp(.9rem,1.25vw,1.2rem);margin:0 auto 15px;text-wrap:balance}
 .caption .btn{min-height:48px;border-radius:50px;background:var(--accent);color:#0a2921;gap:22px;font-size:.93rem;font-weight:650}
@@ -93,14 +93,14 @@
  .chapter-title{left:3%;top:37%;width:38%;white-space:normal;text-align:left}
  .chapter-title>*{font-size:min(6vw,11svh)!important}
  .showframe[data-step="1"] .chapter-title,.showframe[data-step="2"] .chapter-title{display:none}
- .showframe:is([data-step="0"],[data-step="3"]) .machine{left:68%}
+
  .caption{width:40%;bottom:18%;text-align:left;left:3%}
  .scene-nav{font-size:.55rem}
 }
 
 /* A separate metal back keeps the screen and keyboard from showing through the turn. */
 .display-glass,.display-lid:before,.display-lid:after,.keyboard,.touchpad,.lid-back{backface-visibility:hidden}
-.lid-back{position:absolute;inset:0;transform:translateZ(-3px) rotateY(180deg);border-radius:inherit;display:grid;place-items:center;color:#ceffe9;background:radial-gradient(ellipse at var(--reflection,50%) 12%,#83b4a3,transparent 70%),linear-gradient(130deg,#315d50,#133c32);box-shadow:inset 0 0 0 1px #cae8de99,inset 0 -4px 6px #0a282544}
+.lid-back{position:absolute;inset:0;transform:translateZ(-3px) rotateY(180deg);border-radius:inherit;display:grid;place-items:center;color:#ceffe9;background:radial-gradient(ellipse at 46% 12%,#83b4a3,transparent 70%),linear-gradient(130deg,#315d50,#133c32);box-shadow:inset 0 0 0 1px #cae8de99,inset 0 -4px 6px #0a282544}
 .lid-back svg{width:14%;filter:drop-shadow(0 1px 1px #143a31)}
 .deck:before{content:"";position:absolute;inset:0;transform:translateZ(-4px) rotateY(180deg);border-radius:inherit;background:linear-gradient(120deg,#153d32,#558170);backface-visibility:hidden}
 .turn-controls{display:flex;align-items:center;gap:18px}
@@ -196,7 +196,7 @@
  .chapter-title{top:max(88px,15.5%)}
  .chapter-title>*{font-size:min(13vw,8svh);letter-spacing:-.037em}
  .showframe .rig .machine{width:min(78vw,43svh);top:43%}
- .floor-shadow{top:59%;filter:blur(13px)}
+ .floor-shadow{top:59%;filter:none}
  .caption{top:65%}
  .caption:first-child p{font-size:clamp(15px,1.95svh,18px);margin-bottom:2.3svh}
  .caption:first-child strong{font-size:1.32em;letter-spacing:-.035em}
@@ -253,4 +253,11 @@ footer{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
  .chapter-title{left:max(3%,env(safe-area-inset-left))}
  .caption{left:max(3%,env(safe-area-inset-left))}
  .caption:nth-child(3){left:58%}
+}
+
+/* Composite the whole keyboard as one plane. Only promote moving layers near the stage. */
+.keyboard{transform:translateZ(1px)}
+@media(prefers-reduced-motion:no-preference){
+ .showroom.in-view .machine,.showroom.in-view .display-lid,.showroom.in-view .floor-shadow{will-change:transform}
+ .showroom.in-view :is(.aura,.sunset,.display-detail){will-change:opacity}
 }
