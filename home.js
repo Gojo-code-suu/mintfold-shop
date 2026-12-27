@@ -139,10 +139,21 @@ function setupShowroom() {
     if(step<3) jump(step+1)
     else reel.querySelector('.caption:last-child a').click()
   }
+  // An optional replay runs only on demand. Scrolling itself drives the first revolution.
+  const replay = nav.querySelector('.turn-button')
+  let started = null
+  replay.onclick = () => {
+    if (calm.matches || started !== null) return
+    started = performance.now()
+    schedule()
+  }
   function drawScene() {
     frame=0
     const rect = reel.getBoundingClientRect()
-    if (rect.bottom < 0 && !calm.matches) return
+    if (rect.bottom < 0 && !calm.matches) { started=null; return }
+    const replayTime = started === null ? 0 : clamp((performance.now()-started)/1750)
+    const spin = smooth(replayTime)
+    if (replayTime >= 1) started=null
     const p = calm.matches ? 0 : 3*clamp(-rect.top/range())
     const i=Math.min(2,Math.floor(p)), t=smooth(clamp((p-i-.12)/.76))
     const blend = a=>a[i]+(a[i+1]-a[i])*t
@@ -168,17 +179,24 @@ function setupShowroom() {
     x+=(aimX-x)*.13
     y+=(aimY-y)*.13
     const shift=phone.matches?0:blend([0,19,-19,0])
-    const turn=blend([-12,-23,23,1])*(phone.matches ? .62 : 1)
+    const rotation = 360*((i===0?t:1)+spin)
+    const turn = rotation+blend([-14,-27,26,1])*(phone.matches ? .73 : 1)
+    const side = Math.abs(Math.sin(turn*Math.PI/180))
+    const roll = Math.sin(spin*Math.PI)
+    const retreat = lift*70 + roll*80 + side*side*65
+    const pivot = machine.offsetWidth*.21
+    machine.style.setProperty('--reflection', (50+44*Math.sin(turn*Math.PI/180))+'%')
     const size=phone.matches?1:blend([1,.88,.88,1])
-    machine.style.transform='translate(-50%,-50%) translate3d('+shift+'vw,0,'+(-lift*85)+'px) rotateX('+(-5+y-5*lift)+'deg) rotateY('+(turn+x)+'deg) rotateZ('+blend([-3,3,-3,0])+'deg) scale('+size+')'
-    lid.style.transform='rotateX('+(lift*19)+'deg)'
-    shadow.style.transform='translateX(-50%) translateX('+shift+'vw) scale('+(size-.2*lift)+')'
-    if(Math.abs(aimX-x)+Math.abs(aimY-y)>.02) schedule()
+    machine.style.transform='translate(-50%,-50%) translate3d('+shift+'vw,0,'+(pivot-retreat)+'px) rotateX('+(-5+y-4*lift-6*roll)+'deg) rotateY('+(turn+x)+'deg) rotateZ('+blend([-3,3,-3,0])+'deg) translateZ('+(-pivot)+'px) scale('+size+')'
+    lid.style.transform='rotateX('+(lift*8+roll*6)+'deg)'
+    shadow.style.transform='translateX(-50%) translateX('+shift+'vw) scale('+(size-.2*lift-.16*roll)+')'
+    if(started!==null || Math.abs(aimX-x)+Math.abs(aimY-y)>.02) schedule()
   }
   function schedule(){if(!frame) frame=requestAnimationFrame(drawScene)}
   function mode(){
     reel.classList.toggle('animating',!calm.matches)
     nav.hidden=calm.matches
+    started=null
     aimX=aimY=x=y=0
     schedule()
   }

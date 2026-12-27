@@ -98,3 +98,83 @@
  .caption{width:40%;bottom:18%;text-align:left;left:3%}
  .scene-nav{font-size:.55rem}
 }
+
+/* A separate metal back keeps the screen and keyboard from showing through the turn. */
+.display-glass,.display-lid:before,.display-lid:after,.keyboard,.touchpad,.lid-back{backface-visibility:hidden}
+.lid-back{position:absolute;inset:0;transform:translateZ(-3px) rotateY(180deg);border-radius:inherit;display:grid;place-items:center;color:#ceffe9;background:radial-gradient(ellipse at var(--reflection,50%) 12%,#83b4a3,transparent 70%),linear-gradient(130deg,#315d50,#133c32);box-shadow:inset 0 0 0 1px #cae8de99,inset 0 -4px 6px #0a282544}
+.lid-back svg{width:14%;filter:drop-shadow(0 1px 1px #143a31)}
+.deck:before{content:"";position:absolute;inset:0;transform:translateZ(-4px) rotateY(180deg);border-radius:inherit;background:linear-gradient(120deg,#153d32,#558170);backface-visibility:hidden}
+.turn-controls{display:flex;align-items:center;gap:18px}
+.scene-nav .turn-button{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;letter-spacing:.02em;border:1px solid #ffffff45;border-radius:30px;padding:0 15px;background:#04171236}
+.turn-button svg{width:25px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.turn-button:hover{color:#08291e;background:var(--accent)}
+.scene-nav button:focus-visible{outline:2px solid white;outline-offset:2px}
+.chapter-title>*{letter-spacing:-.025em;word-spacing:.065em}
+.machine{top:46%}
+.showframe[data-step="1"] .machine,.showframe[data-step="2"] .machine{top:46%}
+@media (max-width:740px) and (orientation:portrait){
+ .showroom.animating{height:310svh}
+ .scene-nav{grid-template-columns:auto 1fr auto;bottom:max(2%,env(safe-area-inset-bottom));gap:4px}
+ .scene-nav .turn-button{padding:0 10px;gap:3px;font-size:12px}
+ .scene-nav .scene-next{font-size:0;text-align:center}
+ .scene-nav .scene-next:after{content:"Scroll ↓";font-size:11px;letter-spacing:.06em}
+ .showframe[data-step="3"] .scene-next:after{content:"Shop ↓"}
+ .scene-dots button{width:clamp(33px,10vw,44px)}
+ .scene-dots button:before{height:4px}
+ .showframe .rig .machine{width:min(79vw,43svh);top:44%}
+ .chapter-title{top:16%}
+ .chapter-title>*{font-size:13.25vw}
+ .showframe:is([data-step="2"],[data-step="3"]) .chapter-title>*{font-size:11vw}
+ .caption .btn{min-height:50px;width:min(82vw,320px);font-size:.96rem;justify-content:space-between;padding:0 22px}
+ .caption p{font-size:1rem;max-width:26ch;line-height:1.4}
+ .caption{top:66%}
+ .caption:is(:nth-child(2),:nth-child(3)){top:63%}
+ .caption h2{font-size:min(9.5vw,5svh)}
+}
+@media(max-width:740px) and (max-height:700px) and (orientation:portrait){
+ .showframe .rig .machine{top:41%;width:min(75vw,40svh)}
+ .caption,.caption:is(:nth-child(2),:nth-child(3)){top:60%}
+ .caption p{font-size:.88rem}
+ .caption .btn{min-height:44px;font-size:.86rem}
+ .caption:is(:nth-child(2),:nth-child(3)) p{display:none}
+ .caption h2{margin-bottom:14px}
+ .scene-nav{bottom:1%}
+}
+@media(max-height:650px) and (orientation:landscape){
+ .showframe .rig .machine{top:53%}
+ .scene-num{display:none}
+}
+@media(prefers-reduced-motion:reduce){.turn-controls{display:none}}
+
+/* Each ID follows its card through search, filtering and sorting.
+   Overscan the square photo by 2% so neighbouring panels stay outside the crop. */
+#grid [data-id="habits"]{--photo-x:0.4854%;--photo-y:0.3247%}
+#grid [data-id="budget"]{--photo-x:50.0000%;--photo-y:0.3247%}
+#grid [data-id="gym"]{--photo-x:99.5146%;--photo-y:0.3247%}
+#grid [data-id="meals"]{--photo-x:0.4854%;--photo-y:33.4416%}
+#grid [data-id="trip"]{--photo-x:50.0000%;--photo-y:33.4416%}
+#grid [data-id="home"]{--photo-x:99.5146%;--photo-y:33.4416%}
+#grid [data-id="study"]{--photo-x:0.4854%;--photo-y:66.5584%}
+#grid [data-id="wedding"]{--photo-x:50.0000%;--photo-y:66.5584%}
+#grid [data-id="orders"]{--photo-x:99.5146%;--photo-y:66.5584%}
+#grid [data-id="content"]{--photo-x:0.4854%;--photo-y:99.6753%}
+#grid [data-id="cafe-menu"]{--photo-x:50.0000%;--photo-y:99.6753%}
+#grid .tile{position:relative;isolation:isolate;container-type:size;border-radius:18px}
+#grid .tile:before{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;width:max(100cqw,100cqh);aspect-ratio:1;background-image:url("img/collection-studio.jpg");background-size:306% 408%;background-position:var(--photo-x) var(--photo-y);transition:transform .65s var(--ease);z-index:-2}
+#grid .tile:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(165deg,transparent 30%,#091a1433 54%,#021a14b5)}
+#grid .tile img{position:absolute;inset:auto 0 -3% auto;width:72%;height:74%;padding:0;object-position:right bottom;filter:drop-shadow(0 12px 14px #0006)}
+#grid.all article:first-child .tile img{height:96%;width:63%;right:3%;bottom:0}
+#grid.all article:first-child .tile:after{background:linear-gradient(110deg,transparent 15%,#0d201950 70%,#05110dbb)}
+#grid article .heart{background:#fffffff2;box-shadow:0 2px 12px #0002}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #grid article:hover .tile:before{transform:scale(1.055)}
+}
+@media(max-width:640px){
+ #grid{gap:28px 12px}
+ #grid .tile{border-radius:14px}
+ #grid.all article:first-child .tile{height:62vw}
+ #grid.all article:first-child .tile img{width:82%;right:0;height:87%}
+ #grid article:not(.all article:first-child) .tile img{padding:0;width:93%;height:72%;right:3%}
+ #grid article:not(.all article:first-child) .heart{background:#fffffff0;box-shadow:0 2px 10px #04130e23;top:6px;right:6px}
+ #grid article .btn{border-radius:24px}
+}

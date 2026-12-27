@@ -25,7 +25,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0c3b2e">
 <link rel="stylesheet" href="shop.css">
-<link rel="stylesheet" href="showroom.css?v=2">
+<link rel="stylesheet" href="showroom.css?v=3">
 </head>
 <body>
 <a class="skip" href="#planners">Skip to the planners</a>
@@ -47,6 +47,7 @@
         <div class="floor-shadow"></div>
         <div class="machine">
           <div class="display-lid">
+            <div class="lid-back"><svg viewBox="265 295 773 612" aria-hidden="true"><path fill="currentColor" d="M275 524 460 420V782L275 895ZM479 425 671 536V890L479 778ZM690 532 870 425V471H920V778L690 897ZM889 399h54v51h-54zM945 350h43v41h-43zM990 305h38v36h-38z"/></svg></div>
             <div class="display-glass">
               <picture class="display-home"><source type="image/avif" srcset="img/hero-small.avif 1100w, img/hero.avif 2000w" sizes="(max-width:740px) 140vw, 74vw"><img src="img/hero.webp" fetchpriority="high" alt=""></picture>
               <picture class="display-detail"><source type="image/avif" srcset="img/Budget-detail-small.avif 640w, img/Budget-detail.avif 1100w" sizes="(max-width:740px) 88vw, 45vw"><img src="img/Budget-detail.jpg" alt="" decoding="async"></picture>
@@ -77,7 +78,9 @@
         </div>
       </div>
       <div class="scene-nav" hidden>
-        <span class="scene-num">01 / 04</span>
+        <div class="turn-controls"><span class="scene-num">01 / 04</span>
+          <button type="button" class="turn-button" aria-label="Spin the laptop 360 degrees"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8C0 10 1 16 12 16s13-8 2-9H9m4-3-4 3 4 3"/></svg>360°</button>
+        </div>
         <button type="button" class="scene-next">Scroll to explore ↓</button>
         <div class="scene-dots" role="group" aria-label="Choose a scene">
           <button type="button" aria-label="Habit Tracker"></button>
@@ -216,7 +219,7 @@
 <script src="lenis.js"></script>
 <script src="moves.js"></script>
 <script src="shop.js"></script>
-<script src="home.js?v=scroll1"></script>
+<script src="home.js?v=spin3"></script>
 <script src="choices.js?v=scroll1"></script>
 </body>
 </html>

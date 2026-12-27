@@ -2,7 +2,7 @@
 
 Read this before you change anything. Update it in the same commit as every change.
 
-**Last updated:** 27 December 2026, 01:52 UK time, by ChatGPT
+**Last updated:** 27 December 2026, 02:04 UK time, by ChatGPT
 
 ## Now
 
@@ -17,6 +17,7 @@ Read this before you change anything. Update it in the same commit as every chan
 
 | When (UK) | Who | What |
 | --- | --- | --- |
+| 27 Dec 2026, 02:04 | ChatGPT | Owner requested spin, phone polish and new product photography on the Pages preview. Added a scroll-driven turn into Budget, a 360° replay button, metallic lid with brand mark, phone typography and controls in index.html, home.js and showroom.css. The 11 catalogue tiles use AI-generated lifestyle imagery from img/collection-studio.jpg (~441 KB) behind existing product previews. ID-based positioning keeps images matched when filtering. No paid downloads, checkout URLs, analytics or domain settings changed. Previous version e634cd9. |
 | 27 Dec 2026, 01:52 | ChatGPT | GitHub Pages rendered the new design. Found inherited picture display and nested scrolling issues at 1280×720. Set picture to block, clipped the stage, loosened heading spacing and adjusted short landscape layouts. All 11 checkout URLs preserved. Verified 56945d8 on Pages: all four scenes at 1280×720, correct laptop screens, catalogue jump, 11 buy links, no browser errors. Visually checked the opening scene at 320×568 and 390×844 via mobile captures. Physical touch, Safari and payments untested. No domain or Payhip changes. |
 | 27 Dec 2026, 01:49 | ChatGPT | Owner approved the 3D preview for GitHub Pages. Replaced the homepage hero and budget intro in index.html with a scroll-driven CSS laptop, real planner images, four scenes and tap controls. Motion and navigation live in home.js and showroom.css. The previous WebGL loader is retired. choices.js only prompts when a counter is configured. Catalogue, Payhip, noindex and domain unchanged. Recovery point 9a7bff3. |
 | 27 Dec 2026, 01:33 | Claude | The preview is on. Tested at its real address in Chromium at 1440 and 390 wide: all 14 pages, the page not found page, https, and the Habit Tracker's Buy button up to the checkout. No payment was made. |
