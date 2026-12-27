@@ -2,7 +2,7 @@
 
 Read this before you change anything. Update it in the same commit as every change.
 
-**Last updated:** 27 December 2026, 02:16 UK time, by ChatGPT
+**Last updated:** 27 December 2026, 02:21 UK time, by ChatGPT
 
 ## Now
 
@@ -17,6 +17,7 @@ Read this before you change anything. Update it in the same commit as every chan
 
 | When (UK) | Who | What |
 | --- | --- | --- |
+| 27 Dec 2026, 02:21 | ChatGPT | Owner requested the original product backgrounds. Removed the catalogue photo overlays and associated sizing overrides from showroom.css. The original shop.css gradients and laptop sizing apply again to all 11 cards. Bumped index.html stylesheet version to 8. The unused collection-studio.jpg is no longer requested by the site. Spin, mobile hero, performance changes and Payhip links preserved. Recovery point 7344aa9. Local logs still read-only here. |
 | 27 Dec 2026, 02:16 | ChatGPT | Owner reported lag. home.js caches geometry until resize, smooths touch progress by elapsed time, guards overlapping replays, skips unchanged scene updates and stops below the stage. showroom.css groups keys on one plane, replaces dynamic reflection and blur, and limits layer promotion to the visible stage. index.html adds a separate sunset layer and refreshes asset versions. Simulated spin, replay, drag, 500 scroll steps, resize, offscreen return and reduced motion passed at both breakpoints. Kept timing, full-height layout, photos, links and checkout. No on-device frame rate claim. Recovery f8c1099. Local logs remain read-only in this session. |
 | 27 Dec 2026, 02:11 | ChatGPT | Owner reported a white bottom strip on phones and requested slower motion. index.html uses viewport-fit=cover and a matching theme colour. showroom.css uses a dark canvas, dynamic viewport height, safe-area offsets and a fixed 300svh of scroll travel across three transitions (previously 210svh on phones). home.js slows intro to 3.6s, replay to 2.7s and desktop scene jumps to 1.25s. Simulated angle, scene positions with toolbar height changes and reduced motion checks passed. No photo, checkout or domain changes. Restore point 0964e4a. Local logs still read-only here. |
 | 27 Dec 2026, 02:07 | ChatGPT | Tested eda6ec3 on Pages. Drag rotated the laptop and returned it to its initial angle without vertical page movement or logged errors. Intro, drag, return and reduced motion passed simulated phone and desktop logic checks. A 360×800 capture showed a diagonal seam. Lifted the display 1px above the bezel and refreshed the CSS version. Physical phone and Safari still untested. |
