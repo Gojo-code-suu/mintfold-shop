@@ -1,7 +1,7 @@
 Mintfold North shop website (updated 27 December 2026). PRIVATE. Not live anywhere public.
 
 Open index.html to look at it. Nothing to install.
-What was done, tested and is left to do: PROJECT_LOG.md, in the Mintfold North folder on the owner's PC (not on GitHub).
+What was done, tested and is left to do: HANDOVER.md, and in full PROJECT_LOG.md, in the Mintfold North folder on the owner's PC (not on GitHub).
 This folder is the only copy to work in. Save changes to GitHub from here: github.com/Gojo-code-suu/mintfold-shop (private).
 
 index.html          the front page. Edit by hand, except the parts marked "made by the build".
@@ -28,8 +28,8 @@ GOING LIVE at https://mintfoldnorth.co.uk, only after the owner says yes
 1. In mintfold-shop-build.js set TRADER to the seller's name and address. UK rules normally want both shown.
 2. Run the build with:  node mintfold-shop-build.js --launch
    Without --launch every page tells search engines to stay away. --launch also starts the visit counts.
-3. In the owner's Cloudflare account make a Pages project and upload everything here except this file, mintfold-shop-build.js,
-   laptop-source, .git, .gitignore and .gitattributes.
+3. In the owner's Cloudflare account make a Pages project and upload everything here except this file, HANDOVER.md, AGENTS.md,
+   mintfold-shop-build.js, laptop-source, .git, .gitignore and .gitattributes.
 4. Add mintfoldnorth.co.uk to that project as its custom domain, and send www.mintfoldnorth.co.uk to it.
 5. Check that http:// goes to https://, and try www, a wrong address, a link preview and one Buy button.
 
