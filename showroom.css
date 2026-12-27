@@ -1,7 +1,7 @@
 /* The stage follows normal document scroll. Its unenhanced state is one screen. */
 .showroom{position:relative;color:#f5fff8;background:#052c23}
-.showroom.animating{height:325svh}
-.showframe{position:sticky;top:0;height:100svh;min-height:520px;overflow:clip;isolation:isolate;background:radial-gradient(ellipse at 50% 47%,#23755a,#073e31 54%,#05271f);--accent:#b5f5d4}
+.showroom.animating{height:400vh;height:calc(100dvh + 300svh)}
+.showframe{position:sticky;top:0;height:100vh;height:100dvh;min-height:520px;overflow:clip;isolation:isolate;background:radial-gradient(ellipse at 50% 47%,#23755a,#073e31 54%,#05271f);--accent:#b5f5d4}
 .showframe [hidden]{display:none!important}
 .showframe .aura,.showframe .aura:after{position:absolute;inset:0;pointer-events:none}
 .showframe .aura{background:radial-gradient(ellipse at 66% 47%,#4a72ba,#203f7c 58%,#11234b);opacity:var(--blue,0)}
@@ -55,7 +55,6 @@
 #bar.dark nav,#bar.dark .quick{background:#0d2b25ed;border:1px solid #ffffff1f;border-radius:30px}
 #bar.light nav,#bar.light .quick{border-radius:30px}
 @media(max-width:740px) and (orientation:portrait){
- .showroom.animating{height:280svh}
  .chapter-title{top:18%}
  .chapter-title>*{font-size:13.6vw}
  .showframe:is([data-step="2"],[data-step="3"]) .chapter-title>*{font-size:11.5vw}
@@ -113,7 +112,6 @@
 .machine{top:46%}
 .showframe[data-step="1"] .machine,.showframe[data-step="2"] .machine{top:46%}
 @media (max-width:740px) and (orientation:portrait){
- .showroom.animating{height:310svh}
  .scene-nav{grid-template-columns:auto 1fr auto;bottom:max(2%,env(safe-area-inset-bottom));gap:4px}
  .scene-nav .turn-button{padding:0 10px;gap:3px;font-size:12px}
  .scene-nav .scene-next{font-size:0;text-align:center}
@@ -227,3 +225,32 @@
 /* Keep the screen and camera above the coplanar bezel on mobile GPUs. */
 .display-glass{transform:translateZ(1px)}
 .display-lid:after{transform:translateZ(1px)}
+
+/* Fill the changing browser viewport, with a stable scroll distance per scene.
+   The catalogue keeps its light background. The canvas underneath is evergreen. */
+html, body{background:#061e19}
+main#top{background:var(--page)}
+.showroom{background:#061e19}
+#bar{top:max(var(--gut),env(safe-area-inset-top));left:max(var(--gut),env(safe-area-inset-left));right:max(var(--gut),env(safe-area-inset-right))}
+.scene-nav{bottom:max(1.4%,env(safe-area-inset-bottom));left:max(4%,env(safe-area-inset-left));right:max(4%,env(safe-area-inset-right))}
+footer{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+@media(max-width:740px){
+ .stick{bottom:calc(8px + env(safe-area-inset-bottom))}
+ .scene-nav{bottom:max(1.5%,env(safe-area-inset-bottom))}
+}
+@media(max-width:740px) and (orientation:portrait){
+ .showframe .chapter-title{top:max(15.5%,calc(env(safe-area-inset-top) + 72px),88px)}
+ .showframe .rig .machine{top:44%}
+ .showframe .caption{top:63%}
+ .showframe .caption:is(:nth-child(2),:nth-child(3)){top:61%}
+}
+@media(max-width:740px) and (orientation:portrait) and (max-height:730px){
+ .showframe .rig .machine{top:42%}
+ .showframe .caption,.showframe .caption:is(:nth-child(2),:nth-child(3)){top:60%}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .scene-nav{bottom:env(safe-area-inset-bottom)}
+ .chapter-title{left:max(3%,env(safe-area-inset-left))}
+ .caption{left:max(3%,env(safe-area-inset-left))}
+ .caption:nth-child(3){left:58%}
+}

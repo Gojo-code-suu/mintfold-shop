@@ -131,7 +131,7 @@ function setupShowroom() {
   const range = () => Math.max(1,reel.offsetHeight-stage.offsetHeight)
   function jump(i) {
     const top = reel.getBoundingClientRect().top + scrollY + range()*i/3
-    if (glide && !calm.matches) glide.scrollTo(top,{duration:.85})
+    if (glide && !calm.matches) glide.scrollTo(top,{duration:1.25})
     else window.scrollTo({top,behavior:calm.matches?'instant':'smooth'})
   }
   dots.forEach((dot,i)=>dot.onclick=()=>jump(i))
@@ -149,12 +149,12 @@ function setupShowroom() {
   }
   function settle() {
     const target = Math.round(degrees/360)*360
-    animateTo(target, 320+Math.abs(target-degrees)*2)
+    animateTo(target, 420+Math.abs(target-degrees)*2.6)
   }
   function spinOnce(intro=false) {
     if(calm.matches || drag) return
     introPending=false
-    animateTo((Math.floor((degrees+25)/360)+1)*360, intro?2400:1850, intro)
+    animateTo((Math.floor((degrees+25)/360)+1)*360, intro?3600:2700, intro)
   }
   replay.onclick=()=>spinOnce()
   const firstScreen = screens[0].querySelector('img')
@@ -194,7 +194,7 @@ function setupShowroom() {
     }
     const spin=degrees/360
     const p = calm.matches ? 0 : 3*clamp(-rect.top/range())
-    const i=Math.min(2,Math.floor(p)), t=smooth(clamp((p-i-.12)/.76))
+    const i=Math.min(2,Math.floor(p)), t=smooth(clamp((p-i-.10)/.80))
     const blend = a=>a[i]+(a[i+1]-a[i])*t
     const current=i+(t>=.5?1:0)
     const lift=Math.sin(t*Math.PI)

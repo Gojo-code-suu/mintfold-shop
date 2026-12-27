@@ -2,7 +2,7 @@
 
 Read this before you change anything. Update it in the same commit as every change.
 
-**Last updated:** 27 December 2026, 02:07 UK time, by ChatGPT
+**Last updated:** 27 December 2026, 02:11 UK time, by ChatGPT
 
 ## Now
 
@@ -17,6 +17,7 @@ Read this before you change anything. Update it in the same commit as every chan
 
 | When (UK) | Who | What |
 | --- | --- | --- |
+| 27 Dec 2026, 02:11 | ChatGPT | Owner reported a white bottom strip on phones and requested slower motion. index.html uses viewport-fit=cover and a matching theme colour. showroom.css uses a dark canvas, dynamic viewport height, safe-area offsets and a fixed 300svh of scroll travel across three transitions (previously 210svh on phones). home.js slows intro to 3.6s, replay to 2.7s and desktop scene jumps to 1.25s. Simulated angle, scene positions with toolbar height changes and reduced motion checks passed. No photo, checkout or domain changes. Restore point 0964e4a. Local logs still read-only here. |
 | 27 Dec 2026, 02:07 | ChatGPT | Tested eda6ec3 on Pages. Drag rotated the laptop and returned it to its initial angle without vertical page movement or logged errors. Intro, drag, return and reduced motion passed simulated phone and desktop logic checks. A 360×800 capture showed a diagonal seam. Lifted the display 1px above the bezel and refreshed the CSS version. Physical phone and Safari still untested. |
 | 27 Dec 2026, 02:06 | ChatGPT | Added one 2.4s opening turn after the Habit Tracker image loads, horizontal pointer drag with eased return, and clearer Spin 360° replay. Native vertical scrolling, pinch zoom and reduced motion preserved. Refined phone headline, copy, buttons, progress controls and spacing. Changed home.js, index.html and showroom.css. Owner asked to leave the photos alone. Catalogue, checkout and domain unchanged. Previous revision 0285ead. The two local logs remain outside this session's writable folder. |
 | 27 Dec 2026, 02:04 | ChatGPT | Owner requested spin, phone polish and new product photography on the Pages preview. Added a scroll-driven turn into Budget, a 360° replay button, metallic lid with brand mark, phone typography and controls in index.html, home.js and showroom.css. The 11 catalogue tiles use AI-generated lifestyle imagery from img/collection-studio.jpg (~441 KB) behind existing product previews. ID-based positioning keeps images matched when filtering. No paid downloads, checkout URLs, analytics or domain settings changed. Previous version e634cd9. Checked Pages 0331aea at 1280×720: rear logo, direct 360° replay returning in place, A–Z sort and all 11 ID/photo positions, 11 Payhip links, no logged errors. Reviewed 375×812 mobile homepage capture. No real device or transaction test. Pull main before editing and mirror these notes into both local logs when writable. |
