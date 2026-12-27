@@ -139,21 +139,60 @@ function setupShowroom() {
     if(step<3) jump(step+1)
     else reel.querySelector('.caption:last-child a').click()
   }
-  // An optional replay runs only on demand. Scrolling itself drives the first revolution.
+  // One introductory turn, replay and horizontal scrubbing share a single angle.
+  // Vertical gestures stay native, including on touchscreens.
   const replay = nav.querySelector('.turn-button')
-  let started = null
-  replay.onclick = () => {
-    if (calm.matches || started !== null) return
-    started = performance.now()
+  let motion = null, drag = null, degrees = 0, introPending = true
+  function animateTo(to, duration, intro=false) {
+    motion = {from:degrees, to, duration, intro, start:performance.now(), top:scrollY}
     schedule()
   }
+  function settle() {
+    const target = Math.round(degrees/360)*360
+    animateTo(target, 320+Math.abs(target-degrees)*2)
+  }
+  function spinOnce(intro=false) {
+    if(calm.matches || drag) return
+    introPending=false
+    animateTo((Math.floor((degrees+25)/360)+1)*360, intro?2400:1850, intro)
+  }
+  replay.onclick=()=>spinOnce()
+  const firstScreen = screens[0].querySelector('img')
+  const ready = () => setTimeout(()=>{
+    if(introPending && !document.hidden && scrollY<4 && !location.hash) spinOnce(true)
+  },450)
+  if(firstScreen.complete) ready()
+  else firstScreen.addEventListener('load',ready,{once:true})
+  machine.addEventListener('pointerdown',e=>{
+    if(calm.matches || !e.isPrimary || e.button!==0) return
+    introPending=false
+    drag={id:e.pointerId, x:e.clientX, from:degrees, width:machine.offsetWidth}
+    machine.setPointerCapture(e.pointerId)
+    motion=null
+    aimX=aimY=0
+  })
+  machine.addEventListener('pointermove',e=>{
+    if(drag?.id!==e.pointerId) return
+    degrees=drag.from+(e.clientX-drag.x)*280/drag.width
+    schedule()
+  })
+  function release(e) {
+    if(drag?.id!==e.pointerId) return
+    drag=null
+    settle()
+  }
+  for(const event of ['pointercancel','pointerup','lostpointercapture']) machine.addEventListener(event,release)
   function drawScene() {
     frame=0
     const rect = reel.getBoundingClientRect()
-    if (rect.bottom < 0 && !calm.matches) { started=null; return }
-    const replayTime = started === null ? 0 : clamp((performance.now()-started)/1750)
-    const spin = smooth(replayTime)
-    if (replayTime >= 1) started=null
+    if(rect.bottom<0 && !calm.matches){motion=null;degrees=0;return}
+    if(motion && Math.abs(scrollY-motion.top)>5 && motion.intro) settle()
+    if(motion){
+      const time=clamp((performance.now()-motion.start)/motion.duration)
+      degrees=motion.from+(motion.to-motion.from)*smooth(time)
+      if(time>=1){motion=null;degrees=0}
+    }
+    const spin=degrees/360
     const p = calm.matches ? 0 : 3*clamp(-rect.top/range())
     const i=Math.min(2,Math.floor(p)), t=smooth(clamp((p-i-.12)/.76))
     const blend = a=>a[i]+(a[i+1]-a[i])*t
@@ -168,7 +207,7 @@ function setupShowroom() {
       number.textContent='0'+(step+1)+' / 04'
       next.textContent=step===3?'See all planners ↓':'Scroll to explore ↓'
     }
-    const fade = Math.min(1,.27+Math.abs(2*t-1)*1.6)
+    const fade = Math.min(1,.68+Math.abs(2*t-1)*.9)
     titles[step].style.opacity=String(fade)
     captions[step].style.opacity=String(fade)
     screens[1].style.opacity=String(blend([0,1,0,0]))
@@ -179,10 +218,10 @@ function setupShowroom() {
     x+=(aimX-x)*.13
     y+=(aimY-y)*.13
     const shift=phone.matches?0:blend([0,19,-19,0])
-    const rotation = 360*((i===0?t:1)+spin)
+    const rotation = 360*(i===0?t:1)+degrees
     const turn = rotation+blend([-14,-27,26,1])*(phone.matches ? .73 : 1)
     const side = Math.abs(Math.sin(turn*Math.PI/180))
-    const roll = Math.sin(spin*Math.PI)
+    const roll = Math.abs(Math.sin(spin*Math.PI))
     const retreat = lift*70 + roll*80 + side*side*65
     const pivot = machine.offsetWidth*.21
     machine.style.setProperty('--reflection', (50+44*Math.sin(turn*Math.PI/180))+'%')
@@ -190,18 +229,19 @@ function setupShowroom() {
     machine.style.transform='translate(-50%,-50%) translate3d('+shift+'vw,0,'+(pivot-retreat)+'px) rotateX('+(-5+y-4*lift-6*roll)+'deg) rotateY('+(turn+x)+'deg) rotateZ('+blend([-3,3,-3,0])+'deg) translateZ('+(-pivot)+'px) scale('+size+')'
     lid.style.transform='rotateX('+(lift*8+roll*6)+'deg)'
     shadow.style.transform='translateX(-50%) translateX('+shift+'vw) scale('+(size-.2*lift-.16*roll)+')'
-    if(started!==null || Math.abs(aimX-x)+Math.abs(aimY-y)>.02) schedule()
+    if(motion || Math.abs(aimX-x)+Math.abs(aimY-y)>.02) schedule()
   }
   function schedule(){if(!frame) frame=requestAnimationFrame(drawScene)}
   function mode(){
     reel.classList.toggle('animating',!calm.matches)
     nav.hidden=calm.matches
-    started=null
+    motion=drag=null
+    degrees=0
     aimX=aimY=x=y=0
     schedule()
   }
   stage.addEventListener('pointermove',e=>{
-    if(calm.matches || e.pointerType!=='mouse') return
+    if(drag || calm.matches || e.pointerType!=='mouse') return
     aimX=(e.clientX/innerWidth-.5)*10
     aimY=(e.clientY/innerHeight-.5)*5
     schedule()
