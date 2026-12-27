@@ -1,8 +1,10 @@
-Mintfold North shop website (updated 27 December 2026). PRIVATE. Not live anywhere public.
+Mintfold North shop website (updated 27 December 2026). NOT LAUNCHED. There is a preview at
+https://gojo-code-suu.github.io/mintfold-shop/ that anyone with the link can open. Search engines are asked not to list it.
 
 Open index.html to look at it. Nothing to install.
 What was done, tested and is left to do: HANDOVER.md, and in full PROJECT_LOG.md, in the Mintfold North folder on the owner's PC (not on GitHub).
-This folder is the only copy to work in. Save changes to GitHub from here: github.com/Gojo-code-suu/mintfold-shop (private).
+This folder is the only copy to work in. Save changes to GitHub from here: github.com/Gojo-code-suu/mintfold-shop (public).
+Every push to main updates the preview.
 
 index.html          the front page. Edit by hand, except the parts marked "made by the build".
 planner pages       habit-tracker.html and the other ten, terms.html, privacy.html, 404.html, robots.txt,
@@ -29,7 +31,7 @@ GOING LIVE at https://mintfoldnorth.co.uk, only after the owner says yes
 2. Run the build with:  node mintfold-shop-build.js --launch
    Without --launch every page tells search engines to stay away. --launch also starts the visit counts.
 3. In the owner's Cloudflare account make a Pages project and upload everything here except this file, HANDOVER.md, AGENTS.md,
-   mintfold-shop-build.js, laptop-source, .git, .gitignore and .gitattributes.
+   mintfold-shop-build.js, laptop-source, .nojekyll, .git, .gitignore and .gitattributes.
 4. Add mintfoldnorth.co.uk to that project as its custom domain, and send www.mintfoldnorth.co.uk to it.
 5. Check that http:// goes to https://, and try www, a wrong address, a link preview and one Buy button.
 

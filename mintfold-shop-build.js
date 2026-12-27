@@ -234,8 +234,9 @@ const lost = layout({
   <div><h1 class="rise">${words('This page isn’t here.')}</h1><p>The address may have changed, or have a typo in it. All 11 planners are still in the shop.</p><a class="btn main" href="index.html#planners">See the planners</a></div>
 </main>`
 })
-const top = SITE && new URL(SITE).pathname
-write('404.html', SITE ? lost.replace(/ (href|src|srcset)="(?!https?:|#|mailto:)/g, (m, what) => ` ${what}="${top}`) : lost)
+// Before launch that top is the preview's address: gojo-code-suu.github.io/mintfold-shop/
+const top = SITE ? new URL(SITE).pathname : '/mintfold-shop/'
+write('404.html', lost.replace(/ (href|src|srcset)="(?!https?:|#|mailto:)/g, (m, what) => ` ${what}="${top}`))
 
 const pages = ['', ...products.map(p => p.page), 'terms.html', 'privacy.html']
 write('robots.txt', SITE ? `User-agent: *\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n` : '# Private until launch.\nUser-agent: *\nDisallow: /\n')
