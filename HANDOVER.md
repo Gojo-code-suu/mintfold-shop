@@ -6,7 +6,9 @@ Read this before you change anything. Update it in the same commit as every chan
 
 ## Now
 
-- The shop is **not launched**. The owner wants the look improved first. A full rebuild of the look went in on 28 December and awaits their opinion.
+- The shop is **not launched**. The owner compared two looks with friends and chose the 3D one (ChatGPT's design, with the opening laptop). Since 28 December it is the main site, in the top folder. That choice is not a yes to launch.
+- The other look (Claude's, with the 3D desk) is kept whole on the branch `claude-version`. Don't delete that branch.
+- `look-2/` now only sends people to the same page of the main site, because the owner shared links to it.
 - **Start from a fresh pull.** The history of `main` was rewritten on 28 December with the owner's yes, to remove a private email address. Never push a copy made before that.
 - Commit with a GitHub no-reply address, never a personal one.
 - There's a preview at https://gojo-code-suu.github.io/mintfold-shop/, which the owner asked for. Anyone with the link can open it. Every push to `main` updates it, so check your work before you push.
@@ -19,6 +21,7 @@ Read this before you change anything. Update it in the same commit as every chan
 
 | When (UK) | Who | What |
 | --- | --- | --- |
+| 28 Dec 2026, 15:59 | Claude | The owner said everyone chose the 3D version, so it moved from `look-2/` to the top folder and is now the main site. Its layout and front page are kept. Added from the other version: a "Look inside" gallery of real planner photos, facts, buying steps and questions on each planner page, all 11 free samples on the front page instead of 5, the page-not-found page, and everything `mintfold-shop-build.js` does for a launch (one build script again; `look-2-build.js` is gone). Old `look-2/` links go to the same page here, with or without scripts. Checks: 56 of 56 interactions, 162 page and size combinations, 0 accessibility violations, and a `--launch` build tried in a scratch copy under its own security rules. Not tested on a real phone. Not launched. |
 | 28 Dec 2026, 14:54 | Claude | The owner said both versions looked bad and lagged on a phone, and that ChatGPT's version should change more than the laptop on scroll there. Both: floating bars are solid instead of frosted on phones (blur had to be redrawn every frame), smaller shadows, header icons play once, planners two in a row with one Buy button, bottom bar hidden while the free sample is on screen. Main: feature cards follow one another instead of sliding over each other. `look-2/`: a lighter 3D laptop on phones (no live shadow, simpler shapes and materials, only its own band of the screen is drawn); each scroll scene has its own background colour growing in, a flipping title and floating 3D objects (`look-2/img/props`, made by `laptop-source/look-2-pictures.mjs props` from `look-2-props.src.js`); cards stand up as they arrive, where the browser supports scroll animations. In software drawing, one picture of the laptop fell from about 490 ms to 106 ms. Checked in a simulated phone only, never a real one. Computer layout unchanged. |
 | 28 Dec 2026, 14:28 | Claude | The owner said the pictures behind the phone on each product, and on the 3D laptop, looked low quality. They were being stretched and squeezed too hard. All planner pictures were retaken at twice the size (`-large` files in `img/ui`), the laptop's screens are 1920 wide, and the desk pictures have a `-2x` version for sharp screens. The live 3D is drawn larger and its desk has less grain. Main version only. Checks: 51 of 51 interactions, 162 page and size combinations with no findings, Lighthouse home 93 on mobile and 100 on desktop. Not tested on a real phone or in Safari. |
 | 28 Dec 2026, 14:20 | Claude | The owner asked for `look-2/` to be brought up to date. It now shows the 11 planners on sale (Edition 4) in pictures and wording, and its opening laptop is a detailed 3D model (`look-2/laptop.js`, made from `laptop-source/look-2-laptop.src.js` with esbuild). The layout, colours and scroll scenes are unchanged. The first, simpler laptop stays as the fallback when there's no graphics chip or the model runs slowly. Pages are made by `node look-2/look-2-build.js`; pictures by `laptop-source/look-2-pictures.mjs`. The main version was not changed. Not tested on a real phone or in Safari. |
@@ -47,7 +50,7 @@ The 01:15 changes were tested in Chromium at phone, tablet and desktop sizes. Th
 
 ## Next
 
-1. When a planner's screens change, rerun `planner-shots.mjs`, `stills.mjs` and `share.mjs`, and check `facts` in the build script and `about` and `tabs` in products.js still match.
+1. When a planner's screens change, rerun `planner-shots.mjs` and `look-2-pictures.mjs`, and check `facts` in the build script and `about` and `tabs` in products.js still match.
 2. Look at the preview on a real phone and in Safari.
 3. Before launch, the owner fills in the seller details (`TRADER` in `mintfold-shop-build.js`).
 4. Launching at mintfoldnorth.co.uk needs the owner's clear yes. The steps are in `README.txt`.
@@ -57,7 +60,7 @@ The 01:15 changes were tested in Chromium at phone, tablet and desktop sizes. Th
 - Don't launch the site, spend money, or change payment accounts without their yes.
 - Keep the owner's own name and personal details out of every file and commit.
 - Never invent reviews, customers, sales figures or test results.
-- Keep one copy of the site. Don't start a second one, and don't delete earlier work. (`look-2/` is there for now because the owner asked for a comparison link.)
+- Keep one copy of the site. Don't start a second one, and don't delete earlier work.
 
 ## How to change things
 

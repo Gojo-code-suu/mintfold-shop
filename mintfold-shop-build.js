@@ -36,12 +36,13 @@ const arrow = '<svg class="arrow" viewBox="0 0 16 16" aria-hidden="true"><path d
 const copyIcon = '<svg class="swapicon" viewBox="0 0 24 24" aria-hidden="true"><path class="off" d="M9 9h11v11H9zM15 9V4H4v11h5"/><path class="on" d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
 const mailIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6h17v12.5h-17zM4 6.5l8 6.5 8-6.5"/></svg>'
 
-// Pictures of the real planners, made by laptop-source/planner-shots.mjs. Each has a small and a large AVIF file,
-// and a WebP file for browsers that can't open AVIF. sizes tells the browser how wide the picture will be,
-// so a phone only downloads the small one.
-const picture = ({name, w, h, small, alt, sizes, now}) => `<picture><source type="image/avif" srcset="img/ui/${name}-small.avif ${small}w, img/ui/${name}.avif ${w}w${name.endsWith('-phone-tab') ? '' : `, img/ui/${name}-large.avif ${w * 2}w`}" sizes="${sizes}"><img src="img/ui/${name}.webp" width="${w}" height="${h}" alt="${alt}" ${now ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></picture>`
-const tab = (p, i, sizes, more = {}) => picture({name: `${p.file}-tab${i + 1}`, w: 1140, h: 640, small: 640, sizes, alt: `The ${p.tabs[i][0]} page of the ${p.name}, filled in with an example`, ...more})
-const phone = (p, sizes, more = {}) => `<span class="phonepic">${picture({name: p.file + '-phone-tab', w: 780, h: 1688, small: 420, sizes, alt: `The ${p.name} on a phone`, ...more})}</span>`
+// Pictures of the planners on the 3D laptop are in img, made by laptop-source/look-2-pictures.mjs. Photos of the real planners
+// are in img/ui, made by laptop-source/planner-shots.mjs. Each has a small and a large AVIF file, and an older kind for
+// browsers that can't open AVIF. sizes tells the browser how wide the picture will be, so a phone only downloads the small one.
+const picture = ({name, set, old = 'webp', w, h, alt, sizes, now}) => `<picture><source type="image/avif" srcset="${set.map(([end, width]) => `img/${name}${end}.avif ${width}w`).join(', ')}" sizes="${sizes}"><img src="img/${name}.${old}" width="${w}" height="${h}" alt="${alt}" ${now ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></picture>`
+const laptop = (p, sizes, more = {}) => picture({name: p.file + '-laptop', set: [['-small', 640], ['', 1600]], w: 1100, h: 880, alt: `The ${p.name} open on a laptop`, sizes, ...more})
+const tab = (p, i, sizes) => picture({name: `ui/${p.file}-tab${i + 1}`, set: [['-small', 640], ['', 1140], ['-large', 2280]], w: 1140, h: 640, sizes, alt: `The ${p.tabs[i][0]} page of the ${p.name}, filled in with an example`})
+const phone = (p, sizes) => `<span class="phonepic">${picture({name: `ui/${p.file}-phone-tab`, set: [['-small', 420], ['', 780]], w: 780, h: 1688, sizes, alt: `The ${p.name} on a phone`})}</span>`
 
 // WHAT THE PLANNERS DO. Every page takes these sentences from here, so they only need changing once.
 // Checked on 28 December 2026 against the 11 Edition 4 files, in Chrome at computer and phone size.
@@ -79,7 +80,7 @@ ${noindex || !SITE ? `<meta name="robots" content="noindex${SITE ? '' : ', nofol
 ${icons}`
 const home = {title: 'Mintfold North: digital planners you buy once', page: '', image: 'shop',
   description: '11 digital planners and templates from £2.99, best on a computer. Try a working sample of each one free, pay once and download. No subscription.',
-  alt: 'A green laptop on a sunlit mint desk, showing the Mintfold North Habit Tracker'}
+  alt: 'A green laptop showing the Mintfold North Habit Tracker'}
 
 const footer = `<footer data-tone="dark">
   <p class="big">Mintfold North</p>
@@ -111,7 +112,7 @@ const switcher = `<div class="sky-control">
         <button type="button" role="radio" aria-label="Sunset" title="Sunset" data-mode="sunset" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 16h22M6 16a6 6 0 0 1 12 0M6 20h12M12 4v2M4 8l1.5 1.5M20 8l-1.5 1.5"/></svg></button>
         <button type="button" role="radio" aria-label="Night" title="Night" data-mode="night" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3a9.5 9.5 0 1 0 13 13A10 10 0 0 1 8 3Z"/></svg></button>
       </div>
-      <button type="button" class="sky-sound" aria-label="Theme sound" aria-pressed="false">
+      <button type="button" class="sky-sound" aria-label="Sound off, for the theme switch" aria-pressed="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="muted" d="m16 10 5 5m0-5-5 5"/><path class="audible" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg>
         <span>Sound off</span>
       </button>
@@ -119,7 +120,7 @@ const switcher = `<div class="sky-control">
 
 const header = (home, tone = 'light') => `<header id="bar" class="${tone}">
   <nav aria-label="Main"><a class="brand" href="${home || 'index.html'}">${mark}Mintfold North</a>
-    <div class="links" id="links"><a href="${home ? '' : 'index.html'}#planners">Planners</a><a href="${home ? '' : 'index.html'}#try">Free samples</a><a href="${home ? '' : 'index.html'}#how">How it works</a><a href="${home ? '' : 'index.html'}#questions">Questions</a><a class="phone" href="${home ? '' : 'index.html'}#saved">Saved <span data-count></span></a><a class="phone" href="${contact}">Contact</a></div>
+    <div class="links" id="links"><a href="${home ? '' : 'index.html'}#planners">Planners</a><a href="${home ? '' : 'index.html'}#try">Try one</a><a href="${home ? '' : 'index.html'}#how">How it works</a><a href="${home ? '' : 'index.html'}#questions">Questions</a><a class="phone" href="${home ? '' : 'index.html'}#saved">Saved <span data-count></span></a><a class="phone" href="${contact}">Contact</a></div>
     ${switcher}
     <button class="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg></button></nav>
   <div class="quick"><a class="savedlink" href="${home ? '' : 'index.html'}#saved">${heart}Saved <span data-count></span></a><a href="${contact}">Contact</a></div>
@@ -130,10 +131,10 @@ const layout = ({head, body, tone, scripts = ''}) => `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 ${head}<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f3f8f3">
-<script src="theme.js"></script>
-<link rel="stylesheet" href="shop.css?v=6">
-<link rel="stylesheet" href="theme.css?v=4">
+<meta name="theme-color" content="#fcfaf5">
+<script src="theme.js?v=3d1"></script>
+<link rel="stylesheet" href="shop.css?v=3d1">
+<link rel="stylesheet" href="theme.css?v=3d1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -142,7 +143,7 @@ ${body}
 ${footer}
 ${scripts}<script src="lenis.js"></script>
 <script src="moves.js"></script>
-<script src="shop.js"></script>
+<script src="shop.js?v=3d1"></script>
 <script src="choices.js"></script>
 </body>
 </html>
@@ -150,13 +151,11 @@ ${scripts}<script src="lenis.js"></script>
 const crumbs = steps => `<nav class="crumbs" aria-label="Breadcrumb"><ol>${steps.map(([name, href]) => `<li>${href ? `<a href="${href}">${name}</a>` : `<span aria-current="page">${name}</span>`}</li>`).join('')}</ol></nav>`
 const save = p => `<button class="heart" type="button" data-save="${p.id}" aria-pressed="false" aria-label="Save ${p.name}">${heart}</button>`
 const card = (p, sizes, shop) => `<article data-id="${p.id}">
-      <div class="shelf"><a class="tile" href="${p.page}" tabindex="-1" aria-label="${p.name}"><span class="sheet">${tab(p, 0, sizes)}</span>${phone(p, '(max-width:640px) 34vw, 13vw', {alt: ''})}</a>${save(p)}</div>
+      <div class="shelf"><a class="tile" href="${p.page}" tabindex="-1">${laptop(p, sizes)}</a>${save(p)}</div>
       <div class="name"><h3><a href="${p.page}">${p.name}</a></h3><b>${price(p)}</b></div>
       <p>${p.line}</p>${shop ? `
       <div class="row"><a class="btn buy" href="${buy(p)}" aria-label="Buy now: ${p.name}, ${price(p)}">Buy now</a><a class="btn try" href="${p.page}" aria-label="Try it: ${p.name}, free sample">Try it</a></div>` : ''}
     </article>`
-// A card's picture is wider than the card, so the planner stays readable.
-const sizes = '(max-width:640px) 70vw, (max-width:960px) 72vw, 60vw'
 const question = (q, a) => `<details><summary>${q}</summary><p>${a}</p></details>`
 // The questions people ask before paying. The first four are also on every planner's own page.
 const questions = [
@@ -183,7 +182,7 @@ for (const p of products) {
   const next = [...products.slice(products.indexOf(p) + 1), ...products.slice(0, products.indexOf(p))]
   const more = [...next.filter(x => x.group === p.group), ...next.filter(x => x.group !== p.group)].slice(0, 3)
   const description = `${p.line} Try a working sample free, then download it for ${price(p)}. Best on a computer.`
-  const alt = `The ${p.name} by Mintfold North`
+  const alt = `The ${p.name} open on a laptop`
   write(p.page, layout({
     head: meta({title: `${p.title} | Mintfold North`, description, page: p.page, image: p.id, alt}) + json({
       '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.about, category: 'Digital planner', sku: p.key,
@@ -193,15 +192,21 @@ for (const p of products) {
       [['Home', ''], [p.group, 'index.html#' + group], [p.name, p.page]].map(([name, x], i) => ({'@type': 'ListItem', position: i + 1, name, item: address(x)}))}) : ''),
     body: `<main id="main" class="product" data-tone="light" data-product="${p.id}">
   ${crumbs([['Home', 'index.html'], [p.group, 'index.html#' + group], [p.name]])}
-  <section class="top" data-id="${p.id}">
-    <div id="stage" class="panel"><span class="sheet">${tab(p, 0, '(max-width:960px) 120vw, 70vw', {now: true})}</span>${save(p)}<div class="demo demo-${p.id}">${demoHtml(p)}</div></div>
-    <div class="intro"><h1 class="rise">${words(p.name)}</h1><p>${p.about}</p><p class="fits">Best on a computer. The layout fits a phone too, but an iPhone needs another app to open the file.</p></div>
-    <dl class="about">
-      <div><dt>Works on</dt><dd>${facts.works}</dd></div>
-      <div><dt>Saves</dt><dd>${facts.saves}</dd></div>
-      <div><dt>You get</dt><dd>${facts.get}</dd></div>
-      <div><dt>Refunds</dt><dd>If a file is faulty, yes. For a change of mind, not after your download starts. <a href="terms.html#cancel">The refund rules</a></dd></div>
-    </dl>
+  <section class="top">
+    <div id="stage" class="panel">${laptop(p, '(max-width:640px) 136vw, (max-width:960px) 112vw, 70vw', {now: true})}${save(p)}<div class="demo demo-${p.id}">${demoHtml(p)}</div></div>
+    <div class="intro"><h1 class="rise">${words(p.name)}</h1><p>${p.about}</p></div>
+    <div class="about">
+      <p class="needs"><b>Best on a computer,</b> in Chrome, Edge or Firefox. The layout fits a phone too, but an iPhone needs another app to open the file. On your phone now? Buy here, then open the download link from your receipt email on your computer.</p>
+      <dl>
+        <div><dt>Saves</dt><dd>${facts.saves}</dd></div>
+        <div><dt>You get</dt><dd>${facts.get}</dd></div>
+        <div><dt>Refunds</dt><dd>If a file is faulty, yes. For a change of mind, not after your download starts. <a href="terms.html#cancel">The refund rules</a></dd></div>
+      </dl>
+      <div class="later"><span id="later">Not ready? Send it to my computer</span>
+        <div class="plus" data-fallback="https://payhip.com/b/${p.key}"><div class="goo" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="more-ways" id="ways"><a class="mail" href="#" aria-label="Email this page to myself">${mailIcon}</a><button class="copy" type="button" aria-label="Copy the link">${copyIcon}</button></div>
+          <button class="opens" type="button" aria-expanded="false" aria-controls="ways" aria-describedby="later" aria-label="Show ways to send it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
+    </div>
     <div class="paybar"><b>${price(p)}</b><span>Pay once with PayPal or card.<span class="wide"> No account needed.</span></span><a class="btn buy" href="${buy(p)}" aria-label="Buy now: ${p.name}, ${price(p)}">Buy now</a></div>
   </section>
   <section class="look" data-id="${p.id}" aria-labelledby="look">
@@ -212,10 +217,6 @@ for (const p of products) {
   <section class="after">
     <div class="head"><h2>After you buy</h2></div>
     ${buying(p.id === 'cafe-menu' ? 'Open the menu maker in your browser. Look at the example menu, or press Start and add your own items and prices.' : start)}
-    <div class="later"><span id="later">Not ready? Send this page to yourself</span>
-        <div class="plus" data-fallback="https://payhip.com/b/${p.key}">
-          <div class="more-ways" id="ways"><a class="mail" href="#" aria-label="Email this page to myself">${mailIcon}</a><button class="copy" type="button" aria-label="Copy the link">${copyIcon}</button></div>
-          <button class="opens" type="button" aria-expanded="false" aria-controls="ways" aria-describedby="later" aria-label="Show ways to send it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
   </section>
   <section class="questions">
     <div class="ask"><h2>Before you buy</h2><p>Something else? <a href="${contact}">Ask us</a>. We reply within 2 working days.</p></div>
@@ -223,8 +224,8 @@ for (const p of products) {
   </section>
   <section class="more">
     <div class="head"><h2>You might also like</h2></div>
-    <div class="cards">${more.map(x => card(x, sizes)).join('')}</div>
-    <a class="seeall" href="index.html#planners"><b>See all 11 planners</b>${arrow}</a>
+    <div class="cards">${more.map(x => card(x, '(max-width:640px) 100vw, (max-width:960px) 50vw, 33vw')).join('')}</div>
+    <a class="seeall" href="index.html#planners"><span class="stack" aria-hidden="true">${more.map(x => `<i>${laptop(x, '310px').replace(/alt="[^"]*"/, 'alt=""')}</i>`).join('')}</span><b>See all 11 planners</b>${arrow}</a>
   </section>
 </main>`,
     scripts: '<script src="products.js"></script>\n<script src="demos.js"></script>\n'
@@ -302,7 +303,7 @@ legal({page: 'privacy.html', title: 'Privacy', updated: '28 December 2026',
 const lost = layout({
   head: meta({title: 'Page not found | Mintfold North', description: 'That page isn’t here. See all 11 Mintfold North planners instead.', page: '404.html', image: 'shop', alt: home.alt, noindex: true}),
   body: `<main id="main" class="lost" data-tone="light">
-  <div class="desk"></div>
+  ${laptop(products[0], '130vw', {now: true, alt: ''})}
   <div class="say"><h1 class="rise">${words('This page isn’t here.')}</h1><p>The address may have changed, or have a typo in it. All 11 planners are still in the shop.</p><a class="btn main" href="index.html#planners">See the planners</a></div>
 </main>`
 })
@@ -343,21 +344,30 @@ const swap = (text, name, made) => {
   if (parts.length !== 2) throw Error(`index.html needs one "${name}" block`)
   return parts.join(`<!-- ${name} made by the build -->\n${made.trim()}\n<!-- end ${name} -->`)
 }
-const grid = products.map(p => card(p, sizes, true)).join('\n    ') + `
-    <aside class="unsure"><h3>Not sure which one?</h3><p>Try them first. All 11 have a free working sample, right here on this page.</p><a class="btn try" href="#try">Try a free sample</a><a class="plain" href="${contact}">Or ask us</a></aside>`
-// The names under the desk. They are links until the 3D laptop is ready, then they change its screen.
-const turner = `<nav class="turner" aria-label="Planners">${products.map((p, i) => `<a href="${p.page}" data-id="${p.id}">${p.name}</a>`).join('')}</nav>`
-const by = id => products.find(p => p.id === id), wide = '(max-width:960px) 100vw, 60vw'
-const what = [
-  ['budget', 'Type once, and it adds up', 'Add your own numbers and the totals change as you go. Want to see it working first? Look at the example, then start your own when you’re ready.', `<span class="sheet">${tab(by('budget'), 0, wide)}</span>`],
-  ['habits', 'It saves by itself', `Your entries stay in your own browser, and the top of the page shows when they were last saved. Nothing is sent to us. Download a backup now and then, because clearing your browser’s data clears them.`, `<span class="sheet">${picture({name: 'Habits-saved', w: 1280, h: 813, small: 640, sizes: wide, alt: 'The Habit Tracker, with the word Saved and the time at the top'})}</span>`],
-  ['study', 'See how you’re doing', 'My Progress turns your entries into charts, a calendar and totals. Look at a day, a week, a month, a year or your own dates.', `<span class="sheet">${picture({name: 'Habits-charts', w: 1280, h: 813, small: 640, sizes: wide, alt: 'The My Progress charts and calendar in the Habit Tracker'})}</span>`],
-  ['orders', 'A layout for your phone too', `The same file fits itself to a small screen. It works best on a computer, and an iPhone needs another app to open it. ${facts.move}`, `<span class="phones">${['gym', 'orders', 'trip'].map(id => phone(by(id), '(max-width:960px) 34vw, 17vw')).join('')}</span>`]
-].map(([id, title, text, pic], i) => `<li data-id="${id}" style="--i:${i}"><div><h3>${title}</h3><p>${text}</p></div>${pic}</li>`).join('\n      ')
+const sizes = '(max-width:640px) 100vw, (max-width:960px) 50vw, 33vw'
+const grid = products.map((p, i) => card(p, i ? sizes : '(max-width:640px) 100vw, (max-width:960px) 100vw, 66vw', true)).join('\n    ')
 let front = index
-for (const [name, made] of [['head', meta(home)], ['bar', header('#top', 'light')], ['names', turner], ['planners', grid], ['what', what], ['buying', buying()],
-  ['questions', questions.map(x => question(...x)).join('\n      ')], ['footer', footer]]) front = swap(front, name, made)
+for (const [name, made] of [['head', meta(home)], ['bar', header('#top', 'dark')], ['planners', grid], ['questions', questions.map(x => question(...x)).join('\n      ')], ['footer', footer]]) front = swap(front, name, made)
 write('index.html', front)
+
+// look-2 was the address of this look while the owner compared two versions, and people were sent that link.
+// Each of its pages now sends the visitor to the same page here.
+for (const page of ['index.html', ...products.map(p => p.page), 'terms.html', 'privacy.html']) {
+  const to = '../' + page.replace('index.html', '')
+  write('look-2/' + page, `<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Mintfold North</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="moved.js" data-to="${to}"></script>
+<meta http-equiv="refresh" content="0; url=${to}">
+</head>
+<body><p>This page has moved. <a href="${to}">Go to the shop</a></p></body>
+</html>
+`)
+}
 console.log(`Made ${products.length} planner pages, terms, privacy, 404, robots.txt, site.webmanifest and _headers.`)
 console.log(SITE ? 'LIVE BUILD for ' + SITE : 'Private build: search engines are told to stay away. Use --launch only when the owner says yes to going live.')
 if (SITE && !TRADER) console.log('CHECK: TRADER is empty. UK rules normally want the trader’s own name and address on the site.')

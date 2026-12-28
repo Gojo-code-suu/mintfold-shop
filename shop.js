@@ -33,7 +33,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !calm.matches) {
     moving.set(el, Object.assign(m, {toX: x, toY: y, still: false}))
     if (!running) { running = true; requestAnimationFrame(step) }
   }
-  const leans = '.tile, .panel, .lookbox'
+  const leans = '.tile, .panel, .lookbox, .lost'
   document.addEventListener('pointermove', e => {
     const el = e.target.closest?.(leans)
     for (const other of moving.keys()) if (other !== el) aim(other, 0, 0)
@@ -63,9 +63,9 @@ const menu = opener($('.menu'), $('#links'), open => $('.menu').setAttribute('ar
 $('#links').addEventListener('click', e => { if (e.target.closest('a')) menu(false) })
 
 // Pictures that are still on their way show a soft shimmer, then fade in. Ones already here are left alone.
-document.querySelectorAll('.tile .sheet img, .panel .sheet img, .look .sheet img').forEach(img => {
+document.querySelectorAll('.tile img, .panel > picture img, .look .sheet img').forEach(img => {
   if (img.complete) return
-  const box = img.closest('.sheet')
+  const box = img.closest('.tile, .panel, .sheet')
   box.classList.add('wait')
   for (const end of ['load', 'error']) img.addEventListener(end, () => box.classList.remove('wait'), {once: true})
 })

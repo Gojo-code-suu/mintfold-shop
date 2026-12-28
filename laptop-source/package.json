@@ -1,6 +1,7 @@
 {"private": true,
  "scripts": {
-  "build": "esbuild desk.src.js --bundle --minify --format=iife --target=es2021 --legal-comments=eof --outfile=../desk.js",
+  "build": "esbuild look-2-laptop.src.js --bundle --minify --format=iife --target=es2021 --legal-comments=eof --outfile=../laptop.js",
+  "build:desk": "esbuild desk.src.js --bundle --minify --format=iife --target=es2021 --legal-comments=eof --outfile=../desk.js",
   "build:old": "esbuild laptop.src.js --bundle --minify --format=iife --target=es2021 --loader:.webp=dataurl --legal-comments=eof --outfile=laptop.js"
  },
  "dependencies": {"three": "0.180.0"}, "devDependencies": {"esbuild": "0.28.2", "playwright": "*", "sharp": "*"}}

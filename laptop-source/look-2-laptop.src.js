@@ -1,4 +1,4 @@
-// The 3D laptop at the top of the look-2 front page. look-2/home.js adds this file once the page has loaded. It takes over
+// The 3D laptop at the top of the front page. home.js adds this file once the page has loaded. It takes over
 // from the plain CSS laptop in the same place and at the same angles, and home.js tells it how to stand on every frame.
 // A device without a graphics chip, or one that can't keep up, keeps the CSS laptop.
 import * as T from 'three'

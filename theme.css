@@ -1,33 +1,36 @@
 /* Day, sunset and night. Keep the planner previews and laptop materials true to the originals. */
 :root {
-  --page:#f3f8f3; --tile:#e2ede5; --line:#d2d8d0; --soft:#4b5d55;
+  --page:#fcfaf5; --tile:#f1f1e9; --line:#d2d8d0; --soft:#4b5d55;
   --surface:#fffefa; --field:#fff; --edge:#82928a; --muted:#597166;
   --action:#123f33; --on-action:#fff; --over:#205b48;
   --deep:#0c352b; --highlight:#a9e5c5; --on-deep:#e1f0ea; --brand:#12644b;
-  --plate:#f3f6f0; --shadow:#19271816;
-  --desk:#86b09d; --veil:none; --shelf:#f3f8f3; --hero-text:#0b2a20; --card-ink:#12201b;
-  --focus:#005dcc; --error:#a2341a;
+  --plate:#f3f6f0; --shade:#15392a00; --shadow:#19271816;
+  --sky:#fcfaf5; --haze:#bfe7d5; --blue:#d3e2f9; --amber:#ffdfc5;
+  --title:#104937; --halo:#17513f1c; --hero-text:#17392f; --hero-btn:#114737;
+  --hero-label:#fff; --focus:#005dcc; --error:#a2341a;
   --time:620ms; --flow:cubic-bezier(.22,.67,.25,1);
   --fade:background-color var(--time) var(--flow),color var(--time) var(--flow),
     border-color var(--time) var(--flow),box-shadow var(--time) var(--flow);
 }
 :root[data-theme=sunset] {
-  color-scheme:dark; --page:#35242b; --ink:#fff4ef; --soft:#e3cdcb; --tile:#4b353e;
-  --surface:#46303a; --field:#38262f; --line:#6d4e58; --edge:#b08a90; --muted:#f0bdb0;
-  --action:#ffbf9e; --on-action:#351c1c; --over:#ffdbc4;
-  --deep:#241720; --highlight:#ffbf93; --on-deep:#f6dfdc; --brand:#ffb592;
-  --plate:#6b454c; --deep-l:.44; --deep-c:1.05; --shadow:#17080d59;
-  --desk:#6f4c50; --veil:linear-gradient(90deg,#5d3e43 0,#5d3e43b8 28%,#5d3e4300 52%); --veil-tall:linear-gradient(#5d3e43 0,#5d3e43b8 24%,#5d3e4300 42%); --shelf:#35242b; --hero-text:#fff3ec; --card-ink:#fff4ef;
-  --focus:#ffdb96; --error:#ffb199;
+  color-scheme:dark; --page:#302840; --ink:#fff4ef; --soft:#e1cfde; --tile:#443652;
+  --surface:#42344f; --field:#372c46; --line:#63516e; --edge:#a386a9; --muted:#edbbbf;
+  --action:#ffbf9e; --on-action:#321f35; --over:#ffdbbc;
+  --deep:#241b33; --highlight:#ffbf93; --on-deep:#f4dee4; --brand:#ffbd97;
+  --plate:#67465e; --shade:#44234794; --shadow:#10082240;
+  --sky:#302840; --haze:#995674; --blue:#514679; --amber:#974754;
+  --title:#ffccaa; --halo:#ffd3b427; --hero-text:#fff3ed; --hero-btn:#ffc59f;
+  --hero-label:#371e38; --focus:#ffdb96; --error:#ffb199;
 }
 :root[data-theme=night] {
-  color-scheme:dark; --page:#0a1826; --ink:#eff6ff; --soft:#bfd0e2; --tile:#16293c;
-  --surface:#152838; --field:#0e1e2e; --line:#2d455e; --edge:#7a93ae; --muted:#9cc3de;
-  --action:#a9e5c5; --on-action:#06231a; --over:#cdf4df;
-  --deep:#050f1a; --highlight:#a9e5c5; --on-deep:#d8e6f3; --brand:#a0e2c0;
-  --plate:#1d3a52; --deep-l:.36; --deep-c:.95; --shadow:#0006;
-  --desk:#02131f; --veil:none; --shelf:#0a1826; --hero-text:#eff6ff; --card-ink:#eff6ff;
-  --focus:#d6caff; --error:#ffb4a4;
+  color-scheme:dark; --page:#1b1b20; --ink:#f6f4ff; --soft:#cecadb; --tile:#2b2a34;
+  --surface:#282830; --field:#202028; --line:#474654; --edge:#85819a; --muted:#bdb2ee;
+  --action:#cdc4ff; --on-action:#211e32; --over:#e2ddff;
+  --deep:#14131d; --highlight:#c6b7ff; --on-deep:#e2defa; --brand:#c9baff;
+  --plate:#38354f; --shade:#201c3aa6; --shadow:#0004;
+  --sky:#1b1b20; --haze:#40385e; --blue:#30375b; --amber:#533957;
+  --title:#dcd4ff; --halo:#e1d8ff1c; --hero-text:#f5f2ff; --hero-btn:#cec2ff;
+  --hero-label:#1b1828; --focus:#d6caff; --error:#ffb4a4;
 }
 :root[data-theme] {--mint:var(--highlight);--night:var(--deep)}
 /* Header and switch. The three equal hit areas stay still while the lens moves. */
@@ -117,7 +120,8 @@
 .sky-sound::before {content:"";position:absolute;inset:-8px 0 100%}
 .sky-control .sky-sound:active {scale:.97}
 .sky-sound[aria-pressed=false] .audible,.sky-sound[aria-pressed=true] .muted {display:none}
-.sky-control:is(.engaged,:has(:focus-visible)) .sky-sound {
+.sky-control:is(.engaged,:has(:focus-visible)) .sky-sound,
+body:has(.showroom) #bar.dark .sky-sound {
   opacity:1;transform:translate(-50%,0);pointer-events:auto
 }
 @media (hover:hover) {
@@ -152,18 +156,55 @@
   .sky-rail [role=radio] svg {opacity:1!important;transform:none!important}
 }
 
-html,body,main#top {background:var(--page)}
+/* The stage keeps its own scroll opacity. Animated colour sits beneath a fixed wash. */
+html,body,main#top,.showroom {background:var(--page)}
+.showroom {color:var(--hero-text)}
+.showframe {background:var(--sky);--accent:var(--title)}
+.showframe::before {content:"";position:absolute;inset:0;pointer-events:none;background-color:var(--haze);
+  mask-image:radial-gradient(ellipse 63% 59% at 50% 48%,#000 0%,transparent 89%);
+  -webkit-mask-image:radial-gradient(ellipse 63% 59% at 50% 48%,#000 0%,transparent 89%)}
+.showframe .aura,.showframe .sunset {
+  background:var(--blue);
+  -webkit-mask-image:radial-gradient(ellipse 78% 72% at 62% 45%,#000 10%,transparent 100%);
+  mask-image:radial-gradient(ellipse 78% 72% at 62% 45%,#000 10%,transparent 100%)
+}
+.showframe .sunset {background-position:center;background-color:var(--amber)}
+.showframe:is([data-step="1"],[data-step="2"]) {--accent:var(--title)}
+.orbitals,.orbitals:before,.orbitals:after {border-color:var(--halo)}
+.caption:first-child :is(p,strong),.caption b {color:var(--hero-text)}
+.caption .btn,.turn-button:hover {background:var(--hero-btn);color:var(--hero-label)}
+.caption .btn:hover,.scene-nav .turn-button:hover {background:var(--over);color:var(--on-action)}
+.scene-nav .turn-button {border-color:var(--edge);background:transparent}
+.scene-dots button:before {background:var(--edge)}
+.scene-dots [aria-pressed=true]:before {box-shadow:none}
+.showframe .chapter-title {top:max(15.5%,calc(max(var(--gut),env(safe-area-inset-top)) + 103px))}
+@media(min-width:741px) and (min-height:651px) {
+  .showframe .chapter-title {top:max(13svh,calc(var(--gut) + 94px))}
+  .showframe .chapter-title>* {font-size:min(11.4vw,12svh)}
+  .showframe .rig .machine {top:49%}
+}
+@media(max-height:730px) and (orientation:portrait) {
+  .showframe .chapter-title {top:max(15%,calc(max(var(--gut),env(safe-area-inset-top)) + 94px))}
+  .showframe .chapter-title>* {font-size:min(12vw,7svh)}
+}
+@media(orientation:landscape) and (max-height:650px) {
+  .showframe .chapter-title {top:max(78px,21%)}
+  body:has(.showroom) #bar.dark .sky-control:not(:focus-within,.engaged,:hover) .sky-sound {opacity:0;pointer-events:none}
+}
+@media(orientation:landscape) and (max-height:430px) {
+  .showframe .chapter-title {top:37%}
+}
 /* Store surfaces, samples, product pages and common overlays. */
 h2 span {color:var(--muted)}
-.hint,#found,.find input::placeholder {color:var(--soft)}
-.buy,.plus button,.plus a,.ask-visits .btn,
+#how p,.hint,#found,.find input::placeholder {color:var(--soft)}
+.buy,.plus button,.plus a,.scene b,.mail span,.ask-visits .btn,
 #groups [aria-pressed=true] {background:var(--action);border-color:var(--action);color:var(--on-action)}
 .buy:hover,.ask-visits .btn:hover {background:var(--over);color:var(--on-action)}
 #picks [aria-pressed=true] {background:var(--action)!important;color:var(--on-action)}
 #groups [aria-pressed=false]:hover,.try:hover,#orders label:hover,#picks button:hover {background:var(--tile)}
 #picks button:hover {box-shadow:inset 0 0 0 1px var(--edge)}
 .try,.sort>button,.find input {border-color:var(--edge)}
-#orders,.sort>button,.sort:has(.open)>button,.paybar,.stick,.demo,.choices,.ask-visits,.skip {background:var(--surface)}
+#orders,.sort>button,.sort:has(.open)>button,.paybar,.stick,.mail,.demo,.choices,.ask-visits,.skip {background:var(--surface)}
 .paybar,.stick,.demo,.choices,.ask-visits,#orders {box-shadow:0 12px 38px var(--shadow)}
 .find input,.demo :is(input,select),.choices input[type=checkbox] {background:var(--field);color:var(--ink)}
 .demo :is(input,select):not([aria-invalid]),.demo input[type=checkbox],.demohead {border-color:var(--edge)}
@@ -173,18 +214,36 @@ h2 span {color:var(--muted)}
 input[type=checkbox]:checked {background:var(--action)!important;border-color:var(--action)!important}
 input[type=checkbox]::before {background:var(--on-action)}
 .demohead .live-sample {background-image:linear-gradient(100deg,var(--soft) 42%,var(--brand) 50%,var(--soft) 58%)}
-.picktext,.toast,.answer:not(.warning) {background:var(--deep);color:var(--on-deep)}
+.picktext,.inside>div,.toast,.answer:not(.warning) {background:var(--deep);color:var(--on-deep)}
+.tile,.scene {box-shadow:inset 0 0 0 60vmax var(--shade)}
 .heart {background:var(--surface);color:var(--brand)}
-footer,.seeall {background:var(--deep);color:var(--on-deep)}
+.panel {background:linear-gradient(110deg,#ffffff20,#08071930),var(--plate)}
+:root[data-theme=day] .panel {background-color:#83ad9b}
+footer,.lost,.seeall,#grid.all article:first-child .tile {
+  background:radial-gradient(90% 110% at 24% 0%,#ffffff15,transparent),var(--deep);
+  color:var(--on-deep)
+}
+#grid.all article:first-child .tile {box-shadow:none}
+.lost p {color:var(--on-deep)}
+:root:not([data-theme=day]) .goo {opacity:0}
+@media(max-width:640px){
+  #grid article:not(.all article:first-child) .heart {
+    color:var(--brand);background:var(--surface);top:6px;right:6px
+  }
+}
 @media(prefers-reduced-motion:no-preference){
-  .sky-ready, .sky-ready :is(body,main#top,.welcome,.onscreen,#bar,#bar nav,#bar .quick,.brand svg,
+  .sky-ready, .sky-ready :is(body,main#top,.showroom,.showframe,.showframe .aura,.showframe .sunset,
+    .orbitals,.chapter-title,.caption,.caption b,.caption:first-child strong,.caption:first-child p,
+    .scene-nav,.scene-progress,.scene-nav .turn-button,#bar,#bar nav,#bar .quick,.brand svg,
     h2 span,.head p,.head b,#groups button,#found,#orders,#orders label,.sort>button,.find input,
-    .tile,.lookbox,.stackup li,.unsure,.steps p,.heart,#grid p,#picks button,.picktext,.panel,.demo,.demohead,.hint,
-    .demo input:not([type=checkbox]),.demo select,.answer,.fine,
-    .ask p,details,details p,.paybar,.paybar b,.cards p,.seeall,.lost,.choices,.choices p,
-    .choices label,.choices b,.ask-visits,.crumbs ol,.crumbs span,.about dd,.words .date,footer),
+    .tile,.scene,.heart,#grid p,#picks button,.picktext,.panel,.demo,.demohead,.hint,
+    .demo input:not([type=checkbox]),.demo select,.answer,.fine,#how li,#how p,.scene .mail,.mail span,
+    .ask p,details,details p,.paybar,.paybar b,.inside>div,.cards p,.seeall,.lost,.choices,.choices p,
+    .choices label,.choices b,.ask-visits,.crumbs ol,.crumbs span,.needs,.needs b,.words .date,footer),
+  .sky-ready .showframe::before,.sky-ready .scene-dots button:before,
+  .sky-ready .orbitals::before,.sky-ready .orbitals::after {transition:var(--fade)}
   .sky-ready .btn {transition:var(--fade),scale .25s var(--ease)}
-  .sky-ready .plus .opens,.sky-ready .wrong {transition:var(--fade)}
+  .sky-ready .plus .opens,.sky-ready .scene b,.sky-ready .wrong {transition:var(--fade)}
   .sky-ready .more-ways>* {transition:var(--fade),transform .5s var(--spring),opacity .2s,visibility .5s}
   .sky-ready .links {transition:var(--fade),clip-path .4s var(--ease),opacity .2s,visibility .4s}
   .sky-ready .sort #orders {transition:var(--fade),clip-path .32s var(--ease),visibility .32s,opacity .25s}
@@ -194,20 +253,187 @@ footer,.seeall {background:var(--deep);color:var(--on-deep)}
   .sky-control *,.sky-control *::before,.sky-control *::after {animation:none!important;transition:none!important}
 }
 
-/* Only the pieces that float over other things are frosted: the bar, the pay bar and the sample. */
-@media screen{
-  #bar:is(.dark,.light) :is(nav,.quick),.stick,.paybar {background:color-mix(in srgb,var(--surface) 84%,transparent);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%)}
-  #bar {view-transition-name:none} #bar nav {view-transition-name:bar} #bar .quick {view-transition-name:quick}
+/* Mintfold glass. Shared screen tokens for the shop and private editors. */
+@property --mf-east {syntax:"<color>";inherits:true;initial-value:#91dfc5}
+@property --mf-west {syntax:"<color>";inherits:true;initial-value:#c4baff}
+@property --mf-south {syntax:"<color>";inherits:true;initial-value:#ffcfaa}
+@media screen {
+  :root {
+    --mf-east:#92e2c9bb; --mf-west:#c6baffa6; --mf-south:#ffd5b394;
+    --mf-glass:#ffffff78; --mf-float:#fffefadb; --mf-input:#ffffff9c;
+    --mf-rim:#ffffffea; --mf-lip:#ffffff; --mf-tint:#ffffff9c;
+    --mf-depth:#203d3a13; --mf-base:#28443b1a;
+    --mf-light:linear-gradient(126deg,var(--mf-tint),transparent 38%,transparent 71%,#ffffff09),
+      linear-gradient(178deg,#ffffff0a,transparent 55%);
+    --mf-edge:inset 0 1px 0 var(--mf-lip),inset 1px 0 0 #ffffff16,inset 0 -1px 0 var(--mf-base);
+    --mf-lift:var(--mf-edge),0 2px 4px var(--mf-depth),0 12px 34px -10px var(--mf-depth);
+    --mf-pop:var(--mf-edge),0 3px 7px var(--mf-depth),0 20px 44px -12px var(--mf-base);
+    --mf-sky:radial-gradient(ellipse 49% 32% at 99% 32%,var(--mf-east),transparent 100%),
+      radial-gradient(ellipse 58% 32% at 6% 32%,var(--mf-west),transparent 100%),
+      radial-gradient(ellipse 55% 37% at 53% 63%,var(--mf-south),transparent 100%),
+      radial-gradient(ellipse 49% 21% at 0 79%,var(--mf-east),transparent 100%);
+    --mf-frost:blur(22px) saturate(138%);
+    --mf-polish:linear-gradient(165deg,#ffffff24,transparent 49%,#11012b08);
+    --mf-button:inset 0 1px 1px #ffffff69,inset 0 -1px 1px #15192727,0 4px 10px -4px var(--mf-base);
+  }
+  :root[data-theme=sunset] {
+    --mf-east:#d879617a; --mf-west:#9865cb94; --mf-south:#d0518870;
+    --mf-glass:#37243e97; --mf-float:#37253fdf; --mf-input:#281c33a3;
+    --mf-rim:#ffd2ce3b; --mf-lip:#ffe8d849; --mf-tint:#ffc6af27;
+    --mf-depth:#1a08223b; --mf-base:#13061f52;
+  }
+  :root[data-theme=night] {
+    --mf-east:#4a63ad77; --mf-west:#674bbb99; --mf-south:#523d878c;
+    --mf-glass:#201e309e; --mf-float:#211f30df; --mf-input:#17152999;
+    --mf-rim:#dfd9ff32; --mf-lip:#eceaff45; --mf-tint:#cec5ff22;
+    --mf-depth:#0c071d45; --mf-base:#08061b57;
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    :root.sky-ready {transition:background-color .62s,color .62s,--mf-east .62s,--mf-west .62s,--mf-south .62s}
+  }
+  @media(prefers-reduced-transparency:reduce),(forced-colors:active) {
+    :root:root[data-theme] {
+      --mf-sky:none; --mf-light:none; --mf-frost:none; --mf-polish:none;
+      --mf-glass:var(--surface); --mf-float:var(--surface); --mf-input:var(--field)
+    }
+  }
+}
+
+/* Shop glass. Leave the laptop, product photography and scroll layers intact. */
+@media screen {
+  body,main#top {
+    background-image:var(--mf-sky);background-size:100% 1250px;background-repeat:repeat-y;
+    background-position:center -130px
+  }
+  .showframe {
+    background-image:radial-gradient(ellipse 68% 76% at 100% 65%,var(--mf-east),transparent),
+      radial-gradient(ellipse 58% 78% at 0 12%,var(--mf-west),transparent),
+      radial-gradient(ellipse 47% 38% at 19% 111%,var(--mf-south),transparent)
+  }
+  .orbitals,.orbitals:before,.orbitals:after {
+    background-image:linear-gradient(144deg,#ffffff0c,transparent 42%,#ffffff03);
+    box-shadow:inset 1px 1px 1px #ffffff38,inset -1px -1px 1px var(--halo)
+  }
+  .showframe .display-glass {isolation:isolate;transform:translateZ(1.5px)}
+  .orbitals {background-image:linear-gradient(140deg,#ffffff26,transparent 44%,#ffffff0a)}
+  .showframe .caption:first-child p,.showframe .caption:last-child p {
+    position:relative;width:fit-content;isolation:isolate
+  }
+  .showframe .caption:first-child p:before,.showframe .caption:last-child p:before {
+    content:"";position:absolute;inset:-7px -19px;z-index:-1;pointer-events:none;
+    border:1px solid var(--mf-rim);border-radius:36px;background:var(--mf-light),var(--mf-glass);
+    box-shadow:var(--mf-lift)
+  }
+  .showframe .scene-nav .turn-button:not(:hover),.showframe .scene-dots,
+  .sky-control .sky-sound:not(:hover),.sort>button,.find input,
+  #groups button[aria-pressed=false]:not(:hover),#picks button[aria-pressed=false]:not(:hover),
+  article .try:not(:hover),.mail {
+    background:var(--mf-light),var(--mf-glass);box-shadow:var(--mf-edge),0 3px 10px var(--mf-depth);
+    border-color:var(--mf-rim)
+  }
+  .showframe .scene-dots {border-radius:36px;box-shadow:var(--mf-lift),0 0 0 1px var(--mf-rim)}
+  .scene-nav .scene-dots button:before {width:68%;height:4px}
+  .showframe .scene-dots button[aria-pressed=true]:before {background-color:var(--title)}
+  .showframe .scene-nav {border-top-color:var(--halo)}
+  #bar:is(.dark,.light) :is(nav,.quick),#bar .links.open,
+  .sort #orders,.paybar,.stick,.choices,.ask-visits,.demo {
+    background:var(--mf-light),var(--mf-float);
+    border-color:var(--mf-rim);box-shadow:var(--mf-pop),0 0 0 1px var(--mf-rim);
+    -webkit-backdrop-filter:var(--mf-frost);backdrop-filter:var(--mf-frost)
+  }
+  /* Capture the two floating pieces separately so the page below stays in the blur. */
+  #bar {view-transition-name:none}
+  #bar nav {view-transition-name:bar}
+  #bar .quick {view-transition-name:quick}
   ::view-transition-group(quick) {z-index:9}
+  #bar:is(.dark,.light) :is(nav,.quick) {box-shadow:var(--mf-pop)}
+  #bar .links.open {
+    background-color:color-mix(in srgb,var(--surface) 86%,var(--mf-float));
+    clip-path:inset(0 round 22px)
+  }
+  #bar .sky-sound:not(:hover) {background-color:var(--mf-float)}
+  #bar .links.open,.sort #orders,.choices,.ask-visits,.demo {border-radius:22px}
+  .sort:has(.open)>button {background:var(--surface)}
+  .paybar,.stick {border-radius:24px}
+  .btn,.find input,#groups button,.sort>button {border-radius:32px}
+  #picks button {border-radius:16px}
+  .btn.buy,.caption .btn,#groups button[aria-pressed=true],.ask-visits .btn,
+  #picks button[aria-pressed=true],.scene b,.mail span {
+    background-image:var(--mf-polish);box-shadow:var(--mf-button)
+  }
+  #grid,.cards {gap:clamp(14px,1.6vw,28px)}
+  #grid article,.cards article,#how li,.questions details {
+    background:var(--mf-light),var(--mf-glass);border:1px solid var(--mf-rim);
+    border-radius:26px;box-shadow:var(--mf-lift);min-width:0
+  }
+  #grid article,.cards article {
+    padding:clamp(12px,1.4vw,24px);overflow-wrap:anywhere
+  }
+  #grid .shelf,.cards .shelf {margin:-6px}
+  .tile {border-radius:20px;position:relative}
+  .tile:after,.panel:after {
+    content:"";pointer-events:none;position:absolute;inset:0;border-radius:inherit;
+    box-shadow:inset 0 1px 1px #ffffff80,inset 0 0 0 1px #ffffff26
+  }
+  .tile:after {box-shadow:inset 1px 1px 1px #ffffff66,inset 0 0 0 1px #ffffff26}
+  .shelf .heart,#grid article .shelf .heart {
+    border-radius:50%;background:var(--mf-light),var(--mf-float);box-shadow:var(--mf-lift)
+  }
+  .row .btn {padding-inline:clamp(12px,1.6vw,26px)}
+  .panel,.inside>div,.inside img,.picktext {border-radius:26px;box-shadow:var(--mf-lift)}
+  .demo :is(input:not([type=checkbox]),select),.find input {
+    background:var(--mf-input);box-shadow:inset 0 2px 4px var(--mf-depth),0 1px 0 var(--mf-rim);
+    border-color:var(--edge)
+  }
+  .demo :is(input:not([type=checkbox]),select) {border-radius:12px}
+  .demo [aria-invalid] {border-color:var(--error)!important}
+  .demo select option {color:var(--ink);background:var(--surface)}
+  .demo .answer {border-radius:14px;box-shadow:var(--mf-button)}
+  .questions details {border-radius:20px;padding-inline:clamp(16px,2vw,26px);margin-bottom:10px}
+  .questions details[open] {background-color:var(--mf-float);box-shadow:var(--mf-pop)}
+  .words {position:relative;isolation:isolate}
+  .words:before {
+    content:"";position:absolute;inset:86px 0 36px;border-radius:28px;
+    background:var(--mf-light),var(--mf-glass);box-shadow:var(--mf-lift);
+    border:1px solid var(--mf-rim);z-index:-1
+  }
+  .words {padding-top:clamp(120px,11vw,148px)}
+  .picktext,.inside>div,.seeall,.lost,footer {
+    background-image:radial-gradient(ellipse 83% 130% at 0 0,#ffffff15,transparent 78%),
+      linear-gradient(140deg,#ffffff0a,transparent 55%,#ffffff07);
+    box-shadow:inset 0 1px 0 #ffffff4d
+  }
+  footer nav {border-top-color:#ffffff42}
+  @media(hover:hover) {
+    #grid article:hover,.cards article:hover {box-shadow:var(--mf-pop);border-color:var(--mf-lip)}
+    .scene-dots button:hover:before {background-color:var(--title)}
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .sky-ready :is(#grid article,.cards article,.scene-dots),.sky-ready .caption p:before {transition:var(--fade)}
+  }
+  @media(max-width:740px) {
+    .showframe .caption:first-child p:before,.showframe .caption:last-child p:before {inset:-5px -14px}
+    .showframe .caption:first-child p,.showframe .caption:last-child p {max-width:min(74vw,28ch)}
+    .showframe .scene-dots {box-shadow:var(--mf-edge)}
+    .scene-nav .scene-dots button {width:clamp(34px,10vw,40px)}
+    .demo {border-radius:19px}
+  }
+  @media(max-width:640px) {
+    #grid {gap:14px 10px}
+    #grid article {padding:10px;border-radius:21px}
+    #grid .shelf {margin:-4px}
+    #grid .tile {border-radius:16px}
+    #grid article:not(.all article:first-child) h3 {font-size:clamp(1.32rem,6vw,1.55rem)}
+    #grid article:not(.all article:first-child) .btn {padding-inline:4px;font-size:clamp(.82rem,3.7vw,.97rem)}
+    #grid .name {margin-top:14px;gap:6px}
+    #grid .row {padding-top:14px}
+    .questions details {border-radius:18px}
+    .words:before {inset-inline:6px}
+  }
+  @media(max-height:650px) {
+    .showframe .caption:first-child p:before,.showframe .caption:last-child p:before {inset:-4px -10px}
+  }
 }
-@media(prefers-reduced-transparency:reduce),(forced-colors:active) {
-  #bar:is(.dark,.light) :is(nav,.quick),.stick,.paybar {background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}
-}
-#bar .links.open,.sort #orders,.choices,.ask-visits,.demo {border-radius:20px}
-.paybar,.stick {border-radius:20px}
-.btn,.find input,#groups button,.sort>button {border-radius:32px}
-#picks button,.picktext {border-radius:14px}
-.demo :is(input:not([type=checkbox]),select) {border-radius:10px}.demo .answer {border-radius:14px}
 
 /* PHONES. Frosted glass has to be blurred again on every frame while the page moves, so here the floating bars are solid.
    Nothing keeps moving by itself while you read. */
@@ -218,3 +444,24 @@ footer,.seeall {background:var(--deep);color:var(--on-deep)}
   .sky-orb *,.sky-control svg {animation-iteration-count:1!important}
   .sky-orb>svg {filter:none!important}
 }
+@media(max-width:640px){
+  /* Two planners in a row: the picture, the name, the price and one button. The picture opens the planner's page, where the free sample is. */
+  #grid article:not(.all article:first-child)>p,#grid article:not(.all article:first-child) .try {display:none}
+  #grid article:not(.all article:first-child) .tile {height:44vw}
+  #grid article:not(.all article:first-child) .tile img {padding:0;scale:1.16}
+  #grid article:not(.all article:first-child) .name {margin-top:12px;gap:2px}
+  #grid article:not(.all article:first-child) .name b {font-size:1.2rem;color:var(--soft)}
+  #grid article:not(.all article:first-child) .row {padding-top:10px}
+  #grid article,.cards article,#how li,.questions details {box-shadow:0 1px 2px var(--mf-depth),0 6px 16px -8px var(--mf-base)}
+}
+@supports (animation-timeline:view()){@media(max-width:740px) and (prefers-reduced-motion:no-preference){
+  main {overflow-x:clip}
+  /* Cards stand up out of the page as they arrive. */
+  #grid article,.cards article,#how li,.trybox .panel,.questions details {animation:standup linear both;animation-timeline:view();animation-range:entry 0% cover 30%;transform-origin:50% 100%}
+  @keyframes standup{from{transform:perspective(900px) translateY(70px) rotateX(-32deg) scale(.88)}}
+  #grid .tile img,.cards .tile img {animation:turnin linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+  @keyframes turnin{from{translate:0 16%;rotate:-9deg}}
+  h2 {animation:rollup linear both;animation-timeline:view();animation-range:entry 0% cover 28%;transform-origin:0 100%}
+  .showroom h2,.ask-visits h2,.choices h2 {animation:none}
+  @keyframes rollup{from{transform:perspective(600px) translateY(40px) rotateX(-60deg)}}
+}}

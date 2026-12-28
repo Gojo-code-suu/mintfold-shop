@@ -15,17 +15,20 @@ moves.js            the small animations: text swaps, numbers, shakes, messages,
 shop.js, home.js    scripts for every page, and for the front page only
 theme.js, theme.css browser preferences, theme control, sound and palettes. Keep theme.js in the head before styles.
 choices.js          the question about visit counts, and the counting itself
-desk.js             the live 3D desk on the front page, already packed. It loads only when someone uses the page. Its source is
-                    laptop-source/desk.src.js. After changing it, run npm install and npm run build in laptop-source.
+laptop.js           the detailed 3D laptop on the front page, already packed. home.js adds it once the page has loaded. Its source is
+                    laptop-source/look-2-laptop.src.js. After changing it, run npm install and npm run build in laptop-source.
+showroom.css        the look of the big 3D opening
 lenis.js            smooth mouse-wheel scrolling (Lenis, MIT License)
 shop.css            the look
-img                 pictures of the real planners. Each has a small and a large .avif, plus a .webp or .jpg for older browsers.
-                    img/share has the link previews, made by laptop-source/share.mjs.
-                    img/desk has the still pictures behind the 3D desk, made by laptop-source/stills.mjs.
-                    img/ui and img/screens are photos of the real planners, made by laptop-source/planner-shots.mjs.
-                    Run that again whenever the downloads change, then stills.mjs and share.mjs.
-not used any more   laptop.js, showroom.css, laptop-source/laptop.src.js and the older pictures in img (names with laptop, detail, hero,
-                    glow, lid or collection). Kept on purpose. Don't delete them without asking the owner.
+img                 pictures of the planners on the 3D laptop (names with laptop or detail), img/screens for the laptop's screen,
+                    img/props for the small 3D objects on phones and img/share for link previews.
+                    Made by laptop-source/look-2-pictures.mjs.
+                    img/ui has photos of the real planners, made by laptop-source/planner-shots.mjs.
+                    Run both again whenever the downloads change.
+look-2              only sends people on to the same page of the shop. The owner shared links to it, so keep it. Made by the build.
+not used any more   desk.js, img/desk, stills.mjs, share.mjs and desk.src.js (the 3D desk of the version before), laptop-source/laptop.src.js,
+                    and the older pictures in img (names with hero, glow, lid or collection). Kept on purpose.
+                    Don't delete them without asking the owner. The whole earlier version is on the branch claude-version.
 icons, favicon.ico  the Mintfold logo as browser and phone icons, redrawn from 01-Brand
 fonts               Instrument Serif and Instrument Sans, under the SIL Open Font License
 
@@ -37,7 +40,7 @@ GOING LIVE at https://mintfoldnorth.co.uk, only after the owner says yes
 2. Run the build with:  node mintfold-shop-build.js --launch
    Without --launch every page tells search engines to stay away. --launch also starts the visit counts.
 3. In the owner's Cloudflare account make a Pages project and upload everything here except this file, HANDOVER.md, AGENTS.md,
-   mintfold-shop-build.js, laptop-source, .nojekyll, .git, .gitignore and .gitattributes.
+   mintfold-shop-build.js, laptop-source, desk.js, img/desk, .nojekyll, .git, .gitignore and .gitattributes.
 4. Add mintfoldnorth.co.uk to that project as its custom domain, and send www.mintfoldnorth.co.uk to it.
 5. Check that http:// goes to https://, and try www, a wrong address, a link preview and one Buy button.
 
