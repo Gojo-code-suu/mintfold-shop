@@ -105,12 +105,13 @@ const cta = new IntersectionObserver(list => {
   list.forEach(x => x.isIntersecting ? shown.add(x.target) : shown.delete(x.target))
   $('.stick').classList.toggle('on', !shown.size)
 })
-document.querySelectorAll('.showroom, #planners, footer').forEach(s => cta.observe(s))
+document.querySelectorAll('.showroom, #planners, .trybox, footer').forEach(s => cta.observe(s))
 
 // Keep the product grid and shop usable without motion or accelerated graphics.
 function setupShowroom() {
   const reel = $('.showroom')
   const stage = reel.querySelector('.showframe')
+  const rig = reel.querySelector('.rig')
   const machine = reel.querySelector('.machine')
   const shadow = reel.querySelector('.floor-shadow')
   const lid = reel.querySelector('.display-lid')
@@ -139,9 +140,66 @@ function setupShowroom() {
     travel = Math.max(1,height-stage.offsetHeight)
     bottomY = topY+height
     width = machine.offsetWidth
-    middle = {x:machine.offsetLeft,y:machine.offsetTop,w:stage.clientWidth,h:stage.clientHeight}
+    middle = {x:machine.offsetLeft,y:machine.offsetTop,w:rig.clientWidth,h:rig.clientHeight}
+    if(phone.matches) dressPhone()
     dirty=false
     lastPaint=-1
+  }
+  // ON A PHONE the whole screen changes with each scene, not only the laptop. A new colour spreads out from behind it, the
+  // words turn over, and 3D objects that belong to the planner float past. They're all pictures and plain layers that only
+  // move or fade, so the phone never has to paint them again while you scroll.
+  // Each object: its picture, its scene, where it rests (across and down, in % of the screen), its width, how fast it goes
+  // past, how much it turns, and whether it's in front of the laptop.
+  const objects = [
+    ['tick',0,13,28,21,1.5,-26,1],['ring',0,86,57,27,1.15,40,1],['tick',0,88,25,12,.6,50,0],['ring',0,8,54,13,.7,-60,0],
+    ['coin',1,14,29,25,1.6,70,1],['coins',1,86,56,30,1.1,-14,1],['coin',1,87,25,13,.6,-90,0],['coin',1,8,55,14,.75,120,0],
+    ['dumbbell',2,82,28,36,1.5,-38,1],['kettle',2,12,55,29,1.15,24,1],['dumbbell',2,13,25,18,.6,60,0],['kettle',2,92,55,14,.7,-30,0],
+    ['Meals',3,12,33,21,1.35,-12,1],['Trip',3,89,35,20,1.6,12,1],['Study',3,7,54,16,.75,9,0],['Wedding',3,94,55,16,.8,-9,0]
+  ]
+  let washes=null, floats=[]
+  function dressPhone(){
+    if(washes) return
+    washes=[1,2,3].map(n=>{
+      const el=document.createElement('div')
+      el.className='wash wash-'+n; el.setAttribute('aria-hidden','true')
+      stage.insertBefore(el,reel.querySelector('.orbitals'))
+      return el
+    })
+    const layers=[0,1].map(front=>{
+      const el=document.createElement('div')
+      el.className='floats'; el.setAttribute('aria-hidden','true')
+      if(front) rig.after(el); else rig.before(el)
+      return el
+    })
+    floats=objects.map(([name,scene,left,down,size,speed,turn,front])=>{
+      const el=document.createElement('img')
+      el.src='img/props/'+name+'.webp'; el.alt=''; el.decoding='async'
+      if(/^[A-Z]/.test(name)) el.className='planner'
+      el.style.cssText='left:'+left+'%;top:'+down+'%;width:'+size+'vw;margin-left:'+(-size/2)+'vw;visibility:hidden'
+      layers[front].append(el)
+      return {el,scene,speed,turn,out:left<50?-1:1,on:false}
+    })
+  }
+  function paintPhone(p,i,t){
+    const full=t>=1?i+1:i
+    washes.forEach((el,k)=>{
+      const grown=k+1<=i?1:k===i?t:0
+      el.style.visibility=grown>0&&(k+1>=full)?'visible':'hidden'
+      el.style.transform='translate(-50%,-50%) scale('+(.02+grown*2.1)+')'
+    })
+    // The old words tip away over the top, and the new ones come up from underneath.
+    const half=t*2-1, gone=half<0?1+half:1-half, way=half<0?-1:1
+    titles[step].style.transform='perspective(700px) translateY('+way*gone*46+'%) rotateX('+(-way*gone*74)+'deg)'
+    captions[step].style.transform='translateY('+way*gone*34+'px)'
+    titles[step].style.opacity=captions[step].style.opacity=String(1-gone*gone)
+    const tall=middle.h
+    for(const f of floats){
+      const far=p-f.scene, near=Math.abs(far), on=near<.8
+      if(on!==f.on){f.on=on;f.el.style.visibility=on?'visible':'hidden'}
+      if(!on) continue
+      f.el.style.opacity=String(clamp((.78-near)/.3))
+      f.el.style.transform='translate3d('+f.out*near*near*70+'px,'+(-far*f.speed*tall*.62)+'px,0) rotate('+far*f.turn+'deg) scale('+(1-near*.25)+')'
+    }
   }
   function resize(){dirty=true; schedule()}
   if('ResizeObserver' in window){
@@ -190,7 +248,7 @@ function setupShowroom() {
   function fetchModel(){
     if(navigator.connection?.saveData || !window.WebGL2RenderingContext) return document.dispatchEvent(new Event('laptop'))
     const file=document.createElement('script')
-    file.src='laptop.js?v=2'
+    file.src='laptop.js?v=3'
     file.onerror=()=>document.dispatchEvent(new Event('laptop'))
     document.body.append(file)
   }
@@ -261,8 +319,11 @@ function setupShowroom() {
     if(p!==lastPaint){
       lastPaint=p
       const fade = Math.min(1,.55+Math.abs(2*t-1)*2.4)
-      titles[step].style.opacity=String(fade)
-      captions[step].style.opacity=String(fade)
+      if(phone.matches && washes && !calm.matches) paintPhone(p,i,t)
+      else {
+        titles[step].style.opacity=captions[step].style.opacity=String(fade)
+        titles[step].style.transform=captions[step].style.transform=''
+      }
       screens[1].style.opacity=String(blend([0,1,0,0]))
       screens[2].style.opacity=String(blend([0,0,1,0]))
       blue.style.opacity=String(blend([0,1,1,0]))

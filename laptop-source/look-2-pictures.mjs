@@ -2,6 +2,7 @@
 //   node look-2-pictures.mjs screens <folder with the 11 planner .html files> <page folder>    photographs the planners
 //   node look-2-pictures.mjs laptops <address of a page with only laptop.js> <page folder>      puts each one on the 3D laptop
 //   node look-2-pictures.mjs share <page folder> <page folder>                                  makes the pictures shown when a page is shared
+//   node look-2-pictures.mjs props <address of a page with only look-2-props.src.js, bundled> <page folder>
 // The page folder gets img/. Nothing on the planners' screens is drawn on or retouched.
 import {chromium} from 'playwright'
 import fs from 'fs'
@@ -9,7 +10,7 @@ import sharp from 'sharp'
 // The page shown large under "What's inside" on each planner's own page.
 const second = {Habits: 'habits', Budget: 'bills', Gym: 'history', Meals: 'shop', Trip: 'costs', Home: 'rooms', Study: 'subjects', Wedding: 'guests', Orders: 'products', Social: 'results', 'Cafe-Menu': 'design'}
 const front = ['Habits', 'Budget', 'Gym'], [what, from, out] = process.argv.slice(2)
-const flags = what === 'laptops' ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : []
+const flags = ['laptops', 'props'].includes(what) ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] : []
 const browser = await chromium.launch({channel: 'chrome', args: ['--no-sandbox', ...flags]})
 if (what === 'screens') {
   fs.mkdirSync(`${out}/img/screens`, {recursive: true})
@@ -70,5 +71,10 @@ if (what === 'share') {
   }
   await shot('shop', '11 digital planners', 'Pay once. Keep forever.', 'From £2.99', 'Habits')
   for (const p of products) await shot(p.id, p.name, p.line, '£' + Number(p.price).toFixed(2), p.file)
+}
+if (what === 'props') {
+  const p = await browser.newPage(); fs.mkdirSync(`${out}/img/props`, {recursive: true})
+  await p.goto(from); await p.waitForFunction(() => window.props, null, {timeout: 60000})
+  for (const [name, data] of await p.evaluate(() => window.props)) await sharp(Buffer.from(data.split(',')[1], 'base64')).resize(400).webp({quality: 86}).toFile(`${out}/img/props/${name}.webp`)
 }
 await browser.close()

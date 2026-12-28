@@ -192,6 +192,8 @@ async function start() {
     tall: {w: 780, h: 1500, pos: [.5, 1], reach: 20.4, x: .005, y: -.245}
   }
   const wide = matchMedia('(min-aspect-ratio: 6/5)'), tall = matchMedia('(max-aspect-ratio: 13/20)')
+  // A phone gets a smaller shadow, which costs far less to draw.
+  if (matchMedia('(pointer: coarse)').matches && !making) { key.shadow.mapSize.set(1024, 1024); key.shadow.blurSamples = 8 }
   // Drawn a little larger than the screen needs, so the writing on the laptop stays crisp.
   let ratio = Math.min(devicePixelRatio * 1.5, 2), size = '', shot = stills.wide
   const fit = () => {

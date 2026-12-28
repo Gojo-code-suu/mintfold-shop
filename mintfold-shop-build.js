@@ -132,8 +132,8 @@ const layout = ({head, body, tone, scripts = ''}) => `<!DOCTYPE html>
 ${head}<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f3f8f3">
 <script src="theme.js"></script>
-<link rel="stylesheet" href="shop.css?v=5">
-<link rel="stylesheet" href="theme.css?v=3">
+<link rel="stylesheet" href="shop.css?v=6">
+<link rel="stylesheet" href="theme.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -150,7 +150,7 @@ ${scripts}<script src="lenis.js"></script>
 const crumbs = steps => `<nav class="crumbs" aria-label="Breadcrumb"><ol>${steps.map(([name, href]) => `<li>${href ? `<a href="${href}">${name}</a>` : `<span aria-current="page">${name}</span>`}</li>`).join('')}</ol></nav>`
 const save = p => `<button class="heart" type="button" data-save="${p.id}" aria-pressed="false" aria-label="Save ${p.name}">${heart}</button>`
 const card = (p, sizes, shop) => `<article data-id="${p.id}">
-      <div class="shelf"><a class="tile" href="${p.page}" tabindex="-1"><span class="sheet">${tab(p, 0, sizes)}</span>${phone(p, '(max-width:640px) 34vw, 13vw', {alt: ''})}</a>${save(p)}</div>
+      <div class="shelf"><a class="tile" href="${p.page}" tabindex="-1" aria-label="${p.name}"><span class="sheet">${tab(p, 0, sizes)}</span>${phone(p, '(max-width:640px) 34vw, 13vw', {alt: ''})}</a>${save(p)}</div>
       <div class="name"><h3><a href="${p.page}">${p.name}</a></h3><b>${price(p)}</b></div>
       <p>${p.line}</p>${shop ? `
       <div class="row"><a class="btn buy" href="${buy(p)}" aria-label="Buy now: ${p.name}, ${price(p)}">Buy now</a><a class="btn try" href="${p.page}" aria-label="Try it: ${p.name}, free sample">Try it</a></div>` : ''}

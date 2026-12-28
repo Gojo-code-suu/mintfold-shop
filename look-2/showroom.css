@@ -232,3 +232,29 @@ footer{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
 .display-lid,.deck{transition:opacity .45s}
 .model .rig canvas{opacity:1}
 .model :is(.display-lid,.deck){opacity:0}
+
+/* The colours and 3D objects that change with each scene on a phone. home.js makes them and moves them. */
+.wash,.floats{display:none}
+@media(max-width:740px) and (orientation:portrait){
+ /* The frame is as tall as the screen gets once the browser's own bar slides away, so nothing is measured again as it does. */
+ .showroom.animating{height:calc(100lvh + 300svh)}
+ .showroom.animating .showframe{height:100lvh}
+ .showframe .rig,.showframe .captions,.floats{position:absolute;inset:0 0 auto;height:100svh}
+ .showframe .captions{pointer-events:none}.showframe .captions a{pointer-events:auto}
+ .showframe .scene-nav{bottom:calc(100lvh - 100svh + max(1.5%,env(safe-area-inset-bottom)))}
+ .showframe .aura,.showframe .sunset,.showframe::before{display:none}
+ .showframe{--w0:#c3efdc;--w1:#a8c8ff;--w2:#ffc09c;--w3:#cfc0ff;background:radial-gradient(circle at 50% 42%,#ffffffb8,transparent 62%),var(--w0)}
+ [data-theme=sunset] .showframe{--w0:#4a3357;--w1:#33487d;--w2:#8a4148;--w3:#583a82;background:radial-gradient(circle at 50% 42%,#ffffff1f,transparent 62%),var(--w0)}
+ [data-theme=night] .showframe{--w0:#1d2a33;--w1:#1d3263;--w2:#5b313a;--w3:#372b6b;background:radial-gradient(circle at 50% 42%,#ffffff17,transparent 62%),var(--w0)}
+ .wash{display:block;position:absolute;left:50%;top:42svh;width:62vmax;height:62vmax;border-radius:50%;visibility:hidden;pointer-events:none;background:radial-gradient(circle,#ffffff80,transparent 50%),var(--c)}
+ :is([data-theme=sunset],[data-theme=night]) .wash{background:radial-gradient(circle,#ffffff1a,transparent 50%),var(--c)}
+ .wash-1{--c:var(--w1)}.wash-2{--c:var(--w2)}.wash-3{--c:var(--w3)}
+ .floats{display:block;pointer-events:none}
+ .showframe .caption{top:65%}.showframe .caption:is(:nth-child(2),:nth-child(3)){top:65.5%}
+ .floats img{position:absolute;aspect-ratio:1;height:auto;max-width:none}
+ .floats .planner{aspect-ratio:390/800;object-fit:cover;object-position:top;border:3px solid #0c1613;border-radius:12px;background:#0c1613;box-shadow:0 8px 18px #0003}
+ .in-view .floats img,.in-view .wash{will-change:transform}
+ .chapter-title>*{backface-visibility:hidden}
+ .caption:is(:first-child,:last-child) p:before{box-shadow:none!important}
+ body #bar.dark .sky-control:not(.engaged,:has(:focus-visible)) .sky-sound{opacity:0!important;pointer-events:none!important}
+}

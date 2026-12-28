@@ -126,7 +126,7 @@ ${head}<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fcfaf5">
 <script src="theme.js"></script>
 <link rel="stylesheet" href="shop.css?v=2">
-<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="theme.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>

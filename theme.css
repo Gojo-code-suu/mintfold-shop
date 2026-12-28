@@ -208,3 +208,13 @@ footer,.seeall {background:var(--deep);color:var(--on-deep)}
 .btn,.find input,#groups button,.sort>button {border-radius:32px}
 #picks button,.picktext {border-radius:14px}
 .demo :is(input:not([type=checkbox]),select) {border-radius:10px}.demo .answer {border-radius:14px}
+
+/* PHONES. Frosted glass has to be blurred again on every frame while the page moves, so here the floating bars are solid.
+   Nothing keeps moving by itself while you read. */
+@media(max-width:740px),(hover:none){
+  #bar:is(.dark,.light) :is(nav,.quick),#bar .links.open,.sort #orders,.paybar,.stick,.choices,.ask-visits,.demo {
+    background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 1px 2px var(--shadow),0 6px 18px var(--shadow)
+  }
+  .sky-orb *,.sky-control svg {animation-iteration-count:1!important}
+  .sky-orb>svg {filter:none!important}
+}

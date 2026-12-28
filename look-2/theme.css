@@ -433,3 +433,34 @@ footer,.lost,.seeall,#grid.all article:first-child .tile {
     .showframe .caption:first-child p:before,.showframe .caption:last-child p:before {inset:-4px -10px}
   }
 }
+
+/* PHONES. Frosted glass has to be blurred again on every frame while the page moves, so here the floating bars are solid.
+   Nothing keeps moving by itself while you read. */
+@media(max-width:740px),(hover:none){
+  #bar:is(.dark,.light) :is(nav,.quick),#bar .links.open,.sort #orders,.paybar,.stick,.choices,.ask-visits,.demo {
+    background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 1px 2px var(--shadow),0 6px 18px var(--shadow)
+  }
+  .sky-orb *,.sky-control svg {animation-iteration-count:1!important}
+  .sky-orb>svg {filter:none!important}
+}
+@media(max-width:640px){
+  /* Two planners in a row: the picture, the name, the price and one button. The picture opens the planner's page, where the free sample is. */
+  #grid article:not(.all article:first-child)>p,#grid article:not(.all article:first-child) .try {display:none}
+  #grid article:not(.all article:first-child) .tile {height:44vw}
+  #grid article:not(.all article:first-child) .tile img {padding:0;scale:1.16}
+  #grid article:not(.all article:first-child) .name {margin-top:12px;gap:2px}
+  #grid article:not(.all article:first-child) .name b {font-size:1.2rem;color:var(--soft)}
+  #grid article:not(.all article:first-child) .row {padding-top:10px}
+  #grid article,.cards article,#how li,.questions details {box-shadow:0 1px 2px var(--mf-depth),0 6px 16px -8px var(--mf-base)}
+}
+@supports (animation-timeline:view()){@media(max-width:740px) and (prefers-reduced-motion:no-preference){
+  main {overflow-x:clip}
+  /* Cards stand up out of the page as they arrive. */
+  #grid article,.cards article,#how li,.trybox .panel,.questions details {animation:standup linear both;animation-timeline:view();animation-range:entry 0% cover 30%;transform-origin:50% 100%}
+  @keyframes standup{from{transform:perspective(900px) translateY(70px) rotateX(-32deg) scale(.88)}}
+  #grid .tile img,.cards .tile img {animation:turnin linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+  @keyframes turnin{from{translate:0 16%;rotate:-9deg}}
+  h2 {animation:rollup linear both;animation-timeline:view();animation-range:entry 0% cover 28%;transform-origin:0 100%}
+  .showroom h2,.ask-visits h2,.choices h2 {animation:none}
+  @keyframes rollup{from{transform:perspective(600px) translateY(40px) rotateX(-60deg)}}
+}}

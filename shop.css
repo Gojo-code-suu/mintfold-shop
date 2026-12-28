@@ -374,3 +374,26 @@ html.lenis{height:auto;scroll-behavior:auto}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}*,*::before,*::after,::details-content{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 /* The planner pictures were taken by day, so they're turned down a little after dark. */
 :root[data-theme=night] :is(.sheet,.phonepic) img{filter:brightness(.86)}:root[data-theme=sunset] :is(.sheet,.phonepic) img{filter:brightness(.95)}
+
+/* PHONES, after everything above. */
+@media(max-width:640px){
+  .say h1{font-size:clamp(2.7rem,min(12.4vw,8svh),4.2rem)}
+  /* Two planners in a row: a clear picture, the name, the price and one button. The picture opens the planner's page, where the free sample is. */
+  #grid{gap:26px 12px}
+  #grid .tile{aspect-ratio:1/1.16}
+  #grid .tile .sheet{display:none}
+  #grid .tile .phonepic{top:11%;width:70%;margin-left:-35%;box-shadow:0 10px 22px -8px #0a1f1866}
+  #grid article>p,#grid .row .try{display:none}
+  #grid .name{margin:12px 2px 0;gap:3px}#grid h3{font-size:1.6rem;line-height:1.05}#grid .name b{font-size:1.15rem;color:var(--soft)}
+  #grid .row{padding-top:10px}#grid .row .btn{min-height:46px}
+  .unsure{grid-column:1/-1;padding:22px}.unsure h3{font-size:1.9rem}
+  /* One card after another. Sliding them over each other hid their words on a small screen. */
+  .stackup{gap:14px}
+  .stackup li{position:relative;top:0;height:auto;grid-template-rows:auto auto;padding:26px 0 0 22px;gap:20px;border-top:0}
+  .stackup li>*{animation:none!important}
+  .stackup li>.sheet{height:290px;width:178%;box-shadow:0 8px 24px -10px #0a1f1859}
+  .stackup .phones{height:auto;margin-left:-22px;padding:34px 0 24px}
+}
+@media(hover:none){
+  .sheet{box-shadow:0 1px 2px #0a1f1814,0 12px 26px -12px #0a1f1859}.phonepic{box-shadow:0 10px 24px -10px #0a1f1880}
+}

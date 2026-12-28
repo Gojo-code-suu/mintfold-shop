@@ -115,7 +115,7 @@ const cta = new IntersectionObserver(list => {
   list.forEach(x => x.isIntersecting ? shown.add(x.target) : shown.delete(x.target))
   $('.stick').classList.toggle('on', !shown.size)
 })
-document.querySelectorAll('.welcome, #planners, footer').forEach(s => cta.observe(s))
+document.querySelectorAll('.welcome, #planners, .trybox, footer').forEach(s => cta.observe(s))
 
 // THE DESK. The page opens on a still picture of it (img/desk, set in shop.css). desk.js draws the same view live on top,
 // and the planner names below change what the laptop shows. It's a big file, so it's only fetched when someone moves
@@ -129,7 +129,7 @@ function begin() {
   if (asked) return
   asked = true
   const s = document.createElement('script')
-  s.src = 'desk.js?v=5'
+  s.src = 'desk.js?v=6'
   s.onerror = asLinks
   document.body.append(s)
 }

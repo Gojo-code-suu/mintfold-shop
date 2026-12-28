@@ -5,6 +5,11 @@ import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 
 const making = window.makingStills, root = document.documentElement
+// Phones get the same laptop with simpler metal, plainer keys and no moving shadow. Working that shadow out again on every
+// frame is what made scrolling stutter. The soft shadow underneath comes from the page's own CSS.
+const light = !making && matchMedia('(max-width: 740px), (pointer: coarse)').matches
+const Shiny = light ? T.MeshStandardMaterial : T.MeshPhysicalMaterial
+const shiny = o => { if (light) for (const k of ['clearcoat', 'clearcoatRoughness', 'specularIntensity']) delete o[k]; return new Shiny(o) }
 const Q = Math.PI / 2, rad = Math.PI / 180
 
 // Everything is measured in laptop widths: the laptop is 1 wide.
@@ -22,7 +27,7 @@ const round = (w, h, r) => {
   return s
 }
 // A rounded plate with soft edges, lying from z = 0 to z = t.
-const plate = (w, h, t, r, b = .0045) => new T.ExtrudeGeometry(round(w - 2 * b, h - 2 * b, r - b), {depth: t - 2 * b, bevelSize: b, bevelThickness: b, bevelSegments: 6, curveSegments: 28}).translate(0, 0, b)
+const plate = (w, h, t, r, b = .0045) => new T.ExtrudeGeometry(round(w - 2 * b, h - 2 * b, r - b), {depth: t - 2 * b, bevelSize: b, bevelThickness: b, bevelSegments: light ? 3 : 6, curveSegments: light ? 12 : 28}).translate(0, 0, b)
 // A flat rounded shape whose picture fills it from edge to edge.
 const face = (w, h, r) => {
   const g = new T.ShapeGeometry(round(w, h, r), 16), at = g.attributes.position, uv = g.attributes.uv
@@ -46,17 +51,17 @@ function build(renderer) {
   // A photo studio for the metal to reflect: one big soft light above, strips at the sides and a dark floor.
   const studio = new T.Scene()
   studio.background = new T.Color(0x6d7a75)
-  const light = (x, y, z, w, h, i, c = 0xffffff) => {
+  const lamp = (x, y, z, w, h, i, c = 0xffffff) => {
     const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({color: new T.Color(c).multiplyScalar(i), side: T.DoubleSide}))
     m.position.set(x, y, z); m.lookAt(0, 0, 0); studio.add(m)
   }
-  light(0, 7, 1, 9, 5, 3.4); light(-7, 2, 3, 1.6, 8, 8); light(7, 2.5, 2, 1.3, 7, 6); light(0, 2.5, -8, 11, 3, 3); light(-3.5, 3.2, 8, 5, 3.5, 2.6); light(5, 1, 8, 2, 6, 1.6); light(0, -7, 0, 12, 12, .12)
+  lamp(0, 7, 1, 9, 5, 3.4); lamp(-7, 2, 3, 1.6, 8, 8); lamp(7, 2.5, 2, 1.3, 7, 6); lamp(0, 2.5, -8, 11, 3, 3); lamp(-3.5, 3.2, 8, 5, 3.5, 2.6); lamp(5, 1, 8, 2, 6, 1.6); lamp(0, -7, 0, 12, 12, .12)
   const pm = new T.PMREMGenerator(renderer)
   S.environment = pm.fromScene(studio, .025).texture
   pm.dispose()
 
-  const metal = new T.MeshPhysicalMaterial({color: 0x2b765c, metalness: .7, roughness: .37, clearcoat: .3, clearcoatRoughness: .3})
-  const edge = new T.MeshPhysicalMaterial({color: 0x3d9b7c, metalness: .95, roughness: .2})
+  const metal = shiny({color: 0x2b765c, metalness: .7, roughness: .37, clearcoat: .3, clearcoatRoughness: .3})
+  const edge = shiny({color: 0x3d9b7c, metalness: .95, roughness: .2})
   const black = new T.MeshStandardMaterial({color: 0x060a09, roughness: .32}), well = new T.MeshStandardMaterial({color: 0x0a1a14, roughness: .7, metalness: .3})
   const add = (g, m, parent, casts = true) => { const o = new T.Mesh(g, m); o.castShadow = casts; o.receiveShadow = true; parent.add(o); return o }
 
@@ -71,10 +76,10 @@ function build(renderer) {
   on(new T.ShapeGeometry(hole(KW + .014, KD + .014, .012), 12), well, 0, .0004, KZ)
   // The touchpad has a fine bright edge.
   on(new T.ShapeGeometry(round(.404, .254, .0145), 12), edge, 0, .0004, .1665)
-  on(new T.ShapeGeometry(round(.4, .25, .013), 12), new T.MeshPhysicalMaterial({color: 0x307c62, metalness: .68, roughness: .3}), 0, .0008, .1665)
+  on(new T.ShapeGeometry(round(.4, .25, .013), 12), shiny({color: 0x307c62, metalness: .68, roughness: .3}), 0, .0008, .1665)
 
   // Keys, and one sheet with all the letters just above them.
-  const boxes = [], ink = document.createElement('canvas'), pen = ink.getContext('2d'), px = 2400
+  const boxes = [], ink = document.createElement('canvas'), pen = ink.getContext('2d'), px = light ? 1200 : 2400
   ink.width = px; ink.height = Math.round(px * KD / KW)
   pen.fillStyle = '#e9f6ef'; pen.textBaseline = 'middle'
   const deep = KD / 5.72
@@ -86,16 +91,16 @@ function build(renderer) {
       const mid = [x + w * u / 2, z + h / 2], c = [(mid[0] / KW + .5) * px, (mid[1] / KD + .5) * ink.height], long = name.length > 1
       const arrow = name === 'ˆ'
       if (arrow) { boxes.push([mid[0], mid[1] - h / 4, w * u, h / 2], [mid[0], mid[1] + h / 4, w * u, h / 2]) } else boxes.push([...mid, w * u, h])
-      pen.font = `500 ${long ? (r ? 25 : 23) : 44}px "Instrument Sans", system-ui, sans-serif`
+      pen.font = `500 ${(long ? (r ? 25 : 23) : 44) * px / 2400}px "Instrument Sans", system-ui, sans-serif`
       const wide = long && w > 1.2, right = wide && x > 0
       pen.textAlign = wide ? right ? 'right' : 'left' : 'center'
-      if (arrow) { pen.font = '500 30px system-ui, sans-serif'; pen.fillText('▴', c[0], c[1] - ink.height * h / KD / 4); pen.fillText('▾', c[0], c[1] + ink.height * h / KD / 4) }
-      else pen.fillText(name === '‹' ? '◂' : name === '›' ? '▸' : name, wide ? c[0] + (right ? 1 : -1) * (w * u / KW * px / 2 - 24) : c[0], c[1] + (wide && r ? 22 : 0))
+      if (arrow) { pen.font = `500 ${30 * px / 2400}px system-ui, sans-serif`; pen.fillText('▴', c[0], c[1] - ink.height * h / KD / 4); pen.fillText('▾', c[0], c[1] + ink.height * h / KD / 4) }
+      else pen.fillText(name === '‹' ? '◂' : name === '›' ? '▸' : name, wide ? c[0] + (right ? 1 : -1) * (w * u / KW * px / 2 - 24 * px / 2400) : c[0], c[1] + (wide && r ? 22 * px / 2400 : 0))
       x += w * u
     }
     z += h
   })
-  const unit = .05, gap = .0062, keyGeometry = new RoundedBoxGeometry(unit, .009, unit, 3, .0036)
+  const unit = .05, gap = .0062, keyGeometry = new RoundedBoxGeometry(unit, .009, unit, light ? 1 : 3, .0036)
   const keys = new T.InstancedMesh(keyGeometry, new T.MeshStandardMaterial({color: 0x0f1a16, roughness: .55, metalness: .1}), boxes.length)
   boxes.forEach(([x, z, w, h], i) => keys.setMatrixAt(i, new T.Matrix4().makeScale((w - gap) / unit, 1, (h - gap) / unit).setPosition(x, .0028, z + KZ + D / 2)))
   keys.castShadow = keys.receiveShadow = true
@@ -104,7 +109,7 @@ function build(renderer) {
   on(new T.PlaneGeometry(KW, KD), new T.MeshBasicMaterial({map: letters, transparent: true, opacity: .82, depthWrite: false}), 0, .0077, KZ)
 
   // Speaker holes on both sides of the keyboard.
-  const holes = new T.InstancedMesh(new T.CircleGeometry(.0014, 8), black, 2 * 5 * 46)
+  const holes = new T.InstancedMesh(new T.CircleGeometry(.0014, light ? 5 : 8), black, 2 * 5 * 46)
   let n = 0
   for (const side of [-1, 1]) for (let i = 0; i < 5; i++) for (let j = 0; j < 46; j++) holes.setMatrixAt(n++, new T.Matrix4().makeRotationX(-Q).setPosition(side * (.4475 + i * .0062), .0006, KZ - .141 + j * .00625 + D / 2))
   deck.add(holes)
@@ -122,23 +127,23 @@ function build(renderer) {
   const rod = add(new T.CylinderGeometry(.0105, .0105, .8, 24), new T.MeshStandardMaterial({color: 0x0b1f18, roughness: .45, metalness: .5}), lap); rod.rotation.z = Q; rod.position.set(0, -.001, .002)
   const H = SH + .046, body = add(plate(W, H, LID, R), metal, lid); body.position.set(0, H / 2 + .004, -LID)
   add(face(W - .008, H - .008, R - .004), black, lid, false).position.set(0, H / 2 + .004, .0004)
-  const eye = add(new T.CircleGeometry(.0034, 24), new T.MeshPhysicalMaterial({color: 0x0f2333, roughness: .1, clearcoat: 1}), lid, false); eye.position.set(0, H - .0065, .0009)
+  const eye = add(new T.CircleGeometry(.0034, 24), shiny({color: 0x0f2333, roughness: .1, clearcoat: 1}), lid, false); eye.position.set(0, H - .0065, .0009)
   const screens = [0, 1, 2].map(i => {
     const m = new T.Mesh(face(SW, SH, .012), new T.MeshBasicMaterial({color: 0xffffff, toneMapped: false, transparent: i > 0, opacity: i ? 0 : 1}))
     m.position.set(0, SH / 2 + .029, .001 + i * .0004); m.renderOrder = i; m.visible = !i; lid.add(m)
     return m
   })
   // Glass: only its reflections are drawn, on top of the picture.
-  const glass = new T.Mesh(face(W - .008, H - .008, R - .004), new T.MeshPhysicalMaterial({color: 0, roughness: .12, metalness: 0, transparent: true, blending: T.AdditiveBlending, depthWrite: false, envMapIntensity: .55, specularIntensity: .8}))
+  const glass = new T.Mesh(face(W - .008, H - .008, R - .004), shiny({color: 0, roughness: .12, metalness: 0, transparent: true, blending: T.AdditiveBlending, depthWrite: false, envMapIntensity: .55, specularIntensity: .8}))
   // However bright a reflection gets as the laptop turns, the planner behind it stays easy to read.
   glass.material.onBeforeCompile = p => { p.fragmentShader = p.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight = min(outgoingLight, vec3(.03));\n#include <opaque_fragment>') }
   glass.position.set(0, H / 2 + .004, .0026); glass.renderOrder = 5; lid.add(glass)
   // The Mintfold mark, set into the back in polished metal.
-  const mark = new T.Group(), shiny = new T.MeshPhysicalMaterial({color: 0xc9f5e1, metalness: .9, roughness: .16})
+  const mark = new T.Group(), polished = shiny({color: 0xc9f5e1, metalness: .9, roughness: .16})
   for (const pts of [[275, 524, 460, 420, 460, 782, 275, 895], [479, 425, 671, 536, 671, 890, 479, 778], [690, 532, 870, 425, 870, 471, 920, 471, 920, 778, 690, 897], [889, 399, 943, 399, 943, 450, 889, 450], [945, 350, 988, 350, 988, 391, 945, 391], [990, 305, 1028, 305, 1028, 341, 990, 341]]) {
     const s = new T.Shape()
     for (let i = 0; i < pts.length; i += 2) s[i ? 'lineTo' : 'moveTo']((pts[i] - 650) / 4600, -(pts[i + 1] - 600) / 4600)
-    mark.add(new T.Mesh(new T.ExtrudeGeometry(s, {depth: .0012, bevelSize: .0004, bevelThickness: .0004, bevelSegments: 2}), shiny))
+    mark.add(new T.Mesh(new T.ExtrudeGeometry(s, {depth: .0012, bevelSize: .0004, bevelThickness: .0004, bevelSegments: 2}), polished))
   }
   mark.rotation.y = Math.PI; mark.position.set(0, H / 2 + .01, -LID); lid.add(mark)
 
@@ -156,17 +161,24 @@ async function start() {
   const gl = renderer.getContext(), info = gl.getExtension('WEBGL_debug_renderer_info')
   if (!making && info && /swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL))) { renderer.dispose(); throw Error('No graphics chip') }
   renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.VSMShadowMap
+  renderer.shadowMap.enabled = !light; renderer.shadowMap.type = T.VSMShadowMap
   await Promise.all([document.fonts.load('500 40px "Instrument Sans"')]).catch(() => {})
   const {S, lap, deck, lid, screens, key, fill, H} = build(renderer)
   const camera = new T.PerspectiveCamera(30, 1, .1, 20)
 
   // One picture of each planner for each time of day, fetched when it's first needed.
   const loader = new T.TextureLoader(), pictures = new Map()
+  // A phone unpacks each picture away from the page's own work, and at the size it needs.
+  const small = async url => {
+    const t = new T.Texture(await createImageBitmap(await (await fetch(url)).blob(), {imageOrientation: 'flipY', resizeWidth: 1280, resizeHeight: 813, resizeQuality: 'high'}))
+    t.flipY = false; t.needsUpdate = true
+    return t
+  }
+  const fetched = url => light && window.createImageBitmap ? small(url).catch(() => loader.loadAsync(url)) : loader.loadAsync(url)
   let theme = root.dataset.theme in themes ? root.dataset.theme : 'day'
   const load = (name, time) => {
     const id = time === 'day' ? name : `${name}-${time}`
-    if (!pictures.has(id)) pictures.set(id, loader.loadAsync(`img/screens/${id}.webp`).then(t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy()); renderer.initTexture(t); return t }).catch(e => { pictures.delete(id); throw e }))
+    if (!pictures.has(id)) pictures.set(id, fetched(`img/screens/${id}.webp`).then(t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = Math.min(16, renderer.capabilities.getMaxAnisotropy()); renderer.initTexture(t); return t }).catch(e => { pictures.delete(id); throw e }))
     return pictures.get(id)
   }
   const dress = async (names, time) => {
@@ -183,13 +195,16 @@ async function start() {
 
   const names = ['Habits', 'Budget', 'Gym']
   relight(theme); await dress(names, theme)
-  let ratio = Math.min(2, Math.max(devicePixelRatio, 1.5)), box = '', last = 0, slow = 0, latest = null, gone = false
+  let ratio = Math.min(light ? 2.5 : 2, Math.max(devicePixelRatio, 1.5)), box = '', last = 0, slow = 0, latest = null, gone = false
   const fit = o => {
-    const id = [o.w, o.h, o.width, ratio].join()
+    const id = [o.w, o.h, o.width, ratio, o.y].join()
     if (id === box) return
     box = id
     // Very large windows are drawn at no more than about 6 million dots.
-    renderer.setPixelRatio(Math.min(ratio, Math.sqrt(6e6 / (o.w * o.h)))); renderer.setSize(o.w, o.h, false)
+    // A phone draws only the band the laptop moves in.
+    const top = light ? Math.max(0, Math.round(o.y - o.width * .72)) : 0, h = light ? Math.min(o.h - top, Math.round(o.width * 1.36)) : o.h
+    renderer.setPixelRatio(Math.min(ratio, Math.sqrt((light ? 1.3e6 : 6e6) / (o.w * h)))); renderer.setSize(o.w, h, false)
+    if (light) { canvas.style.top = top + 'px'; canvas.style.height = h + 'px'; camera.setViewOffset(o.w, o.h, 0, top, o.w, h) }
     // The CSS laptop is seen from 1450px away. Seen from the same place, both line up.
     camera.fov = 2 * Math.atan(o.h / 2 / 1450) / rad; camera.aspect = o.w / o.h
     camera.position.z = 1450 / o.width; camera.near = camera.position.z * .2; camera.far = camera.position.z * 3
@@ -214,8 +229,8 @@ async function start() {
     // Slow devices first get fewer pixels, then the CSS laptop.
     const now = performance.now(), wait = now - last
     last = now
-    slow = wait > 45 && wait < 250 ? slow + 1 : Math.max(0, slow - .5)
-    if (slow > 16) {
+    slow = wait > (light ? 30 : 45) && wait < 250 ? slow + 1 : Math.max(0, slow - .5)
+    if (slow > (light ? 9 : 16)) {
       slow = 0
       if (ratio > 1) ratio = Math.max(1, ratio * .7)
       else { gone = true; root.classList.remove('model'); renderer.dispose() }
