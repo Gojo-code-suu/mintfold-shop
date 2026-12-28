@@ -40,16 +40,17 @@ const mailIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6h17
 // and a WebP file for browsers that can't open AVIF. sizes tells the browser how wide the picture will be,
 // so a phone only downloads the small one.
 const picture = ({name, w, h, small, alt, sizes, now}) => `<picture><source type="image/avif" srcset="img/ui/${name}-small.avif ${small}w, img/ui/${name}.avif ${w}w" sizes="${sizes}"><img src="img/ui/${name}.webp" width="${w}" height="${h}" alt="${alt}" ${now ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></picture>`
-const tab = (p, i, sizes, more = {}) => picture({name: `${p.file}-tab${i + 1}`, w: 1140, h: 640, small: 640, sizes, alt: `The ${p.tabs[i][0]} ${p.id === 'cafe-menu' ? 'style' : 'tab'} of the ${p.name}, filled in with an example`, ...more})
+const tab = (p, i, sizes, more = {}) => picture({name: `${p.file}-tab${i + 1}`, w: 1140, h: 640, small: 640, sizes, alt: `The ${p.tabs[i][0]} page of the ${p.name}, filled in with an example`, ...more})
 const phone = (p, sizes, more = {}) => `<span class="phonepic">${picture({name: p.file + '-phone-tab', w: 780, h: 1688, small: 420, sizes, alt: `The ${p.name} on a phone`, ...more})}</span>`
 
 // WHAT THE PLANNERS DO. Every page takes these sentences from here, so they only need changing once.
-// Checked on 28 December 2026 against the 11 downloads on Payhip (Phone-Desktop edition), in Chrome at computer and phone size.
+// Checked on 28 December 2026 against the 11 Edition 4 files, in Chrome at computer and phone size.
 const facts = {
-  works: 'An up-to-date browser on a phone or computer.',
-  saves: 'By itself, in the browser you open it in. Export a backup now and then, because clearing your browser’s data deletes your entries.',
-  move: 'Choose Save copy, then send that file to your other device. There’s no automatic sync.',
-  get: 'A ZIP file with the planner and a short guide. It works offline and it’s yours to keep.'
+  works: 'Best on a computer, in Chrome, Edge or Firefox. The layout changes to fit a phone.',
+  saves: 'By itself, in the browser you use. Download a backup from Settings now and then, because clearing your browser’s data clears your entries.',
+  move: 'In Settings, save a copy with your entries and send that file to your other device. Devices don’t update each other.',
+  phone: 'On Android, open it with Chrome from the Files app. On an iPhone or iPad, Safari can’t open a saved planner, so you’d need another app that runs web page files.',
+  get: 'A ZIP file with the planner and a short guide. There’s a filled-in example to look at. It works offline and it’s yours to keep.'
 }
 const index = fs.readFileSync(path.join(out, 'index.html'), 'utf8')
 // Splits a heading so its words can rise one after another.
@@ -159,15 +160,17 @@ const sizes = '(max-width:640px) 70vw, (max-width:960px) 72vw, 50vw'
 const question = (q, a) => `<details><summary>${q}</summary><p>${a}</p></details>`
 // The questions people ask before paying. The first four are also on every planner's own page.
 const questions = [
-  ['Will it work on my phone?', `Every planner has a phone layout, and you open the file in your phone’s browser. Many iPhones only show a preview of a downloaded file, which you can’t fill in. If yours does that, use the planner on a computer. ${facts.move}`],
+  ['Will it work on my phone?', `Choose it for a computer first. The same file changes its layout to fit a phone, but we’ve only checked that on a computer, not on every phone. ${facts.phone}`],
   ['How does it save?', `${facts.saves} Nothing you type is sent to us, and private or incognito windows don’t keep it.`],
+  ['Can I move it to another device?', `Yes. ${facts.move}`],
+  ['I have an earlier version. Can I keep my entries?', 'Yes. Keep the old file until you’ve checked everything is there. Open the new planner in the same browser and it offers to bring in the entries it finds. If it finds none, use a backup from the old planner.'],
   ['Do I need an account?', 'No. You type an email address so your receipt and download link can reach you. Payhip runs the payment page, and you can ignore its “Log in” link.'],
   ['Can I get a refund?', 'Not for a change of mind once your download has started, so try the free sample first. You’ll tick a box to agree to this before you pay. If a file is faulty or isn’t what we described, we’ll fix it, replace it or give your money back. <a href="terms.html#cancel">Read the refund rules</a>'],
   ['What does paying by card ask for?', 'Your card details, name, postcode and mobile number. The card form is run by PayPal, but you don’t need a PayPal account. If you do have PayPal, that button is quicker.'],
   ['Can I use it more than once?', 'Yes, for yourself or your own business, as often as you like. Please don’t share or resell the files.'],
   ['Something went wrong with my order', `<a href="${contact}">Send us a message</a> with the planner’s name and the email you paid with. We reply within 2 working days.`]
 ]
-const start = 'Open the planner in your browser. Load the example to see how it works, or start blank and type your own.'
+const start = 'Open the planner in your browser. Look at the example to see how it works, or press Start and add your own.'
 const buying = (open = start) => `<ol class="steps">
       <li><h3>Buy it</h3><p>The payment page opens with your planner already in it. Type your email, then pay with PayPal or a card.</p></li>
       <li><h3>Download it</h3><p>Your download is ready as soon as you’ve paid, and the link is in your receipt email too. Unzip the file before you open it.</p></li>
@@ -179,7 +182,7 @@ for (const p of products) {
   // Three others to look at: the same group first, then the ones that follow in the list.
   const next = [...products.slice(products.indexOf(p) + 1), ...products.slice(0, products.indexOf(p))]
   const more = [...next.filter(x => x.group === p.group), ...next.filter(x => x.group !== p.group)].slice(0, 3)
-  const description = `${p.line} Try a working sample free, then download it for ${price(p)}. For phone and computer.`
+  const description = `${p.line} Try a working sample free, then download it for ${price(p)}. Best on a computer.`
   const alt = `The ${p.name} by Mintfold North`
   write(p.page, layout({
     head: meta({title: `${p.title} | Mintfold North`, description, page: p.page, image: p.id, alt}) + json({
@@ -192,7 +195,7 @@ for (const p of products) {
   ${crumbs([['Home', 'index.html'], [p.group, 'index.html#' + group], [p.name]])}
   <section class="top" data-id="${p.id}">
     <div id="stage" class="panel"><span class="sheet">${tab(p, 0, '(max-width:960px) 120vw, 70vw', {now: true})}</span>${save(p)}<div class="demo demo-${p.id}">${demoHtml(p)}</div></div>
-    <div class="intro"><h1 class="rise">${words(p.name)}</h1><p>${p.about}</p><p class="fits">Works on phones and computers. Many iPhones can only preview the file, so check you have a computer too.</p></div>
+    <div class="intro"><h1 class="rise">${words(p.name)}</h1><p>${p.about}</p><p class="fits">Best on a computer. The layout fits a phone too, but an iPhone needs another app to open the file.</p></div>
     <dl class="about">
       <div><dt>Works on</dt><dd>${facts.works}</dd></div>
       <div><dt>Saves</dt><dd>${facts.saves}</dd></div>
@@ -202,13 +205,13 @@ for (const p of products) {
     <div class="paybar"><b>${price(p)}</b><span>Pay once with PayPal or card.<span class="wide"> No account needed.</span></span><a class="btn buy" href="${buy(p)}" aria-label="Buy now: ${p.name}, ${price(p)}">Buy now</a></div>
   </section>
   <section class="look" data-id="${p.id}" aria-labelledby="look">
-    <div class="head"><h2 id="look">Look inside</h2><p>${p.id === 'cafe-menu' ? 'Two styles and three colours. These are real pictures of the template, with its own example text.' : 'These are real pictures of the planner, filled in with its own example.'}</p></div>
-    <div class="looktabs" role="tablist" aria-label="${p.id === 'cafe-menu' ? 'Styles' : 'Tabs in the planner'}">${p.tabs.map(([name], i) => `<button type="button" role="tab" id="tab${i}" aria-controls="view${i}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${name}</button>`).join('')}</div>
+    <div class="head"><h2 id="look">Look inside</h2><p>These are real pictures of the ${p.id === 'cafe-menu' ? 'menu maker' : 'planner'}, filled in with its own example.</p></div>
+    <div class="looktabs" role="tablist" aria-label="Pages inside">${p.tabs.map(([name], i) => `<button type="button" role="tab" id="tab${i}" aria-controls="view${i}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${name}</button>`).join('')}</div>
     <div class="lookbox"><div class="views">${p.tabs.map(([name, text], i) => `<div class="view" id="view${i}" role="tabpanel" aria-labelledby="tab${i}"${i ? ' data-off' : ''}><span class="sheet" role="group" aria-label="Picture of ${name}">${tab(p, i, '(max-width:960px) 92vw, 68vw')}</span><p>${text}</p></div>`).join('')}</div>${phone(p, '(max-width:960px) 56vw, 20vw')}</div>
   </section>
   <section class="after">
     <div class="head"><h2>After you buy</h2></div>
-    ${buying(p.id === 'cafe-menu' ? 'Open the menu in your browser. It starts as a finished example, so tap any words or price and type your own.' : start)}
+    ${buying(p.id === 'cafe-menu' ? 'Open the menu maker in your browser. Look at the example menu, or press Start and add your own items and prices.' : start)}
     <div class="later"><span id="later">Not ready? Send this page to yourself</span>
         <div class="plus" data-fallback="https://payhip.com/b/${p.key}">
           <div class="more-ways" id="ways"><a class="mail" href="#" aria-label="Email this page to myself">${mailIcon}</a><button class="copy" type="button" aria-label="Copy the link">${copyIcon}</button></div>
@@ -246,7 +249,7 @@ legal({page: 'terms.html', title: 'Terms',
   <h2>Who you’re buying from</h2>
   <p>${TRADER ? TRADER + '. ' : ''}Mintfold North is a small UK shop selling digital planners and templates. The quickest way to reach us is to <a href="${contact}">send a message</a>. We reply within 2 working days.</p>
   <h2>What you get</h2>
-  <p>A ZIP file to download. Nothing is posted to you. Ten of the products are planners that open in a web browser. The Café Menu is a printable A4 template that opens the same way. They need an up-to-date browser that runs downloaded web pages and allows downloads. They have a phone layout, but many iPhones only show a preview of a downloaded file, so use a computer if yours does. Each product’s page lists what’s inside, and you can try a sample before you buy.</p>
+  <p>A ZIP file to download. Nothing is posted to you. Ten of the products are planners and one is a menu maker, and they all open in a web browser. They need an up-to-date Chrome, Edge or Firefox that runs downloaded web pages and allows downloads. They’re best on a computer. The layout fits a phone too, but Safari on an iPhone or iPad can’t open a saved planner. Each product’s page lists what’s inside, and you can try a sample before you buy.</p>
   <p>Photos inside the planners are AI-generated. The names, figures and bookings in our pictures and samples are examples.</p>
   <h2>Price and payment</h2>
   <p>Prices are in pounds and you pay once. There’s no subscription. Payhip runs the payment page, and it shows the full total, including any tax, before you pay. Your order is agreed when Payhip confirms your payment.</p>
@@ -261,7 +264,7 @@ legal({page: 'terms.html', title: 'Terms',
   <h2>How you can use it</h2>
   <p>Use it as often as you like, for yourself or your own business, on any phone or computer you own. You can print it and change what’s in it. Please don’t share, resell or give away the files, or sell anything made from the planner itself. Menus you make with the Café Menu are yours to print and use.</p>
   <h2>Looking after your files</h2>
-  <p>The planners save by themselves in the browser you use, on that device only. There’s no cloud backup. Clearing your browser’s data, or using a private window, can lose what you typed, so export a backup or save a copy now and then and keep it somewhere safe.</p>
+  <p>The planners save by themselves in the browser you use, on that device only. There’s no cloud backup. Clearing your browser’s data, or using a private window, can lose what you typed, so download a backup or save a copy with your entries now and then and keep it somewhere safe.</p>
   <h2>What the planners are not</h2>
   <p>They help you keep track of things. They don’t give financial, medical or legal advice, so check anything important before you rely on it.</p>
   <h2>If things go wrong</h2>
@@ -346,10 +349,10 @@ const grid = products.map(p => card(p, sizes, true)).join('\n    ') + `
 const turner = `<nav class="turner" aria-label="Planners">${products.map((p, i) => `<a href="${p.page}" data-id="${p.id}">${p.name}</a>`).join('')}</nav>`
 const by = id => products.find(p => p.id === id), wide = '(max-width:960px) 100vw, 60vw'
 const what = [
-  ['budget', 'Type once, and it adds up', 'Fill in your own numbers and the totals change as you go. Want to see it working first? Load the example, then start blank when you’re ready.', `<span class="sheet">${tab(by('budget'), 0, wide)}</span>`],
-  ['habits', 'It saves as you type', `Your entries stay in your own browser, and the planner shows when it last saved. Nothing is sent to us. Export a backup now and then, because clearing your browser’s data deletes them.`, `<span class="sheet"><picture><img src="img/screens/Habits.webp" width="1280" height="813" alt="The Habit Tracker, with the words Saved automatically and the time" loading="lazy" decoding="async"></picture></span>`],
-  ['study', 'See how you’re doing', 'My Progress turns your entries into charts, a calendar and totals. Look at a day, a week, a month or a year.', `<span class="sheet">${picture({name: 'Habits-charts', w: 1280, h: 813, small: 640, sizes: wide, alt: 'The My Progress charts and calendar in the Habit Tracker'})}</span>`],
-  ['orders', 'A layout for your phone too', `The same file fits itself to a small screen. ${facts.move} Many iPhones only show a preview of the file, so use a computer if yours does.`, `<span class="phones">${['gym', 'orders', 'trip'].map(id => phone(by(id), '(max-width:960px) 34vw, 17vw')).join('')}</span>`]
+  ['budget', 'Type once, and it adds up', 'Add your own numbers and the totals change as you go. Want to see it working first? Look at the example, then start your own when you’re ready.', `<span class="sheet">${tab(by('budget'), 0, wide)}</span>`],
+  ['habits', 'It saves by itself', `Your entries stay in your own browser, and the top of the page shows when they were last saved. Nothing is sent to us. Download a backup now and then, because clearing your browser’s data clears them.`, `<span class="sheet">${picture({name: 'Habits-saved', w: 1280, h: 813, small: 640, sizes: wide, alt: 'The Habit Tracker, with the word Saved and the time at the top'})}</span>`],
+  ['study', 'See how you’re doing', 'My Progress turns your entries into charts, a calendar and totals. Look at a day, a week, a month, a year or your own dates.', `<span class="sheet">${picture({name: 'Habits-charts', w: 1280, h: 813, small: 640, sizes: wide, alt: 'The My Progress charts and calendar in the Habit Tracker'})}</span>`],
+  ['orders', 'A layout for your phone too', `The same file fits itself to a small screen. It works best on a computer, and an iPhone needs another app to open it. ${facts.move}`, `<span class="phones">${['gym', 'orders', 'trip'].map(id => phone(by(id), '(max-width:960px) 34vw, 17vw')).join('')}</span>`]
 ].map(([id, title, text, pic], i) => `<li data-id="${id}" style="--i:${i}"><div><h3>${title}</h3><p>${text}</p></div>${pic}</li>`).join('\n      ')
 let front = index
 for (const [name, made] of [['head', meta(home)], ['bar', header('#top', 'light')], ['names', turner], ['planners', grid], ['what', what], ['buying', buying()],

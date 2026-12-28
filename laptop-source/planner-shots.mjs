@@ -1,74 +1,85 @@
-// Photographs the real planners for the shop. Run it again whenever the downloads change:
-//   node planner-shots.mjs <folder with the 11 planner .html files, any depth> <folder for the pictures>
-// Every picture is the planner itself with its own example loaded. Nothing is drawn on or retouched.
+// Photographs the real planners (Edition 4 and later) for the shop. Run it again whenever the downloads change:
+//   node planner-shots.mjs <folder with the 11 planner .html files, any depth> <folder for the pictures> [names…]
+// Every picture is the planner itself with its own built-in example. Nothing is drawn on or retouched.
+// The planners sold before Edition 4 need the older version of this script, in commit 12459c3.
 import {chromium} from 'playwright'
 import fs from 'fs'
 import path from 'path'
 import sharp from 'sharp'
+// The pages shown under "Look inside", in the order of tabs in products.js.
+const pages = {
+  Habits: ['today', 'week', 'habits'], Budget: ['month', 'money', 'bills', 'pots', 'cats'], Gym: ['train', 'history', 'lifts', 'routines'],
+  Meals: ['week', 'shop', 'recipes', 'pantry'], Trip: ['trip', 'plan', 'pack', 'costs', 'todo'], Home: ['today', 'rooms', 'declutter', 'supplies'],
+  Study: ['today', 'week', 'subjects', 'results', 'tasks'], Wedding: ['plan', 'guests', 'money', 'seats', 'tasks', 'theday'],
+  Orders: ['orders', 'products', 'expenses', 'earnings'], Social: ['plan', 'posts', 'results'], 'Cafe-Menu': ['menu', 'design', 'allergens', 'versions']
+}
 const [src, out, ...only] = process.argv.slice(2)
-const files = fs.readdirSync(src, {recursive: true}).filter(f => f.endsWith('.html')).map(f => [path.basename(f, '.html'), path.resolve(src, f)]).filter(([n]) => !only.length || only.includes(n))
+const files = fs.readdirSync(src, {recursive: true}).filter(f => f.endsWith('.html')).map(f => [path.basename(f, '.html'), path.resolve(src, f)]).filter(([n]) => pages[n] && (!only.length || only.includes(n)))
 fs.mkdirSync(out, {recursive: true})
-const browser = await chromium.launch({channel: 'chrome', args: ['--no-sandbox', '--lang=en-GB'], env: {...process.env, LANG: 'en_GB.UTF-8', LANGUAGE: 'en_GB'}})
-// Playwright looks inside the planner's own components, so a button is found wherever it sits.
-const press = async (p, name) => { const b = p.getByRole('button', {name, exact: true}).locator('visible=true').first(); if (await b.count()) await b.click({timeout: 3000}).catch(() => {}) }
-async function ready(file, options) {
-  const context = await browser.newContext({locale: 'en-GB', reducedMotion: 'reduce', ...options}), p = await context.newPage()
-  p.on('dialog', d => d.accept())
+const browser = await chromium.launch({channel: 'chrome', args: ['--no-sandbox']})
+async function open(file, options, example = '#example') {
+  const context = await browser.newContext({locale: 'en-GB', timezoneId: 'Europe/London', reducedMotion: 'reduce', ...options}), p = await context.newPage()
   p.on('pageerror', e => console.log(path.basename(file), 'ERROR', e.message))
-  await p.goto('file://' + file); await p.waitForTimeout(500)
-  // On a phone this button is inside the options menu, so it is pressed directly.
-  await p.evaluate(() => [...document.querySelectorAll('button')].find(b => b.textContent.trim() === 'Load example')?.click()); await p.waitForTimeout(300); await press(p, 'Skip introduction'); await p.waitForTimeout(900)
+  await p.goto('file://' + file + example); await p.waitForSelector('.ready'); await p.waitForTimeout(700)
   return p
 }
-const tabs = p => p.$$eval('nav button', x => x.filter(b => !b.closest('[class*=dock],[class*=rail]') && !b.dataset.act).map(b => b.textContent.trim()))
+const go = async (p, page) => { await p.evaluate(x => { location.hash = x }, page); await p.waitForTimeout(700) }
+// Puts an element near the top of the window: the first match that's on the page.
+const top = (p, choices, gap) => p.evaluate(([choices, gap]) => {
+  const el = choices.map(c => document.querySelector('#main .page ' + c)).find(e => e?.offsetParent)
+  scrollTo({top: el.getBoundingClientRect().top + scrollY - gap, behavior: 'instant'})
+}, [choices, gap]).then(() => p.waitForTimeout(250))
+const afterHero = ['> .hero + *', '> .banner + *']
 async function one([name, file]) {
   const shot = (p, what, more) => p.screenshot({path: `${out}/${name}-${what}.png`, ...more})
-  const p = await ready(file, {viewport: {width: 1280, height: 813}})
-  await shot(p, 'screen')
-  const list = await tabs(p)
-  console.log(name, JSON.stringify(list))
-  if (name === 'Cafe-Menu') list.length = 0
-  await p.setViewportSize({width: 1280, height: 712})
-  const content = {clip: {x: 112, y: 0, width: 1140, height: 640}}
-  // The café menu has no tabs. It has two styles instead.
-  for (const [i, tab] of (list.length ? list : ['', '']).entries()) {
-    if (tab) await press(p, tab); else if (i) await press(p, 'Switch style')
-    // Bring the tab's own content to the top of the window.
-    await p.evaluate(tab => { const b = tab && [...document.querySelectorAll('nav button')].find(b => b.textContent.trim() === tab), photo = [...document.images].find(x => x.width > 200); const y = (b ? b.closest('nav') : photo).getBoundingClientRect().top + scrollY - (b ? 14 : 60); scrollTo({top: y, behavior: 'instant'}) }, tab)
-    await p.waitForTimeout(250)
-    await shot(p, 'tab' + (i + 1), content)
+  const p = await open(file, {viewport: {width: 1280, height: 813}})
+  // A little extra page, so the note about the example can scroll out of the picture.
+  await p.evaluate(() => { document.querySelector('#main').style.minHeight = '1600px' })
+  for (const mode of ['sunset', 'night', 'day']) {
+    await p.evaluate(m => document.querySelector(`[data-mode=${m}]`).click(), mode); await p.waitForTimeout(900)
+    await top(p, ['> .hero'], 20)
+    await shot(p, mode === 'day' ? 'screen' : 'screen-' + mode)
   }
-  // The habit tracker also shows the dashboard. It ignores the example until something is ticked, so tick some days.
-  if (name === 'Habits') {
-    await press(p, 'Weekly habits')
-    const days = p.locator('td input[type=checkbox]')
-    for (let i = 0; i < await days.count(); i++) if (i % 5 !== 3) await days.nth(i).click()
-    await p.setViewportSize({width: 1280, height: 813}); await p.waitForTimeout(900)
-    for (const view of ['Progress', 'Charts']) { await press(p, view); await p.waitForTimeout(900); await shot(p, view.toLowerCase()) }
+  if (name === 'Habits') { await go(p, 'progress'); await top(p, ['> .banner + *'], 20); await shot(p, 'charts') }
+  // Wide enough for the page beside the menu to be 1140 across.
+  await p.setViewportSize({width: 1400, height: 900})
+  for (const [i, page] of pages[name].entries()) {
+    await go(p, page); await top(p, afterHero, 14)
+    await p.evaluate(() => { document.querySelector('#main').style.minHeight = '1600px' }); await top(p, afterHero, 14)
+    await shot(p, 'tab' + (i + 1), {clip: {x: 246, y: 0, width: 1140, height: 640}})
   }
   await p.context().close()
-  const q = await ready(file, {viewport: {width: 390, height: 844}, deviceScaleFactor: 2, isMobile: true, hasTouch: true})
-  await shot(q, 'phone')
-  await q.evaluate(() => { const n = [...document.querySelectorAll('nav')].find(n => !n.querySelector('[data-act]') && n.querySelector('button')); if (n) scrollTo({top: n.getBoundingClientRect().top + scrollY - 138, behavior: 'instant'}) })
-  await q.waitForTimeout(250)
+  const q = await open(file, {viewport: {width: 390, height: 844}, deviceScaleFactor: 2, isMobile: true, hasTouch: true})
+  await top(q, afterHero, 74)
   await shot(q, 'phone-tab')
   await q.context().close()
+  // One planner in real use, to show the words "Saved" and the time.
+  if (name === 'Habits') {
+    const r = await open(file, {viewport: {width: 1280, height: 813}}, '')
+    await r.getByPlaceholder('Your first name').fill('Sam'); await r.getByRole('button', {name: 'Start', exact: true}).click(); await r.waitForTimeout(500)
+    for (const habit of ['Read 10 minutes', 'Drink water', 'Walk outside', 'Stretch']) {
+      // The first comes from the page's own suggestions. The rest are typed in.
+      if (habit === 'Read 10 minutes') await r.getByRole('button', {name: habit}).first().click()
+      else { await r.locator('#main').getByRole('button', {name: 'Add habit'}).first().click(); await r.locator('dialog[open] input').first().fill(habit) }
+      await r.waitForTimeout(400); await r.evaluate(() => document.querySelector('dialog[open] form').requestSubmit()); await r.waitForTimeout(600)
+    }
+    await r.waitForTimeout(900); await r.evaluate(() => scrollTo(0, 0)); await shot(r, 'saved'); await r.context().close()
+  }
 }
-// The web versions: AVIF for nearly every browser and WebP for the rest. The tabs and phone pictures go in ui/,
-// and screens/ holds what the 3D laptop shows.
+// The web versions: AVIF for nearly every browser and WebP for the rest. Pages and phones go in ui/, and screens/ holds
+// what the 3D laptop shows, one for each time of day.
 async function web() {
   for (const dir of ['ui', 'screens']) fs.mkdirSync(`${out}/${dir}`, {recursive: true})
-  const pictures = fs.readdirSync(out).filter(f => f.endsWith('.png') && (!only.length || only.some(n => f.startsWith(n + '-'))))
+  const pictures = fs.readdirSync(out).filter(f => f.endsWith('.png') && files.some(([n]) => f.startsWith(n + '-')))
   await Promise.all(pictures.map(async f => {
     const name = f.slice(0, -4), image = sharp(`${out}/${f}`)
-    if (name.endsWith('-screen')) return image.webp({quality: 84}).toFile(`${out}/screens/${name.slice(0, -7)}.webp`)
-    if (name.endsWith('-phone')) return
+    if (name.includes('-screen')) return image.webp({quality: 82}).toFile(`${out}/screens/${name.replace('-screen', '')}.webp`)
     await image.clone().avif({quality: 56}).toFile(`${out}/ui/${name}.avif`)
     await image.clone().webp({quality: 78}).toFile(`${out}/ui/${name}.webp`)
     await image.clone().resize({width: name.endsWith('-phone-tab') ? 420 : 640}).avif({quality: 56}).toFile(`${out}/ui/${name}-small.avif`)
   }))
 }
 const queue = [...files]
-await Promise.all([1, 2, 3, 4].map(async () => { while (queue.length) await one(queue.shift()) }))
+await Promise.all([1, 2, 3].map(async () => { while (queue.length) await one(queue.shift()).catch(e => console.log('FAILED', e.message)) }))
 await browser.close()
 await web()

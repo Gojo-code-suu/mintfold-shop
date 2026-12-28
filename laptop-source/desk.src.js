@@ -14,7 +14,7 @@ const still = () => { root.classList.remove('live'); stage.dispatchEvent(new Eve
 const times = {
   day:    {desk: 0xa5cdb9, key: 0xfff0d8, power: 165, from: [-6.2, 7.6, 3.2], at: .2, sky: 0xf0fff8, ground: 0x8fb8a4, fill: 1.25, env: .5, glow: 0, lamp: 0, spread: .56, screen: 1},
   sunset: {desk: 0xbb9a90, key: 0xffa45e, power: 300, from: [-7.6, 4.1, 1.5], at: 1.5, sky: 0xc79ac8, ground: 0x7d4a58, fill: .95, env: .34, glow: 1.5, lamp: 0, spread: .5, screen: .97},
-  night:  {desk: 0x51697a, key: 0x9dbbf5, power: 62, from: [-5.6, 7.4, 2.2], at: .2, sky: 0x55648f, ground: 0x1b2133, fill: .6, env: .13, glow: 5, lamp: 46, spread: .54, screen: .9}
+  night:  {desk: 0x51697a, key: 0x9dbbf5, power: 62, from: [-5.6, 7.4, 2.2], at: .2, sky: 0x55648f, ground: 0x1b2133, fill: .6, env: .13, glow: 5, lamp: 46, spread: .54, screen: 1.12}
 }
 
 const Q = Math.PI / 2
@@ -172,7 +172,10 @@ async function start() {
 
   // Screens are fetched the first time they are wanted.
   const loader = new T.TextureLoader(), screens = new Map()
-  const screen = id => {
+  // One picture of each planner for each time of day.
+  let theme = root.dataset.theme in times ? root.dataset.theme : 'day'
+  const screen = (name, time = theme) => {
+    const id = time === 'day' ? name : `${name}-${time}`
     if (!screens.has(id)) screens.set(id, loader.loadAsync(`img/screens/${id}.webp`).then(t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = Math.min(8, R.capabilities.getMaxAnisotropy()); R.initTexture(t); return t }).catch(e => { screens.delete(id); throw e }))
     return screens.get(id)
   }
@@ -261,7 +264,7 @@ async function start() {
       if (flip.t > .84) {
         folds.forEach(f => { f.faces.forEach(m => { m.material.map = flip.map; m.material.color.setScalar(light.screen) }); f.pivot.rotation.y = 0; f.pivot.position.z = .004 })
         flip = null
-        if (queue) { const id = queue; queue = null; show(id) }
+        if (queue) { const id = queue; queue = null; if (id === shown) shown = ''; show(id) }
       }
       moving = true
     }
@@ -286,7 +289,13 @@ async function start() {
   stage.addEventListener('planner', e => show(e.detail))
   stage.addEventListener('planner-soon', e => screen(e.detail).catch(() => {}))
   new MutationObserver(() => {
-    const to = times[root.dataset.theme]
+    theme = root.dataset.theme
+    const to = times[theme], id = shown
+    if (flip) queue = id
+    screen(id).then(map => {
+      if (shown !== id || theme !== root.dataset.theme || flip) return
+      folds.forEach(f => f.faces.forEach(m => { m.material.map = map })); wake()
+    }).catch(() => {})
     if (calm.matches) { light = {...to}; relight(); return wake() }
     blend = {from: light, to, t: 0}; wake()
   }).observe(root, {attributeFilter: ['data-theme']})
@@ -308,7 +317,7 @@ async function start() {
   canvas.addEventListener('webglcontextlost', () => { if (!dead) { dead = true; still() } })
 
   fit(); relight()
-  if (making) return Object.assign(window, {desk: {paint, now, times, show: async id => { const m = await screen(id); folds.forEach(f => f.faces.forEach(x => { x.material.map = m })) }, time: t => { light = {...times[t]}; relight() }, flipTo: (id, t) => screen(id).then(map => { folds.forEach((f, i) => { f.faces[1].material.map = map; const a = soft(Math.max(0, Math.min(1, (t - i * .11) / .62))) * Math.PI; f.pivot.rotation.y = a; f.pivot.position.z = .004 + Math.sin(a) * third() }) }), fit}})
+  if (making) return Object.assign(window, {desk: {paint, now, times, show: async id => { const m = await screen(id); folds.forEach(f => f.faces.forEach(x => { x.material.map = m })) }, time: async t => { theme = t; const m = await screen(shown); folds.forEach(f => f.faces.forEach(x => { x.material.map = m })); light = {...times[t]}; relight() }, flipTo: (id, t) => screen(id).then(map => { folds.forEach((f, i) => { f.faces[1].material.map = map; const a = soft(Math.max(0, Math.min(1, (t - i * .11) / .62))) * Math.PI; f.pivot.rotation.y = a; f.pivot.position.z = .004 + Math.sin(a) * third() }) }), fit}})
   await R.compileAsync(S, camera)
   want.scroll = now.scroll = calm.matches ? 0 : Math.min(1, scrollY / hero.offsetHeight)
   light = {...times[root.dataset.theme] || times.day}; relight(); paint()

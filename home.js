@@ -129,7 +129,7 @@ function begin() {
   if (asked) return
   asked = true
   const s = document.createElement('script')
-  s.src = 'desk.js?v=3'
+  s.src = 'desk.js?v=4'
   s.onerror = asLinks
   document.body.append(s)
 }
