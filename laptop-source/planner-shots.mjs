@@ -32,7 +32,7 @@ const top = (p, choices, gap) => p.evaluate(([choices, gap]) => {
 const afterHero = ['> .hero + *', '> .banner + *']
 async function one([name, file]) {
   const shot = (p, what, more) => p.screenshot({path: `${out}/${name}-${what}.png`, ...more})
-  const p = await open(file, {viewport: {width: 1280, height: 813}})
+  const p = await open(file, {viewport: {width: 1280, height: 813}, deviceScaleFactor: 2})
   // A little extra page, so the note about the example can scroll out of the picture.
   await p.evaluate(() => { document.querySelector('#main').style.minHeight = '1600px' })
   for (const mode of ['sunset', 'night', 'day']) {
@@ -49,13 +49,13 @@ async function one([name, file]) {
     await shot(p, 'tab' + (i + 1), {clip: {x: 246, y: 0, width: 1140, height: 640}})
   }
   await p.context().close()
-  const q = await open(file, {viewport: {width: 390, height: 844}, deviceScaleFactor: 2, isMobile: true, hasTouch: true})
+  const q = await open(file, {viewport: {width: 390, height: 844}, deviceScaleFactor: 3, isMobile: true, hasTouch: true})
   await top(q, afterHero, 74)
   await shot(q, 'phone-tab')
   await q.context().close()
   // One planner in real use, to show the words "Saved" and the time.
   if (name === 'Habits') {
-    const r = await open(file, {viewport: {width: 1280, height: 813}}, '')
+    const r = await open(file, {viewport: {width: 1280, height: 813}, deviceScaleFactor: 2}, '')
     await r.getByPlaceholder('Your first name').fill('Sam'); await r.getByRole('button', {name: 'Start', exact: true}).click(); await r.waitForTimeout(500)
     for (const habit of ['Read 10 minutes', 'Drink water', 'Walk outside', 'Stretch']) {
       // The first comes from the page's own suggestions. The rest are typed in.
@@ -66,17 +66,20 @@ async function one([name, file]) {
     await r.waitForTimeout(900); await r.evaluate(() => scrollTo(0, 0)); await shot(r, 'saved'); await r.context().close()
   }
 }
-// The web versions: AVIF for nearly every browser and WebP for the rest. Pages and phones go in ui/, and screens/ holds
+// The web versions: AVIF for nearly every browser and WebP for the rest. Every photograph is taken at twice the size or more,
+// so -large is sharp on a high-resolution screen and the smaller sizes are shrunk from it, never stretched. Pages and phones go in ui/, and screens/ holds
 // what the 3D laptop shows, one for each time of day.
 async function web() {
   for (const dir of ['ui', 'screens']) fs.mkdirSync(`${out}/${dir}`, {recursive: true})
   const pictures = fs.readdirSync(out).filter(f => f.endsWith('.png') && files.some(([n]) => f.startsWith(n + '-')))
   await Promise.all(pictures.map(async f => {
     const name = f.slice(0, -4), image = sharp(`${out}/${f}`)
-    if (name.includes('-screen')) return image.webp({quality: 82}).toFile(`${out}/screens/${name.replace('-screen', '')}.webp`)
-    await image.clone().avif({quality: 56}).toFile(`${out}/ui/${name}.avif`)
-    await image.clone().webp({quality: 78}).toFile(`${out}/ui/${name}.webp`)
-    await image.clone().resize({width: name.endsWith('-phone-tab') ? 420 : 640}).avif({quality: 56}).toFile(`${out}/ui/${name}-small.avif`)
+    if (name.includes('-screen')) return image.resize({width: 1920}).webp({quality: 88, smartSubsample: true}).toFile(`${out}/screens/${name.replace('-screen', '')}.webp`)
+    const phone = name.endsWith('-phone-tab'), {width} = await image.metadata(), normal = phone ? 780 : width / 2
+    if (!phone) await image.clone().avif({quality: 60}).toFile(`${out}/ui/${name}-large.avif`)
+    await image.clone().resize({width: normal}).avif({quality: 66}).toFile(`${out}/ui/${name}.avif`)
+    await image.clone().resize({width: normal}).webp({quality: 84}).toFile(`${out}/ui/${name}.webp`)
+    await image.clone().resize({width: phone ? 420 : 640}).avif({quality: 66}).toFile(`${out}/ui/${name}-small.avif`)
   }))
 }
 const queue = [...files]

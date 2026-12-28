@@ -57,7 +57,7 @@ function speckle() {
   c.width = c.height = n
   const d = g.createImageData(n, n)
   let s = 7
-  for (let i = 0; i < d.data.length; i += 4) { s = (s * 16807) % 2147483647; const v = 226 + (s % 30); d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255 }
+  for (let i = 0; i < d.data.length; i += 4) { s = (s * 16807) % 2147483647; const v = 240 + (s % 10); d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255 }
   g.putImageData(d, 0, 0)
   const t = new T.CanvasTexture(c)
   t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(26, 26); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4
@@ -149,7 +149,7 @@ function build(R) {
   S.add(sheet)
 
   const key = new T.SpotLight(0xffffff, 1, 0, .5, .35, 1.1)
-  key.map = windowPattern(); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 5; key.shadow.blurSamples = 14; key.shadow.bias = -.0004; key.shadow.camera.near = 3; key.shadow.camera.far = 24
+  key.map = windowPattern(); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 5; key.shadow.blurSamples = 25; key.shadow.bias = -.0004; key.shadow.camera.near = 3; key.shadow.camera.far = 24
   key.target.position.set(.2, 0, .3)
   const fill = new T.HemisphereLight(), glow = new T.SpotLight(0xf3fff9, 0, 7, 1.15, 1, 1.4), lamp = new T.SpotLight(0xffb873, 0, 0, .5, 1, 1.4)
   glow.position.set(0, 1.9, .5); glow.target.position.set(0, 0, .9); lap.add(glow, glow.target)
@@ -176,7 +176,7 @@ async function start() {
   let theme = root.dataset.theme in times ? root.dataset.theme : 'day'
   const screen = (name, time = theme) => {
     const id = time === 'day' ? name : `${name}-${time}`
-    if (!screens.has(id)) screens.set(id, loader.loadAsync(`img/screens/${id}.webp`).then(t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = Math.min(8, R.capabilities.getMaxAnisotropy()); R.initTexture(t); return t }).catch(e => { screens.delete(id); throw e }))
+    if (!screens.has(id)) screens.set(id, loader.loadAsync(`img/screens/${id}.webp`).then(t => { t.colorSpace = T.SRGBColorSpace; t.anisotropy = Math.min(16, R.capabilities.getMaxAnisotropy()); R.initTexture(t); return t }).catch(e => { screens.delete(id); throw e }))
     return screens.get(id)
   }
   let shown = stage.dataset.screen || 'Habits'
@@ -192,7 +192,8 @@ async function start() {
     tall: {w: 780, h: 1500, pos: [.5, 1], reach: 20.4, x: .005, y: -.245}
   }
   const wide = matchMedia('(min-aspect-ratio: 6/5)'), tall = matchMedia('(max-aspect-ratio: 13/20)')
-  let ratio = Math.min(devicePixelRatio, 2), size = '', shot = stills.wide
+  // Drawn a little larger than the screen needs, so the writing on the laptop stays crisp.
+  let ratio = Math.min(devicePixelRatio * 1.5, 2), size = '', shot = stills.wide
   const fit = () => {
     const w = stage.clientWidth, h = stage.clientHeight
     const s = stills[making || (wide.matches ? 'wide' : tall.matches ? 'tall' : 'mid')]

@@ -39,7 +39,7 @@ const mailIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6h17
 // Pictures of the real planners, made by laptop-source/planner-shots.mjs. Each has a small and a large AVIF file,
 // and a WebP file for browsers that can't open AVIF. sizes tells the browser how wide the picture will be,
 // so a phone only downloads the small one.
-const picture = ({name, w, h, small, alt, sizes, now}) => `<picture><source type="image/avif" srcset="img/ui/${name}-small.avif ${small}w, img/ui/${name}.avif ${w}w" sizes="${sizes}"><img src="img/ui/${name}.webp" width="${w}" height="${h}" alt="${alt}" ${now ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></picture>`
+const picture = ({name, w, h, small, alt, sizes, now}) => `<picture><source type="image/avif" srcset="img/ui/${name}-small.avif ${small}w, img/ui/${name}.avif ${w}w${name.endsWith('-phone-tab') ? '' : `, img/ui/${name}-large.avif ${w * 2}w`}" sizes="${sizes}"><img src="img/ui/${name}.webp" width="${w}" height="${h}" alt="${alt}" ${now ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></picture>`
 const tab = (p, i, sizes, more = {}) => picture({name: `${p.file}-tab${i + 1}`, w: 1140, h: 640, small: 640, sizes, alt: `The ${p.tabs[i][0]} page of the ${p.name}, filled in with an example`, ...more})
 const phone = (p, sizes, more = {}) => `<span class="phonepic">${picture({name: p.file + '-phone-tab', w: 780, h: 1688, small: 420, sizes, alt: `The ${p.name} on a phone`, ...more})}</span>`
 
@@ -132,7 +132,7 @@ const layout = ({head, body, tone, scripts = ''}) => `<!DOCTYPE html>
 ${head}<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f3f8f3">
 <script src="theme.js"></script>
-<link rel="stylesheet" href="shop.css?v=4">
+<link rel="stylesheet" href="shop.css?v=5">
 <link rel="stylesheet" href="theme.css?v=3">
 </head>
 <body>
@@ -156,7 +156,7 @@ const card = (p, sizes, shop) => `<article data-id="${p.id}">
       <div class="row"><a class="btn buy" href="${buy(p)}" aria-label="Buy now: ${p.name}, ${price(p)}">Buy now</a><a class="btn try" href="${p.page}" aria-label="Try it: ${p.name}, free sample">Try it</a></div>` : ''}
     </article>`
 // A card's picture is wider than the card, so the planner stays readable.
-const sizes = '(max-width:640px) 70vw, (max-width:960px) 72vw, 50vw'
+const sizes = '(max-width:640px) 70vw, (max-width:960px) 72vw, 60vw'
 const question = (q, a) => `<details><summary>${q}</summary><p>${a}</p></details>`
 // The questions people ask before paying. The first four are also on every planner's own page.
 const questions = [

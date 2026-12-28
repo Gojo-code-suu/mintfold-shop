@@ -91,7 +91,7 @@ function pick(p) {
   const panel = $('#trypanel')
   panel.className = 'panel'
   panel.dataset.id = p.id
-  panel.innerHTML = `<span class="sheet"><picture><source type="image/avif" srcset="img/ui/${p.file}-tab1-small.avif 640w, img/ui/${p.file}-tab1.avif 1140w" sizes="(max-width:960px) 120vw, 70vw"><img src="img/ui/${p.file}-tab1.webp" width="1140" height="640" alt="The ${p.name}, filled in with an example" loading="lazy" decoding="async"></picture></span><div></div>`
+  panel.innerHTML = `<span class="sheet"><picture><source type="image/avif" srcset="img/ui/${p.file}-tab1-small.avif 640w, img/ui/${p.file}-tab1.avif 1140w, img/ui/${p.file}-tab1-large.avif 2280w" sizes="(max-width:960px) 120vw, 70vw"><img src="img/ui/${p.file}-tab1.webp" width="1140" height="640" alt="The ${p.name}, filled in with an example" loading="lazy" decoding="async"></picture></span><div></div>`
   mountDemo(panel.lastChild, p)
 }
 $('#picks').onclick = e => { const p = products.find(p => p.id === e.target.dataset.id); if (p) { change('picking', () => pick(p)); count('sample/' + p.id) } }
@@ -129,7 +129,7 @@ function begin() {
   if (asked) return
   asked = true
   const s = document.createElement('script')
-  s.src = 'desk.js?v=4'
+  s.src = 'desk.js?v=5'
   s.onerror = asLinks
   document.body.append(s)
 }
