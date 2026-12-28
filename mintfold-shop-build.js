@@ -78,7 +78,7 @@ ${noindex || !SITE ? `<meta name="robots" content="noindex${SITE ? '' : ', nofol
 <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 ${icons}`
 const home = {title: 'Mintfold North: digital planners you buy once', page: '', image: 'shop',
-  description: '11 digital planners and templates from £2.99, for phone and computer. Try a working sample of each one free, pay once and download. No subscription.',
+  description: '11 digital planners and templates from £2.99, best on a computer. Try a working sample of each one free, pay once and download. No subscription.',
   alt: 'A green laptop on a sunlit mint desk, showing the Mintfold North Habit Tracker'}
 
 const footer = `<footer data-tone="dark">
@@ -160,7 +160,7 @@ const sizes = '(max-width:640px) 70vw, (max-width:960px) 72vw, 50vw'
 const question = (q, a) => `<details><summary>${q}</summary><p>${a}</p></details>`
 // The questions people ask before paying. The first four are also on every planner's own page.
 const questions = [
-  ['Will it work on my phone?', `Choose it for a computer first. The same file changes its layout to fit a phone, but we’ve only checked that on a computer, not on every phone. ${facts.phone}`],
+  ['Will it work on my phone?', `Choose it for a computer first. The same file changes its layout to fit a phone, but we’ve only checked that on a computer, not on a real phone. ${facts.phone}`],
   ['How does it save?', `${facts.saves} Nothing you type is sent to us, and private or incognito windows don’t keep it.`],
   ['Can I move it to another device?', `Yes. ${facts.move}`],
   ['I have an earlier version. Can I keep my entries?', 'Yes. Keep the old file until you’ve checked everything is there. Open the new planner in the same browser and it offers to bring in the entries it finds. If it finds none, use a backup from the old planner.'],
