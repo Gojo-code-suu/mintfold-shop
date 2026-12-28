@@ -251,3 +251,185 @@ footer,.lost,.seeall,#grid.all article:first-child .tile {
 @media(prefers-reduced-motion:reduce){
   .sky-control *,.sky-control *::before,.sky-control *::after {animation:none!important;transition:none!important}
 }
+
+/* Mintfold glass. Shared screen tokens for the shop and private editors. */
+@property --mf-east {syntax:"<color>";inherits:true;initial-value:#91dfc5}
+@property --mf-west {syntax:"<color>";inherits:true;initial-value:#c4baff}
+@property --mf-south {syntax:"<color>";inherits:true;initial-value:#ffcfaa}
+@media screen {
+  :root {
+    --mf-east:#92e2c9bb; --mf-west:#c6baffa6; --mf-south:#ffd5b394;
+    --mf-glass:#ffffff78; --mf-float:#fffefadb; --mf-input:#ffffff9c;
+    --mf-rim:#ffffffea; --mf-lip:#ffffff; --mf-tint:#ffffff9c;
+    --mf-depth:#203d3a13; --mf-base:#28443b1a;
+    --mf-light:linear-gradient(126deg,var(--mf-tint),transparent 38%,transparent 71%,#ffffff09),
+      linear-gradient(178deg,#ffffff0a,transparent 55%);
+    --mf-edge:inset 0 1px 0 var(--mf-lip),inset 1px 0 0 #ffffff16,inset 0 -1px 0 var(--mf-base);
+    --mf-lift:var(--mf-edge),0 2px 4px var(--mf-depth),0 12px 34px -10px var(--mf-depth);
+    --mf-pop:var(--mf-edge),0 3px 7px var(--mf-depth),0 20px 44px -12px var(--mf-base);
+    --mf-sky:radial-gradient(ellipse 49% 32% at 99% 32%,var(--mf-east),transparent 100%),
+      radial-gradient(ellipse 58% 32% at 6% 32%,var(--mf-west),transparent 100%),
+      radial-gradient(ellipse 55% 37% at 53% 63%,var(--mf-south),transparent 100%),
+      radial-gradient(ellipse 49% 21% at 0 79%,var(--mf-east),transparent 100%);
+    --mf-frost:blur(22px) saturate(138%);
+    --mf-polish:linear-gradient(165deg,#ffffff24,transparent 49%,#11012b08);
+    --mf-button:inset 0 1px 1px #ffffff69,inset 0 -1px 1px #15192727,0 4px 10px -4px var(--mf-base);
+  }
+  :root[data-theme=sunset] {
+    --mf-east:#d879617a; --mf-west:#9865cb94; --mf-south:#d0518870;
+    --mf-glass:#37243e97; --mf-float:#37253fdf; --mf-input:#281c33a3;
+    --mf-rim:#ffd2ce3b; --mf-lip:#ffe8d849; --mf-tint:#ffc6af27;
+    --mf-depth:#1a08223b; --mf-base:#13061f52;
+  }
+  :root[data-theme=night] {
+    --mf-east:#4a63ad77; --mf-west:#674bbb99; --mf-south:#523d878c;
+    --mf-glass:#201e309e; --mf-float:#211f30df; --mf-input:#17152999;
+    --mf-rim:#dfd9ff32; --mf-lip:#eceaff45; --mf-tint:#cec5ff22;
+    --mf-depth:#0c071d45; --mf-base:#08061b57;
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    :root.sky-ready {transition:background-color .62s,color .62s,--mf-east .62s,--mf-west .62s,--mf-south .62s}
+  }
+  @media(prefers-reduced-transparency:reduce),(forced-colors:active) {
+    :root:root[data-theme] {
+      --mf-sky:none; --mf-light:none; --mf-frost:none; --mf-polish:none;
+      --mf-glass:var(--surface); --mf-float:var(--surface); --mf-input:var(--field)
+    }
+  }
+}
+
+/* Shop glass. Leave the laptop, product photography and scroll layers intact. */
+@media screen {
+  body,main#top {
+    background-image:var(--mf-sky);background-size:100% 1250px;background-repeat:repeat-y;
+    background-position:center -130px
+  }
+  .showframe {
+    background-image:radial-gradient(ellipse 68% 76% at 100% 65%,var(--mf-east),transparent),
+      radial-gradient(ellipse 58% 78% at 0 12%,var(--mf-west),transparent),
+      radial-gradient(ellipse 47% 38% at 19% 111%,var(--mf-south),transparent)
+  }
+  .orbitals,.orbitals:before,.orbitals:after {
+    background-image:linear-gradient(144deg,#ffffff0c,transparent 42%,#ffffff03);
+    box-shadow:inset 1px 1px 1px #ffffff38,inset -1px -1px 1px var(--halo)
+  }
+  .showframe .display-glass {isolation:isolate;transform:translateZ(1.5px)}
+  .orbitals {background-image:linear-gradient(140deg,#ffffff26,transparent 44%,#ffffff0a)}
+  .showframe .caption:first-child p,.showframe .caption:last-child p {
+    position:relative;width:fit-content;isolation:isolate
+  }
+  .showframe .caption:first-child p:before,.showframe .caption:last-child p:before {
+    content:"";position:absolute;inset:-7px -19px;z-index:-1;pointer-events:none;
+    border:1px solid var(--mf-rim);border-radius:36px;background:var(--mf-light),var(--mf-glass);
+    box-shadow:var(--mf-lift)
+  }
+  .showframe .scene-nav .turn-button:not(:hover),.showframe .scene-dots,
+  .sky-control .sky-sound:not(:hover),.sort>button,.find input,
+  #groups button[aria-pressed=false]:not(:hover),#picks button[aria-pressed=false]:not(:hover),
+  article .try:not(:hover),.mail {
+    background:var(--mf-light),var(--mf-glass);box-shadow:var(--mf-edge),0 3px 10px var(--mf-depth);
+    border-color:var(--mf-rim)
+  }
+  .showframe .scene-dots {border-radius:36px;box-shadow:var(--mf-lift),0 0 0 1px var(--mf-rim)}
+  .scene-nav .scene-dots button:before {width:68%;height:4px}
+  .showframe .scene-dots button[aria-pressed=true]:before {background-color:var(--title)}
+  .showframe .scene-nav {border-top-color:var(--halo)}
+  #bar:is(.dark,.light) :is(nav,.quick),#bar .links.open,
+  .sort #orders,.paybar,.stick,.choices,.ask-visits,.demo {
+    background:var(--mf-light),var(--mf-float);
+    border-color:var(--mf-rim);box-shadow:var(--mf-pop),0 0 0 1px var(--mf-rim);
+    -webkit-backdrop-filter:var(--mf-frost);backdrop-filter:var(--mf-frost)
+  }
+  /* Capture the two floating pieces separately so the page below stays in the blur. */
+  #bar {view-transition-name:none}
+  #bar nav {view-transition-name:bar}
+  #bar .quick {view-transition-name:quick}
+  ::view-transition-group(quick) {z-index:9}
+  #bar:is(.dark,.light) :is(nav,.quick) {box-shadow:var(--mf-pop)}
+  #bar .links.open {
+    background-color:color-mix(in srgb,var(--surface) 86%,var(--mf-float));
+    clip-path:inset(0 round 22px)
+  }
+  #bar .sky-sound:not(:hover) {background-color:var(--mf-float)}
+  #bar .links.open,.sort #orders,.choices,.ask-visits,.demo {border-radius:22px}
+  .sort:has(.open)>button {background:var(--surface)}
+  .paybar,.stick {border-radius:24px}
+  .btn,.find input,#groups button,.sort>button {border-radius:32px}
+  #picks button {border-radius:16px}
+  .btn.buy,.caption .btn,#groups button[aria-pressed=true],.ask-visits .btn,
+  #picks button[aria-pressed=true],.scene b,.mail span {
+    background-image:var(--mf-polish);box-shadow:var(--mf-button)
+  }
+  #grid,.cards {gap:clamp(14px,1.6vw,28px)}
+  #grid article,.cards article,#how li,.questions details {
+    background:var(--mf-light),var(--mf-glass);border:1px solid var(--mf-rim);
+    border-radius:26px;box-shadow:var(--mf-lift);min-width:0
+  }
+  #grid article,.cards article {
+    padding:clamp(12px,1.4vw,24px);overflow-wrap:anywhere
+  }
+  #grid .shelf,.cards .shelf {margin:-6px}
+  .tile {border-radius:20px;position:relative}
+  .tile:after,.panel:after {
+    content:"";pointer-events:none;position:absolute;inset:0;border-radius:inherit;
+    box-shadow:inset 0 1px 1px #ffffff80,inset 0 0 0 1px #ffffff26
+  }
+  .tile:after {box-shadow:inset 1px 1px 1px #ffffff66,inset 0 0 0 1px #ffffff26}
+  .shelf .heart,#grid article .shelf .heart {
+    border-radius:50%;background:var(--mf-light),var(--mf-float);box-shadow:var(--mf-lift)
+  }
+  .row .btn {padding-inline:clamp(12px,1.6vw,26px)}
+  .panel,.inside>div,.inside img,.picktext {border-radius:26px;box-shadow:var(--mf-lift)}
+  .demo :is(input:not([type=checkbox]),select),.find input {
+    background:var(--mf-input);box-shadow:inset 0 2px 4px var(--mf-depth),0 1px 0 var(--mf-rim);
+    border-color:var(--edge)
+  }
+  .demo :is(input:not([type=checkbox]),select) {border-radius:12px}
+  .demo [aria-invalid] {border-color:var(--error)!important}
+  .demo select option {color:var(--ink);background:var(--surface)}
+  .demo .answer {border-radius:14px;box-shadow:var(--mf-button)}
+  .questions details {border-radius:20px;padding-inline:clamp(16px,2vw,26px);margin-bottom:10px}
+  .questions details[open] {background-color:var(--mf-float);box-shadow:var(--mf-pop)}
+  .words {position:relative;isolation:isolate}
+  .words:before {
+    content:"";position:absolute;inset:86px 0 36px;border-radius:28px;
+    background:var(--mf-light),var(--mf-glass);box-shadow:var(--mf-lift);
+    border:1px solid var(--mf-rim);z-index:-1
+  }
+  .words {padding-top:clamp(120px,11vw,148px)}
+  .picktext,.inside>div,.seeall,.lost,footer {
+    background-image:radial-gradient(ellipse 83% 130% at 0 0,#ffffff15,transparent 78%),
+      linear-gradient(140deg,#ffffff0a,transparent 55%,#ffffff07);
+    box-shadow:inset 0 1px 0 #ffffff4d
+  }
+  footer nav {border-top-color:#ffffff42}
+  @media(hover:hover) {
+    #grid article:hover,.cards article:hover {box-shadow:var(--mf-pop);border-color:var(--mf-lip)}
+    .scene-dots button:hover:before {background-color:var(--title)}
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .sky-ready :is(#grid article,.cards article,.scene-dots),.sky-ready .caption p:before {transition:var(--fade)}
+  }
+  @media(max-width:740px) {
+    .showframe .caption:first-child p:before,.showframe .caption:last-child p:before {inset:-5px -14px}
+    .showframe .caption:first-child p,.showframe .caption:last-child p {max-width:min(74vw,28ch)}
+    .showframe .scene-dots {box-shadow:var(--mf-edge)}
+    .scene-nav .scene-dots button {width:clamp(34px,10vw,40px)}
+    .demo {border-radius:19px}
+  }
+  @media(max-width:640px) {
+    #grid {gap:14px 10px}
+    #grid article {padding:10px;border-radius:21px}
+    #grid .shelf {margin:-4px}
+    #grid .tile {border-radius:16px}
+    #grid article:not(.all article:first-child) h3 {font-size:clamp(1.32rem,6vw,1.55rem)}
+    #grid article:not(.all article:first-child) .btn {padding-inline:4px;font-size:clamp(.82rem,3.7vw,.97rem)}
+    #grid .name {margin-top:14px;gap:6px}
+    #grid .row {padding-top:14px}
+    .questions details {border-radius:18px}
+    .words:before {inset-inline:6px}
+  }
+  @media(max-height:650px) {
+    .showframe .caption:first-child p:before,.showframe .caption:last-child p:before {inset:-4px -10px}
+  }
+}
