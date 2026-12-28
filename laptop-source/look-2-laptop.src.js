@@ -130,6 +130,8 @@ function build(renderer) {
   })
   // Glass: only its reflections are drawn, on top of the picture.
   const glass = new T.Mesh(face(W - .008, H - .008, R - .004), new T.MeshPhysicalMaterial({color: 0, roughness: .12, metalness: 0, transparent: true, blending: T.AdditiveBlending, depthWrite: false, envMapIntensity: .55, specularIntensity: .8}))
+  // However bright a reflection gets as the laptop turns, the planner behind it stays easy to read.
+  glass.material.onBeforeCompile = p => { p.fragmentShader = p.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight = min(outgoingLight, vec3(.03));\n#include <opaque_fragment>') }
   glass.position.set(0, H / 2 + .004, .0026); glass.renderOrder = 5; lid.add(glass)
   // The Mintfold mark, set into the back in polished metal.
   const mark = new T.Group(), shiny = new T.MeshPhysicalMaterial({color: 0xc9f5e1, metalness: .9, roughness: .16})

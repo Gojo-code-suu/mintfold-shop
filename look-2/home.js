@@ -190,7 +190,7 @@ function setupShowroom() {
   function fetchModel(){
     if(navigator.connection?.saveData || !window.WebGL2RenderingContext) return document.dispatchEvent(new Event('laptop'))
     const file=document.createElement('script')
-    file.src='laptop.js?v=1'
+    file.src='laptop.js?v=2'
     file.onerror=()=>document.dispatchEvent(new Event('laptop'))
     document.body.append(file)
   }
