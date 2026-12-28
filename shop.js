@@ -138,6 +138,10 @@ if (tabs.length) {
     views.forEach((v, k) => v.toggleAttribute('data-off', k !== i))
     move(views[i].firstElementChild, [{opacity: 0, transform: 'perspective(1200px) rotateY(-14deg) translateX(5%)'}, {opacity: 1, transform: 'none'}], {duration: 480, easing: ease})
   }
+  // On phones the pictures scroll sideways, so the keyboard can reach them there.
+  const sheets = views.map(v => v.firstElementChild)
+  const reach = () => sheets.forEach(s => s.toggleAttribute('tabindex', false) || (s.scrollWidth > s.clientWidth + 1 && getComputedStyle(s).overflowX === 'auto' && (s.tabIndex = 0)))
+  new ResizeObserver(reach).observe(sheets[0])
   tabs.forEach((t, i) => {
     t.onclick = () => { if (t.tabIndex) look(i) }
     t.onkeydown = e => {

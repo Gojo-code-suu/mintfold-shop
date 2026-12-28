@@ -204,7 +204,7 @@ for (const p of products) {
   <section class="look" data-id="${p.id}" aria-labelledby="look">
     <div class="head"><h2 id="look">Look inside</h2><p>${p.id === 'cafe-menu' ? 'Two styles and three colours. These are real pictures of the template, with its own example text.' : 'These are real pictures of the planner, filled in with its own example.'}</p></div>
     <div class="looktabs" role="tablist" aria-label="${p.id === 'cafe-menu' ? 'Styles' : 'Tabs in the planner'}">${p.tabs.map(([name], i) => `<button type="button" role="tab" id="tab${i}" aria-controls="view${i}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${name}</button>`).join('')}</div>
-    <div class="lookbox"><div class="views">${p.tabs.map(([name, text], i) => `<div class="view" id="view${i}" role="tabpanel" aria-labelledby="tab${i}"${i ? ' data-off' : ''}><span class="sheet">${tab(p, i, '(max-width:960px) 92vw, 68vw')}</span><p>${text}</p></div>`).join('')}</div>${phone(p, '(max-width:960px) 56vw, 20vw')}</div>
+    <div class="lookbox"><div class="views">${p.tabs.map(([name, text], i) => `<div class="view" id="view${i}" role="tabpanel" aria-labelledby="tab${i}"${i ? ' data-off' : ''}><span class="sheet" role="group" aria-label="Picture of ${name}">${tab(p, i, '(max-width:960px) 92vw, 68vw')}</span><p>${text}</p></div>`).join('')}</div>${phone(p, '(max-width:960px) 56vw, 20vw')}</div>
   </section>
   <section class="after">
     <div class="head"><h2>After you buy</h2></div>
