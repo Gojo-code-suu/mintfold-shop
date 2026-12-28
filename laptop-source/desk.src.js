@@ -233,8 +233,8 @@ async function start() {
   const draw = time => {
     const gap = last ? time - last : 16, dt = Math.min(gap, 50) / 1000
     last = time
-    // Slow devices first get fewer pixels, then the picture.
-    if (seen++ > 3) slow = gap > 28 && gap < 250 ? slow + 1 : Math.max(0, slow - .5)
+    // Slow devices first get fewer pixels, then the picture. 30 frames a second is fine: phones saving battery are held to that.
+    if (seen++ > 3) slow = gap > 40 && gap < 250 ? slow + 1 : Math.max(0, slow - .5)
     if (slow > 16) {
       if (ratio <= 1) { dead = true; running = false; still(); return R.dispose() }
       ratio = Math.max(1, ratio * .7); slow = 0; fit()
