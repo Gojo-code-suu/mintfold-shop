@@ -23,10 +23,8 @@
 .display-glass{position:absolute;inset:4.4% 2.5% 4%;overflow:hidden;border-radius:2% / 3.3%;background:#faf9f4}
 .display-glass picture,.display-glass:after{display:block;position:absolute;inset:0}
 .display-glass:after{content:"";background:linear-gradient(125deg,#ffffff21,transparent 42%,#ffffff07)}
-.display-glass img{position:absolute;max-width:none;width:100%;height:100%}
-.display-home img{width:166%;height:166%;left:-33%;top:-22.5%}
+.display-glass img{position:absolute;max-width:none;width:100%;height:100%;object-fit:cover;object-position:top}
 .display-detail{opacity:0}
-.display-detail img{width:116%;height:195%;left:-8%;top:-50%}
 .deck{position:absolute;inset:99% -.5% auto;height:88%;transform-origin:50% 0;transform:rotateX(86deg);transform-style:preserve-3d;border-radius:2% 2% 5% 5%;background:linear-gradient(112deg,#40665a,#9dbfae 40%,#6a9986 78%,#395a50);box-shadow:inset 0 0 0 1px #ccffef66}
 .deck:after{content:"";position:absolute;bottom:0;left:2%;right:2%;height:3.5%;background:linear-gradient(90deg,#1c342b,#659583 5%,#325246 45%,#17372b 50%,#325246 56%,#658c7f 94%,#17342a);transform-origin:bottom;transform:rotateX(-90deg);border-radius:0 0 12px 12px}
 .keyboard{position:absolute;inset:6% 6% 37%;background:#3f5e52;display:grid;grid-template-columns:repeat(14,1fr);grid-template-rows:repeat(6,1fr);gap:2.5% .8%;padding:.7%;border-radius:3% / 8%;box-shadow:inset 0 2px 4px #0008}
@@ -228,3 +226,9 @@ footer{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
  .showroom.in-view .machine,.showroom.in-view .display-lid,.showroom.in-view .floor-shadow{will-change:transform}
  .showroom.in-view :is(.aura,.sunset,.display-detail){will-change:opacity}
 }
+
+/* laptop.js draws a detailed laptop over the plain one, in the same place. Once it's ready, the plain one fades out but still takes the pointer. */
+.rig canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .45s;pointer-events:none}
+.display-lid,.deck{transition:opacity .45s}
+.model .rig canvas{opacity:1}
+.model :is(.display-lid,.deck){opacity:0}

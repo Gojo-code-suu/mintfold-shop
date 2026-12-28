@@ -81,7 +81,7 @@ function pick(p) {
   $('.picktext a').href = p.page
   const panel = $('#trypanel')
   panel.className = 'panel'
-  panel.innerHTML = `<picture><source type="image/avif" srcset="img/${p.file}-laptop-small.avif 640w, img/${p.file}-laptop.avif 1100w" sizes="(max-width:640px) 136vw, (max-width:960px) 112vw, 78vw"><img src="img/${p.file}-laptop.webp" width="1100" height="880" alt="The ${p.name} open on a laptop" loading="lazy"></picture><div></div>`
+  panel.innerHTML = `<picture><source type="image/avif" srcset="img/${p.file}-laptop-small.avif 640w, img/${p.file}-laptop.avif 1600w" sizes="(max-width:640px) 136vw, (max-width:960px) 112vw, 78vw"><img src="img/${p.file}-laptop.webp" width="1100" height="880" alt="The ${p.name} open on a laptop" loading="lazy"></picture><div></div>`
   mountDemo(panel.lastChild, p)
 }
 $('#picks').onclick = e => { const p = picks.find(p => p.id === e.target.dataset.id); if (p) { change('picking', () => pick(p)); count('sample/' + p.id) } }
@@ -130,7 +130,7 @@ function setupShowroom() {
   const smooth = n => n*n*(3-2*n)
   const blue = reel.querySelector('.aura'), orange = reel.querySelector('.sunset')
   const widePhone = matchMedia('(orientation:landscape) and (max-height:430px)')
-  let topY=0, travel=1, bottomY=0, width=1, dirty=true, visible=false
+  let topY=0, travel=1, bottomY=0, width=1, middle={}, dirty=true, visible=false
   let position=null, lastTime=0, lastPaint=-1
   // Batch reads on resize. A moving laptop does not change its layout width.
   function measure(){
@@ -139,6 +139,7 @@ function setupShowroom() {
     travel = Math.max(1,height-stage.offsetHeight)
     bottomY = topY+height
     width = machine.offsetWidth
+    middle = {x:machine.offsetLeft,y:machine.offsetTop,w:stage.clientWidth,h:stage.clientHeight}
     dirty=false
     lastPaint=-1
   }
@@ -177,10 +178,28 @@ function setupShowroom() {
     animateTo((Math.floor((degrees+25)/360)+1)*360, intro?3600:2700)
   }
   replay.onclick=()=>spinOnce()
+  // The detailed laptop (laptop.js) is a big file, so it waits until the page has loaded. The opening turn waits for it, but not for long.
+  let model = null, posed = false
+  const afterModel = new Promise(done=>{
+    document.addEventListener('laptop',()=>{
+      if(window.laptop){model=window.laptop;schedule();requestAnimationFrame(()=>root.classList.add('model'))}
+      done()
+    },{once:true})
+    setTimeout(done,3500)
+  })
+  function fetchModel(){
+    if(navigator.connection?.saveData || !window.WebGL2RenderingContext) return document.dispatchEvent(new Event('laptop'))
+    const file=document.createElement('script')
+    file.src='laptop.js?v=1'
+    file.onerror=()=>document.dispatchEvent(new Event('laptop'))
+    document.body.append(file)
+  }
+  if(document.readyState==='complete') fetchModel()
+  else addEventListener('load',()=>setTimeout(fetchModel,200),{once:true})
   const firstScreen = screens[0].querySelector('img')
-  const ready = () => setTimeout(()=>{
+  const ready = () => afterModel.then(()=>setTimeout(()=>{
     if(introPending && !document.hidden && scrollY<4 && !location.hash) spinOnce(true)
-  },450)
+  },450))
   if(firstScreen.complete) ready()
   else firstScreen.addEventListener('load',ready,{once:true})
   machine.addEventListener('pointerdown',e=>{
@@ -261,9 +280,11 @@ function setupShowroom() {
     const retreat = lift*70 + roll*80 + side*side*65
     const pivot=width*.21
     const size=phone.matches?1:blend([1,.88,.88,1])
-    machine.style.transform='translate(-50%,-50%) translate3d('+shift+'vw,0,'+(pivot-retreat)+'px) rotateX('+(-5+y-4*lift-6*roll)+'deg) rotateY('+(turn+x)+'deg) rotateZ('+blend([-3,3,-3,0])+'deg) translateZ('+(-pivot)+'px) scale('+size+')'
+    const tip=-5+y-4*lift-6*roll, tilt=blend([-3,3,-3,0])
+    machine.style.transform='translate(-50%,-50%) translate3d('+shift+'vw,0,'+(pivot-retreat)+'px) rotateX('+tip+'deg) rotateY('+(turn+x)+'deg) rotateZ('+tilt+'deg) translateZ('+(-pivot)+'px) scale('+size+')'
     lid.style.transform='rotateX('+(lift*8+roll*6)+'deg)'
     shadow.style.transform='translateX(-50%) translateX('+shift+'vw) scale('+(size-.2*lift-.16*roll)+')'
+    if(model && root.classList.contains('model') || model && !posed){posed=true;model.pose({...middle,x:middle.x+shift*innerWidth/100,width,z:pivot-retreat,rx:tip,ry:turn+x,rz:tilt,pivot,size,lid:lift*8+roll*6,fade:[blend([0,1,0,0]),blend([0,0,1,0])]})}
     if(motion || position!==target || Math.abs(aimX-x)+Math.abs(aimY-y)>.02) schedule()
     else lastTime=0
   }
