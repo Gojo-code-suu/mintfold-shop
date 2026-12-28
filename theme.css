@@ -120,8 +120,7 @@
 .sky-sound::before {content:"";position:absolute;inset:-8px 0 100%}
 .sky-control .sky-sound:active {scale:.97}
 .sky-sound[aria-pressed=false] .audible,.sky-sound[aria-pressed=true] .muted {display:none}
-.sky-control:is(.engaged,:has(:focus-visible)) .sky-sound,
-body:has(.showroom) #bar.dark .sky-sound {
+.sky-control:is(.engaged,:has(:focus-visible)) .sky-sound {
   opacity:1;transform:translate(-50%,0);pointer-events:auto
 }
 @media (hover:hover) {
@@ -180,7 +179,7 @@ html,body,main#top,.showroom {background:var(--page)}
 .showframe .chapter-title {top:max(15.5%,calc(max(var(--gut),env(safe-area-inset-top)) + 103px))}
 @media(min-width:741px) and (min-height:651px) {
   .showframe .chapter-title {top:max(13svh,calc(var(--gut) + 94px))}
-  .showframe .chapter-title>* {font-size:min(11.4vw,12svh)}
+  .showframe .chapter-title>* {font-size:min(9vw,12svh)}
   .showframe .rig .machine {top:49%}
 }
 @media(max-height:730px) and (orientation:portrait) {
@@ -189,13 +188,11 @@ html,body,main#top,.showroom {background:var(--page)}
 }
 @media(orientation:landscape) and (max-height:650px) {
   .showframe .chapter-title {top:max(78px,21%)}
-  body:has(.showroom) #bar.dark .sky-control:not(:focus-within,.engaged,:hover) .sky-sound {opacity:0;pointer-events:none}
 }
 @media(orientation:landscape) and (max-height:430px) {
   .showframe .chapter-title {top:37%}
 }
 /* Store surfaces, samples, product pages and common overlays. */
-h2 span {color:var(--muted)}
 #how p,.hint,#found,.find input::placeholder {color:var(--soft)}
 .buy,.plus button,.plus a,.scene b,.mail span,.ask-visits .btn,
 #groups [aria-pressed=true] {background:var(--action);border-color:var(--action);color:var(--on-action)}
@@ -214,7 +211,7 @@ h2 span {color:var(--muted)}
 input[type=checkbox]:checked {background:var(--action)!important;border-color:var(--action)!important}
 input[type=checkbox]::before {background:var(--on-action)}
 .demohead .live-sample {background-image:linear-gradient(100deg,var(--soft) 42%,var(--brand) 50%,var(--soft) 58%)}
-.picktext,.inside>div,.toast,.answer:not(.warning) {background:var(--deep);color:var(--on-deep)}
+.picktext,.toast,.answer:not(.warning){background:var(--deep);color:var(--on-deep)}
 .tile,.scene {box-shadow:inset 0 0 0 60vmax var(--shade)}
 .heart {background:var(--surface);color:var(--brand)}
 .panel {background:linear-gradient(110deg,#ffffff20,#08071930),var(--plate)}
@@ -238,7 +235,7 @@ footer,.lost,.seeall,#grid.all article:first-child .tile {
     h2 span,.head p,.head b,#groups button,#found,#orders,#orders label,.sort>button,.find input,
     .tile,.scene,.heart,#grid p,#picks button,.picktext,.panel,.demo,.demohead,.hint,
     .demo input:not([type=checkbox]),.demo select,.answer,.fine,#how li,#how p,.scene .mail,.mail span,
-    .ask p,details,details p,.paybar,.paybar b,.inside>div,.cards p,.seeall,.lost,.choices,.choices p,
+    .ask p,details,details p,.paybar,.paybar b,.cards p,.seeall,.lost,.choices,.choices p,
     .choices label,.choices b,.ask-visits,.crumbs ol,.crumbs span,.needs,.needs b,.words .date,footer),
   .sky-ready .showframe::before,.sky-ready .scene-dots button:before,
   .sky-ready .orbitals::before,.sky-ready .orbitals::after {transition:var(--fade)}
@@ -380,7 +377,7 @@ footer,.lost,.seeall,#grid.all article:first-child .tile {
     border-radius:50%;background:var(--mf-light),var(--mf-float);box-shadow:var(--mf-lift)
   }
   .row .btn {padding-inline:clamp(12px,1.6vw,26px)}
-  .panel,.inside>div,.inside img,.picktext {border-radius:26px;box-shadow:var(--mf-lift)}
+  .panel,.picktext{border-radius:26px;box-shadow:var(--mf-lift)}
   .demo :is(input:not([type=checkbox]),select),.find input {
     background:var(--mf-input);box-shadow:inset 0 2px 4px var(--mf-depth),0 1px 0 var(--mf-rim);
     border-color:var(--edge)
@@ -398,7 +395,7 @@ footer,.lost,.seeall,#grid.all article:first-child .tile {
     border:1px solid var(--mf-rim);z-index:-1
   }
   .words {padding-top:clamp(120px,11vw,148px)}
-  .picktext,.inside>div,.seeall,.lost,footer {
+  .picktext,.seeall,.lost,footer{
     background-image:radial-gradient(ellipse 83% 130% at 0 0,#ffffff15,transparent 78%),
       linear-gradient(140deg,#ffffff0a,transparent 55%,#ffffff07);
     box-shadow:inset 0 1px 0 #ffffff4d

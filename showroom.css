@@ -1,6 +1,6 @@
 /* The stage follows normal document scroll. Its unenhanced state is one screen. */
 .showroom{position:relative;color:#f5fff8;background:#052c23}
-.showroom.animating{height:400vh;height:calc(100dvh + 300svh)}
+.showroom.animating{height:280vh;height:calc(100dvh + 180svh)}
 .showframe{position:sticky;top:0;height:100vh;height:100dvh;min-height:520px;overflow:clip;isolation:isolate;background:radial-gradient(ellipse at 50% 47%,#23755a,#073e31 54%,#05271f);--accent:#b5f5d4}
 .showframe [hidden]{display:none!important}
 .showframe .aura,.showframe .sunset{position:absolute;inset:0;pointer-events:none}
@@ -15,7 +15,8 @@
 .chapter-title{position:absolute;top:max(96px,13svh);width:100%;text-align:center;white-space:nowrap;color:var(--accent)}
 .chapter-title>*{font:700 min(11.4vw,13.7svh)/.96 "Instrument Sans",system-ui,sans-serif;letter-spacing:-.036em;word-spacing:.045em;text-transform:uppercase;display:block;padding-right:.07em}
 .showframe:is([data-step="2"],[data-step="3"]) .chapter-title>*{font-size:min(10.7vw,13svh)}
-.rig{position:absolute;inset:0;perspective:1450px;pointer-events:none;transform-style:preserve-3d}
+/* Flat on purpose: in one 3D space with its shadow, the shadow cuts a line through the turning screen. */
+.rig{position:absolute;inset:0;perspective:1450px;pointer-events:none}
 .machine{position:absolute;left:50%;top:45%;width:min(47vw,54svh,790px);aspect-ratio:1.62;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(-8deg) rotateY(-13deg) rotateZ(-3deg)}
 .display-lid{position:absolute;inset:0;transform-origin:center bottom;transform-style:preserve-3d;background:linear-gradient(120deg,#ade5ce,#31584d 29%,#132e26 70%,#a2c6b9);border-radius:4% / 6%;box-shadow:0 1px 1px #11271f,0 2px 2px #0006}
 .display-lid:before{content:"";position:absolute;inset:.55% .36%;border-radius:inherit;background:linear-gradient(125deg,#22302b,#040c09 40%)}
@@ -64,7 +65,7 @@
  .caption p,.caption:is(:nth-child(2),:nth-child(3)) p{font-size:clamp(.83rem,1.8svh,1rem);line-height:1.35;max-width:33ch;margin:0 auto 14px}
  .caption .btn{min-height:44px;font-size:.85rem}
  .scene-nav{font-size:.63rem;letter-spacing:.05em;bottom:1%;grid-template-columns:1fr auto}
- .scene-num{display:none}
+ 
  .scene-next{text-align:left}
  .scene-dots button{width:clamp(32px,10vw,44px)}
 }
@@ -138,7 +139,7 @@
 }
 @media(max-height:650px) and (orientation:landscape){
  .showframe .rig .machine{top:53%}
- .scene-num{display:none}
+ 
 }
 @media(prefers-reduced-motion:reduce){.turn-controls{display:none}}
 
@@ -233,28 +234,47 @@ footer{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
 .model .rig canvas{opacity:1}
 .model :is(.display-lid,.deck){opacity:0}
 
-/* The colours and 3D objects that change with each scene on a phone. home.js makes them and moves them. */
+/* The colours and 3D objects that change with each scene. home.js makes them and moves them. */
 .wash,.floats{display:none}
+.showframe{--w1:#a8c8ff;--w2:#ffc09c;--w3:#cfc0ff}
+[data-theme=sunset] .showframe{--w1:#33487d;--w2:#8a4148;--w3:#583a82}
+[data-theme=night] .showframe{--w1:#1d3263;--w2:#5b313a;--w3:#372b6b}
+.dressed :is(.aura,.sunset){display:none}
+.dressed .wash{display:block;position:absolute;left:50%;top:42svh;width:66vmax;height:66vmax;border-radius:50%;visibility:hidden;pointer-events:none;background:radial-gradient(circle,#ffffff80,transparent 50%),var(--c)}
+:is([data-theme=sunset],[data-theme=night]) .dressed .wash{background:radial-gradient(circle,#ffffff1a,transparent 50%),var(--c)}
+.wash-1{--c:var(--w1)}.wash-2{--c:var(--w2)}.wash-3{--c:var(--w3)}
+.dressed .floats{display:block;position:absolute;inset:0;pointer-events:none}
+.floats img{position:absolute;aspect-ratio:1;height:auto;max-width:none}
+.floats .planner{aspect-ratio:390/800;object-fit:cover;object-position:top;border:3px solid #0c1613;border-radius:12px;background:#0c1613;box-shadow:0 8px 18px #0003}
+.in-view .floats img,.in-view .wash{will-change:transform}
+.chapter-title>*{backface-visibility:hidden}
+.chapter-title br{display:none}
+.caption .arrow{width:17px;height:17px;flex:none}
+.scene-next{display:flex;align-items:center;gap:8px}.scene-next .arrow{width:14px;height:14px}
 @media(max-width:740px) and (orientation:portrait){
  /* The frame is as tall as the screen gets once the browser's own bar slides away, so nothing is measured again as it does. */
- .showroom.animating{height:calc(100lvh + 300svh)}
+ .showroom.animating{height:calc(100lvh + 180svh)}
  .showroom.animating .showframe{height:100lvh}
- .showframe .rig,.showframe .captions,.floats{position:absolute;inset:0 0 auto;height:100svh}
+ .showframe .rig,.showframe .captions,.dressed .floats{position:absolute;inset:0 0 auto;height:100svh}
  .showframe .captions{pointer-events:none}.showframe .captions a{pointer-events:auto}
  .showframe .scene-nav{bottom:calc(100lvh - 100svh + max(1.5%,env(safe-area-inset-bottom)))}
- .showframe .aura,.showframe .sunset,.showframe::before{display:none}
- .showframe{--w0:#c3efdc;--w1:#a8c8ff;--w2:#ffc09c;--w3:#cfc0ff;background:radial-gradient(circle at 50% 42%,#ffffffb8,transparent 62%),var(--w0)}
- [data-theme=sunset] .showframe{--w0:#4a3357;--w1:#33487d;--w2:#8a4148;--w3:#583a82;background:radial-gradient(circle at 50% 42%,#ffffff1f,transparent 62%),var(--w0)}
- [data-theme=night] .showframe{--w0:#1d2a33;--w1:#1d3263;--w2:#5b313a;--w3:#372b6b;background:radial-gradient(circle at 50% 42%,#ffffff17,transparent 62%),var(--w0)}
- .wash{display:block;position:absolute;left:50%;top:42svh;width:62vmax;height:62vmax;border-radius:50%;visibility:hidden;pointer-events:none;background:radial-gradient(circle,#ffffff80,transparent 50%),var(--c)}
- :is([data-theme=sunset],[data-theme=night]) .wash{background:radial-gradient(circle,#ffffff1a,transparent 50%),var(--c)}
- .wash-1{--c:var(--w1)}.wash-2{--c:var(--w2)}.wash-3{--c:var(--w3)}
- .floats{display:block;pointer-events:none}
+ .showframe::before{display:none}
+ .showframe{--w0:#c3efdc;background:radial-gradient(circle at 50% 42%,#ffffffb8,transparent 62%),var(--w0)}
+ [data-theme=sunset] .showframe{--w0:#4a3357;background:radial-gradient(circle at 50% 42%,#ffffff1f,transparent 62%),var(--w0)}
+ [data-theme=night] .showframe{--w0:#1d2a33;background:radial-gradient(circle at 50% 42%,#ffffff17,transparent 62%),var(--w0)}
  .showframe .caption{top:65%}.showframe .caption:is(:nth-child(2),:nth-child(3)){top:65.5%}
- .floats img{position:absolute;aspect-ratio:1;height:auto;max-width:none}
- .floats .planner{aspect-ratio:390/800;object-fit:cover;object-position:top;border:3px solid #0c1613;border-radius:12px;background:#0c1613;box-shadow:0 8px 18px #0003}
- .in-view .floats img,.in-view .wash{will-change:transform}
- .chapter-title>*{backface-visibility:hidden}
  .caption:is(:first-child,:last-child) p:before{box-shadow:none!important}
- body #bar.dark .sky-control:not(.engaged,:has(:focus-visible)) .sky-sound{opacity:0!important;pointer-events:none!important}
+ .chapter-title br{display:inline}
+ .showframe .chapter-title{top:max(12.4svh,84px)}
+ .showframe[data-step="0"] .chapter-title>*{font-size:min(12.6vw,6.8svh)}
 }
+/* A short phone has no room for two lines above the laptop. */
+@media(max-width:740px) and (max-height:700px) and (orientation:portrait){
+ .chapter-title br{display:none}
+ .showframe[data-step="0"] .chapter-title>*{font-size:8.7vw}
+}
+/* The browser draws the screen in tiles, and while the laptop turns a hairline can open between two of them. In the day theme
+   the lid is the screen's own colour behind the glass, so there's no black to show through. */
+:root:not([data-theme=sunset],[data-theme=night]) .display-lid:before{background:linear-gradient(#efece3,#efece3) 50% 52%/93% 89% no-repeat,linear-gradient(125deg,#22302b,#040c09 40%)}
+/* index.html gives the opening its full height from the first paint, so nothing below it jumps. Without scripts it's one screen. */
+@media(scripting:none){.showroom.animating{height:auto}}

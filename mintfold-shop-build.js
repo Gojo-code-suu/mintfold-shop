@@ -132,9 +132,9 @@ const layout = ({head, body, tone, scripts = ''}) => `<!DOCTYPE html>
 <meta charset="utf-8">
 ${head}<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fcfaf5">
-<script src="theme.js?v=3d1"></script>
-<link rel="stylesheet" href="shop.css?v=3d1">
-<link rel="stylesheet" href="theme.css?v=3d1">
+<script src="theme.js?v=3d2"></script>
+<link rel="stylesheet" href="shop.css?v=3d2">
+<link rel="stylesheet" href="theme.css?v=3d2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -143,7 +143,7 @@ ${body}
 ${footer}
 ${scripts}<script src="lenis.js"></script>
 <script src="moves.js"></script>
-<script src="shop.js?v=3d1"></script>
+<script src="shop.js?v=3d2"></script>
 <script src="choices.js"></script>
 </body>
 </html>
