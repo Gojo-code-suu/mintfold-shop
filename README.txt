@@ -15,12 +15,17 @@ moves.js            the small animations: text swaps, numbers, shakes, messages,
 shop.js, home.js    scripts for every page, and for the front page only
 theme.js, theme.css browser preferences, theme control, sound and palettes. Keep theme.js in the head before styles.
 choices.js          the question about visit counts, and the counting itself
-laptop.js           the live 3D laptop, already packed. Its source is in laptop-source. After changing it, run npm install and npm run build there,
-                    then copy the new laptop.js up here.
+desk.js             the live 3D desk on the front page, already packed. It loads only when someone uses the page. Its source is
+                    laptop-source/desk.src.js. After changing it, run npm install and npm run build in laptop-source.
 lenis.js            smooth mouse-wheel scrolling (Lenis, MIT License)
 shop.css            the look
 img                 pictures of the real planners. Each has a small and a large .avif, plus a .webp or .jpg for older browsers.
-                    img/share has the link previews.
+                    img/share has the link previews, made by laptop-source/share.mjs.
+                    img/desk has the still pictures behind the 3D desk, made by laptop-source/stills.mjs.
+                    img/ui and img/screens are photos of the real planners, made by laptop-source/planner-shots.mjs.
+                    Run that again whenever the downloads change, then stills.mjs and share.mjs.
+not used any more   laptop.js, showroom.css, laptop-source/laptop.src.js and the older pictures in img (names with laptop, detail, hero,
+                    glow, lid or collection). Kept on purpose. Don't delete them without asking the owner.
 icons, favicon.ico  the Mintfold logo as browser and phone icons, redrawn from 01-Brand
 fonts               Instrument Serif and Instrument Sans, under the SIL Open Font License
 

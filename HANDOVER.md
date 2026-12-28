@@ -2,11 +2,13 @@
 
 Read this before you change anything. Update it in the same commit as every change.
 
-**Last updated:** 28 December 2026, by Codex
+**Last updated:** 28 December 2026, by Claude
 
 ## Now
 
-- The shop is **not launched**. The owner wants the look improved first.
+- The shop is **not launched**. The owner wants the look improved first. A full rebuild of the look went in on 28 December and awaits their opinion.
+- **Start from a fresh pull.** The history of `main` was rewritten on 28 December with the owner's yes, to remove a private email address. Never push a copy made before that.
+- Commit with a GitHub no-reply address, never a personal one.
 - There's a preview at https://gojo-code-suu.github.io/mintfold-shop/, which the owner asked for. Anyone with the link can open it. Every push to `main` updates it, so check your work before you push.
 - This repository is public. Never commit private details, passwords or customer information.
 - mintfoldnorth.co.uk isn't connected to anything. Every page asks search engines not to list it, and visits aren't counted.
@@ -17,6 +19,7 @@ Read this before you change anything. Update it in the same commit as every chan
 
 | When (UK) | Who | What |
 | --- | --- | --- |
+| 28 Dec 2026, 02:55 | Claude | Rebuilt the look of the whole shop. The front page opens on a 3D desk (desk.js, three.js) whose laptop shows any of the 11 planners, with a still picture for slow devices, no WebGL and reduced motion. Day, Sunset and Night kept, with new Sunset and Night colours. All 11 free samples are on the front page. Planner pages now have photos of every tab, on computer and phone, taken from the real downloads. Wording on saving, devices and moving progress comes from one place (`facts` in the build script) and was checked against the 11 downloads. All 11 Payhip links are unchanged, and it's still hidden from search engines. Checked in Chrome only: 51 interaction checks, 6 pages at 9 widths in 3 modes, fast clicking, slow internet, no WebGL, no JavaScript. Phones were emulated. Not tested: Safari, real phones, payments. Previous version a79339d. |
 | 28 Dec 2026 | Codex | Applied a glass finish in Day, Sunset and Night across the shop. The shared screen tokens and shop rules are at the end of theme.css. Frosted navigation, scroll controls, filters, product cards, editable samples, purchase bars and help pages use the existing palettes. Keep the laptop screen on its own layer to avoid a seam during rotation. Chrome and Edge passed local checks on all 15 pages at 320, 390, 768, 1024 and 1366 CSS px with each mode, plus search, mobile menu, FAQ, Budget sample edit and reset, remembered mode, laptop spin and scene changes. Phone layouts were emulated. No payments tested. Product photography, links and launch state unchanged. Private downloads have separate styling in the private workspace and remain off GitHub. No Payhip replacement. Pull main before editing the older PC checkout. Recovery point 59817d89. |
 | 28 Dec 2026 | Codex | Added the Day, Sunset and Night switcher to all 15 shop pages. The generator owns the shared SVG markup, theme.js restores mintfold-theme and mintfold-theme-sound before styling and handles keyboard, tap and optional Web Audio feedback (off by default). theme.css sets palettes, animation and reduced motion. shop.css switches to menu navigation at 1100px. Updated the privacy notice and built without --launch. Tested all 3 selections on each page at 390 and 1440 in Chrome, 14 header sizes, touch emulation, keyboard, saved preferences, unavailable storage, menu, search, sample edits, scroll scenes and unchanged checkout targets. No physical device, Safari, payment or 60fps guarantee. No changes to the downloadable products, photography or Payhip. Recovery point 261c7ef6. The PC checkout is still at 9a7bff3 and read-only here. Pull main and mirror notes to the private logs when writable. |
 | 27 Dec 2026, 02:21 | ChatGPT | Owner requested the original product backgrounds. Removed the catalogue photo overlays and associated sizing overrides from showroom.css. The original shop.css gradients and laptop sizing apply again to all 11 cards. Bumped index.html stylesheet version to 8. The unused collection-studio.jpg is no longer requested by the site. Spin, mobile hero, performance changes and Payhip links preserved. Recovery point 7344aa9. Local logs still read-only here. |
@@ -37,9 +40,11 @@ The 01:15 changes were tested in Chromium at phone, tablet and desktop sizes. Th
 
 ## Next
 
-1. Pull main before editing. The PC folder and its two parent logs were read-only for ChatGPT. Record this entry in both after syncing. Check the latest GitHub Pages preview on a physical phone and Safari. Keep the shop build script's generated blocks intact.
-2. Before launch, the owner fills in the seller details (`TRADER` in `mintfold-shop-build.js`).
-3. Launching at mintfoldnorth.co.uk needs the owner's clear yes. The steps are in `README.txt`.
+1. The planners themselves are being updated ("Edition 4"). When the new downloads are final, run `planner-shots.mjs`, `stills.mjs` and `share.mjs` again, then check `facts` in the build script and `about` and `tabs` in products.js still match them.
+2. The downloads on sale on 28 December lose sight of a buyer's entries if they press the × on the welcome strip and later reopen the file. Fix that and replace the files on Payhip before launch, because the shop says planners save by themselves.
+3. Look at the preview on a real phone and in Safari.
+4. Before launch, the owner fills in the seller details (`TRADER` in `mintfold-shop-build.js`).
+5. Launching at mintfoldnorth.co.uk needs the owner's clear yes. The steps are in `README.txt`.
 
 ## Rules from the owner
 

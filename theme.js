@@ -2,7 +2,7 @@
 (() => {
   const html = document.documentElement
   const modes = ['day', 'sunset', 'night']
-  const colors = ['#fcfaf5', '#302840', '#1b1b20']
+  const colors = ['#f3f8f3', '#35242b', '#0a1826']
   const meta = document.querySelector('meta[name="theme-color"]')
   const read = key => { try { return localStorage.getItem('mintfold-' + key) } catch { return null } }
   const write = (key, value) => { try { localStorage.setItem('mintfold-' + key, value) } catch {} }
@@ -12,6 +12,14 @@
     meta.content = colors[index]
   }
   paint(read('theme'))
+  // On the front page, ask for the right picture of the desk before the stylesheet does. Same shapes as in shop.css.
+  const desk = document.querySelector('meta[name=desk]')
+  if (desk) {
+    const link = document.createElement('link')
+    const shape = matchMedia('(max-aspect-ratio:13/20)').matches ? 'tall' : matchMedia('(max-aspect-ratio:6/5)').matches ? 'mid' : 'wide'
+    Object.assign(link, {rel: 'preload', as: 'image', type: 'image/avif', href: `${desk.content}${shape}-${html.dataset.theme}.avif`, fetchPriority: 'high'})
+    document.head.append(link)
+  }
 
   document.addEventListener('DOMContentLoaded', () => {
     const control = document.querySelector('.sky-control')

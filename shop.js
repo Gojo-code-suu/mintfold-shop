@@ -33,7 +33,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !calm.matches) {
     moving.set(el, Object.assign(m, {toX: x, toY: y, still: false}))
     if (!running) { running = true; requestAnimationFrame(step) }
   }
-  const leans = '.tile, .panel, .night, .hero, .lost'
+  const leans = '.tile, .panel, .lookbox'
   document.addEventListener('pointermove', e => {
     const el = e.target.closest?.(leans)
     for (const other of moving.keys()) if (other !== el) aim(other, 0, 0)
@@ -63,9 +63,9 @@ const menu = opener($('.menu'), $('#links'), open => $('.menu').setAttribute('ar
 $('#links').addEventListener('click', e => { if (e.target.closest('a')) menu(false) })
 
 // Pictures that are still on their way show a soft shimmer, then fade in. Ones already here are left alone.
-document.querySelectorAll('.tile img, .panel > picture img, .inside img').forEach(img => {
+document.querySelectorAll('.tile .sheet img, .panel .sheet img, .look .sheet img').forEach(img => {
   if (img.complete) return
-  const box = img.closest('.tile, .panel, .inside picture')
+  const box = img.closest('.sheet')
   box.classList.add('wait')
   for (const end of ['load', 'error']) img.addEventListener(end, () => box.classList.remove('wait'), {once: true})
 })
@@ -127,4 +127,25 @@ if (page) {
       count('copy/' + page.dataset.product)
     } catch { toast('Open this on your computer: ' + url, {good: false}) }
   }
+}
+
+// Look inside: one picture per tab of the planner. Arrow keys move along the tabs.
+const tabs = [...document.querySelectorAll('.looktabs button')]
+if (tabs.length) {
+  const views = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')))
+  const look = i => {
+    tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1 })
+    views.forEach((v, k) => v.toggleAttribute('data-off', k !== i))
+    move(views[i].firstElementChild, [{opacity: 0, transform: 'perspective(1200px) rotateY(-14deg) translateX(5%)'}, {opacity: 1, transform: 'none'}], {duration: 480, easing: ease})
+  }
+  tabs.forEach((t, i) => {
+    t.onclick = () => { if (t.tabIndex) look(i) }
+    t.onkeydown = e => {
+      const to = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1}[e.key]
+      if (to === undefined) return
+      e.preventDefault()
+      const n = (to + tabs.length) % tabs.length
+      look(n); tabs[n].focus()
+    }
+  })
 }
