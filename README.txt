@@ -1,4 +1,4 @@
-Mintfold North shop website (updated 27 December 2026). NOT LAUNCHED. There is a preview at
+Mintfold North shop website (updated 28 December 2026). NOT LAUNCHED. There is a preview at
 https://gojo-code-suu.github.io/mintfold-shop/ that anyone with the link can open. Search engines are asked not to list it.
 
 Open index.html to look at it. Nothing to install.
@@ -13,6 +13,7 @@ products.js         names, prices, page names, Payhip keys, descriptions and sea
 demos.js            the working samples
 moves.js            the small animations: text swaps, numbers, shakes, messages, confetti, opening panels
 shop.js, home.js    scripts for every page, and for the front page only
+theme.js, theme.css browser preferences, theme control, sound and palettes. Keep theme.js in the head before styles.
 choices.js          the question about visit counts, and the counting itself
 laptop.js           the live 3D laptop, already packed. Its source is in laptop-source. After changing it, run npm install and npm run build there,
                     then copy the new laptop.js up here.

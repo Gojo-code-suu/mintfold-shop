@@ -75,9 +75,39 @@ const footer = `<footer data-tone="dark">
 </footer>`
 
 // The bar at the top. On phones the links fold into the menu button.
+const switcher = `<div class="sky-control">
+      <div class="sky-rail" role="radiogroup" aria-label="Website theme">
+        <span class="sky-orb" aria-hidden="true">
+          <svg class="sky-sun" viewBox="0 0 40 40">
+            <defs><radialGradient id="daylight" cx=".35" cy=".3" r=".75"><stop stop-color="#ffed82"/><stop offset="1" stop-color="#ffaf12"/></radialGradient></defs>
+            <circle cx="20" cy="20" r="8" fill="url(#daylight)" stroke="#ffb121"/>
+            <path class="sky-rays" d="M20 4v4m0 24v4M4 20h4m24 0h4M8.7 8.7l2.8 2.8m17 17 2.8 2.8m0-22.6-2.8 2.8m-17 17-2.8 2.8"/>
+          </svg>
+          <svg class="sky-dusk" viewBox="0 0 40 40">
+            <defs><linearGradient id="afterglow" x2="0" y2="1"><stop stop-color="#ffe3a1"/><stop offset="1" stop-color="#ff7544"/></linearGradient><clipPath id="skyline"><path d="M0 0H40V24H0Z"/></clipPath></defs>
+            <g clip-path="url(#skyline)"><circle cx="20" cy="24" r="10" fill="url(#afterglow)" stroke="none"/></g>
+            <path d="M3 24h34"/><path class="sky-waves" d="M9 28h22m-16 4h10"/>
+          </svg>
+          <svg class="sky-moon" viewBox="0 0 40 40">
+            <defs><linearGradient id="moonlight" x2=".8" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#b9a2ff"/></linearGradient></defs>
+            <path fill="url(#moonlight)" stroke="none" d="M15 8a13 13 0 1 0 15 17A13 13 0 0 1 15 8Z"/>
+            <g fill="currentColor" stroke="none"><path d="M29 3q.6 4.1 4 4.7Q29.6 8.3 29 12q-.6-3.7-4-4.3Q28.4 7.1 29 3"/><circle cx="34" cy="16" r="1.3"/><circle cx="23" cy="14" r="1"/><circle cx="33" cy="29" r=".9"/></g>
+          </svg>
+        </span>
+        <button type="button" role="radio" aria-label="Day" title="Day" data-mode="day" aria-checked="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1m0-15.6-2.1 2.1M6.3 17.7l-2.1 2.1"/></svg></button>
+        <button type="button" role="radio" aria-label="Sunset" title="Sunset" data-mode="sunset" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 16h22M6 16a6 6 0 0 1 12 0M6 20h12M12 4v2M4 8l1.5 1.5M20 8l-1.5 1.5"/></svg></button>
+        <button type="button" role="radio" aria-label="Night" title="Night" data-mode="night" aria-checked="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3a9.5 9.5 0 1 0 13 13A10 10 0 0 1 8 3Z"/></svg></button>
+      </div>
+      <button type="button" class="sky-sound" aria-label="Theme sound" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="muted" d="m16 10 5 5m0-5-5 5"/><path class="audible" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/></svg>
+        <span>Sound off</span>
+      </button>
+    </div>`
+
 const header = (home, tone = 'light') => `<header id="bar" class="${tone}">
   <nav aria-label="Main"><a class="brand" href="${home || 'index.html'}">${mark}Mintfold North</a>
     <div class="links" id="links"><a href="${home ? '' : 'index.html'}#planners">Planners</a><a href="${home ? '' : 'index.html'}#try">Try one</a><a href="${home ? '' : 'index.html'}#how">How it works</a><a href="${home ? '' : 'index.html'}#questions">Questions</a><a class="phone" href="${home ? '' : 'index.html'}#saved">Saved <span data-count></span></a><a class="phone" href="${contact}">Contact</a></div>
+    ${switcher}
     <button class="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16"/><path d="M4 16h16"/></svg></button></nav>
   <div class="quick"><a class="savedlink" href="${home ? '' : 'index.html'}#saved">${heart}Saved <span data-count></span></a><a href="${contact}">Contact</a></div>
 </header>`
@@ -87,8 +117,10 @@ const layout = ({head, body, tone, scripts = ''}) => `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 ${head}<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#e9edea">
-<link rel="stylesheet" href="shop.css">
+<meta name="theme-color" content="#fcfaf5">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="shop.css?v=2">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -157,8 +189,7 @@ for (const p of products) {
   }))
 }
 
-const updated = '26 December 2026'
-const legal = ({page, title, description, body}) => write(page, layout({
+const legal = ({page, title, description, body, updated = '26 December 2026'}) => write(page, layout({
   head: meta({title: `${title} | Mintfold North`, description, page, image: 'shop', alt: home.alt}),
   body: `<main id="main" class="words" data-tone="light">
   ${crumbs([['Home', 'index.html'], [title]])}
@@ -200,7 +231,7 @@ legal({page: 'terms.html', title: 'Terms',
   <p><a href="${contact}">Tell us</a> first and we’ll try to put it right. These terms follow the law of England and Wales. If you live in Scotland or Northern Ireland, you can also use the courts there. If you live in another country, you keep the consumer rights you have there.</p>
   <p>If we change this page, the version you bought under is the one that counts for that order.</p>`})
 
-legal({page: 'privacy.html', title: 'Privacy',
+legal({page: 'privacy.html', title: 'Privacy', updated: '28 December 2026',
   description: 'What Mintfold North knows about you when you visit this shop, buy a planner or send a message, and how to ask for it to be deleted.',
   body: `  <p class="lead">This website sets no cookies and shows no adverts. We see your details only if you buy something or write to us.</p>
   <h2>Who we are</h2>
@@ -208,7 +239,7 @@ legal({page: 'privacy.html', title: 'Privacy',
   <h2>When you visit</h2>
   <p>The samples run in your own browser, and nothing you type in them or in the search box is sent to us. The company that hosts this website may record basic technical details, such as your IP address, to keep it running and secure.</p>
   <h2 id="browser">What stays in your browser</h2>
-  <p>If you save a planner with the heart, your browser remembers it on this device. It also remembers your answer about visit counts. We can’t see either one. They stay until you clear this website’s data in your browser settings.</p>
+  <p>If you save a planner with the heart, your browser remembers it on this device. It also remembers your theme, sound preference and answer about visit counts. We can’t see those choices. They stay until you clear this website’s data in your browser settings.</p>
   <h2>Counting visits</h2>
   ${counting ? `<p>We count visits only if you accept. Then we record which pages are opened and when someone presses Buy, Save, Copy or Email, along with the website you came from and your screen size. The count is kept by GoatCounter, which also works out your country, browser and type of device. It holds your IP address in memory for up to eight hours to do that, and never saves it. It sets no cookies. <a href="https://www.goatcounter.com/help/privacy">Read GoatCounter’s policy</a>.</p>
   <p>The law calls this reason “consent”, and you can take it back at any time. <button class="link" type="button" data-choices>Change your choice</button></p>` : `<p>We don’t count visits at the moment. If we start, we’ll ask you first.</p>`}

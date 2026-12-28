@@ -316,8 +316,8 @@ html.lenis{height:auto;scroll-behavior:auto}
   #picks{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gut)*-1);padding:4px var(--gut)}#picks button{flex:none;min-height:48px}
   .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cards article:last-child:nth-child(3){display:none}
 }
-@media(max-width:640px){
-  .wide,.quick{display:none!important}#bar nav{width:100%;position:relative}#bar .brand{margin-right:auto}
+@media(max-width:1100px){
+  .quick{display:none!important}#bar nav{width:100%;position:relative}#bar .brand{margin-right:auto}
   .menu{display:block!important;width:50px;height:50px;border:0;background:none;padding:12px}
   .menu path{transform-origin:12px 12px;transition:transform .35s var(--ease)}
   [aria-expanded=true].menu path:first-child{transform:translateY(4px) rotate(45deg)}[aria-expanded=true].menu path:last-child{transform:translateY(-4px) rotate(-45deg)}
@@ -326,6 +326,9 @@ html.lenis{height:auto;scroll-behavior:auto}
   .light .links{background:#fff}
   .links.open{clip-path:inset(0 0 0 0 round 7px);opacity:1;visibility:visible}
   #bar .links a{font:400 1.75rem/1.2 "Instrument Serif","Serif for now",Georgia,serif;padding:10px 14px}
+}
+@media(max-width:640px){
+  .wide{display:none!important}
   .toasts{bottom:88px}.asking .stick{visibility:hidden;transform:translateY(130%)}
   html{scroll-padding-bottom:92px}
   .ask-visits{left:8px;width:calc(100vw - 16px);top:74px;padding:16px}.ask-visits h2{font-size:1.6rem}.ask-visits p{margin:6px 0 10px}
