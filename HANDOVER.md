@@ -19,6 +19,7 @@ Read this before you change anything. Update it in the same commit as every chan
 
 | When (UK) | Who | What |
 | --- | --- | --- |
+| 28 Dec 2026, 14:05 | Claude | Added `look-2/`, a frozen copy of ChatGPT's 3D version (commit a79339d), so the owner can ask people which look is better. It's at https://gojo-code-suu.github.io/mintfold-shop/look-2/ and is hidden from search engines. Its photos and wording describe the older planners, and its Buy buttons are real. Don't edit it. Before launch, take the folder out unless that look wins. |
 | 28 Dec 2026, 09:55 | Claude | The Edition 4 planners went on Payhip at 09:45, so `edition-4` is now part of `main`. The planner files haven't changed since the photos were taken. Previous version 12459c3. |
 | 28 Dec 2026, 06:00 | Claude | Made on the branch `edition-4`. New photos of all 11 planners from the Edition 4 files, and new wording to match them: names and words for each page under “Look inside”, what's inside, saving, moving to another device, phones, terms, and a question about bringing in old entries. The laptop on the desk now shows each planner's own Day, Sunset or Night look. New still pictures and share pictures. All 11 Payhip links are unchanged. Checked in Chrome only: 51 interaction checks, 162 page, size and mode combinations, axe on 15 pages, slow internet, Lighthouse. Phones were emulated. Not tested: Safari, real phones, payments. |
 | 28 Dec 2026, 05:45 | Claude | On phones, the pictures under “Look inside” can now be scrolled with a keyboard, and each has a name for screen readers. axe finds no problems on all 15 pages at 390 and 1366 wide, and the 51 interaction checks still pass. |
@@ -53,7 +54,7 @@ The 01:15 changes were tested in Chromium at phone, tablet and desktop sizes. Th
 - Don't launch the site, spend money, or change payment accounts without their yes.
 - Keep the owner's own name and personal details out of every file and commit.
 - Never invent reviews, customers, sales figures or test results.
-- Keep one copy of the site. Don't start a second one, and don't delete earlier work.
+- Keep one copy of the site. Don't start a second one, and don't delete earlier work. (`look-2/` is there for now because the owner asked for a comparison link.)
 
 ## How to change things
 
