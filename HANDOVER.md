@@ -12,14 +12,15 @@ Read this before you change anything. Update it in the same commit as every chan
 - There's a preview at https://gojo-code-suu.github.io/mintfold-shop/, which the owner asked for. Anyone with the link can open it. Every push to `main` updates it, so check your work before you push.
 - This repository is public. Never commit private details, passwords or customer information.
 - mintfoldnorth.co.uk isn't connected to anything. Every page asks search engines not to list it, and visits aren't counted.
-- All code changes happen in this repository, on `main`. The one exception is the `edition-4` branch, which waits for the new downloads. The owner's PC has the same folder open in VS Code.
+- All code changes happen in this repository, on `main`. The owner's PC has the same folder open in VS Code.
 - The full history is in `PROJECT_LOG.md` and `Mintfold-North-Project.md`. Both are on the owner's PC, one folder up, and aren't on GitHub. If you can't open them, add your notes here.
 
 ## Latest changes
 
 | When (UK) | Who | What |
 | --- | --- | --- |
-| 28 Dec 2026, 06:00 | Claude | **Branch `edition-4` only, until the new downloads are on Payhip.** New photos of all 11 planners from the Edition 4 files, and new wording to match them: names and words for each page under “Look inside”, what's inside, saving, moving to another device, phones, terms, and a question about bringing in old entries. The laptop on the desk now shows each planner's own Day, Sunset or Night look. New still pictures and share pictures. All 11 Payhip links are unchanged. Checked in Chrome only: 51 interaction checks, 162 page, size and mode combinations, axe on 15 pages, slow internet, Lighthouse. Phones were emulated. Not tested: Safari, real phones, payments. |
+| 28 Dec 2026, 09:55 | Claude | The Edition 4 planners went on Payhip at 09:45, so `edition-4` is now part of `main`. The planner files haven't changed since the photos were taken. Previous version 12459c3. |
+| 28 Dec 2026, 06:00 | Claude | Made on the branch `edition-4`. New photos of all 11 planners from the Edition 4 files, and new wording to match them: names and words for each page under “Look inside”, what's inside, saving, moving to another device, phones, terms, and a question about bringing in old entries. The laptop on the desk now shows each planner's own Day, Sunset or Night look. New still pictures and share pictures. All 11 Payhip links are unchanged. Checked in Chrome only: 51 interaction checks, 162 page, size and mode combinations, axe on 15 pages, slow internet, Lighthouse. Phones were emulated. Not tested: Safari, real phones, payments. |
 | 28 Dec 2026, 05:45 | Claude | On phones, the pictures under “Look inside” can now be scrolled with a keyboard, and each has a name for screen readers. axe finds no problems on all 15 pages at 390 and 1366 wide, and the 51 interaction checks still pass. |
 | 28 Dec 2026, 02:55 | Claude | Rebuilt the look of the whole shop. The front page opens on a 3D desk (desk.js, three.js) whose laptop shows any of the 11 planners, with a still picture for slow devices, no WebGL and reduced motion. Day, Sunset and Night kept, with new Sunset and Night colours. All 11 free samples are on the front page. Planner pages now have photos of every tab, on computer and phone, taken from the real downloads. Wording on saving, devices and moving progress comes from one place (`facts` in the build script) and was checked against the 11 downloads. All 11 Payhip links are unchanged, and it's still hidden from search engines. Checked in Chrome only: 51 interaction checks, 6 pages at 9 widths in 3 modes, fast clicking, slow internet, no WebGL, no JavaScript. Phones were emulated. Not tested: Safari, real phones, payments. Previous version a79339d. |
 | 28 Dec 2026 | Codex | Applied a glass finish in Day, Sunset and Night across the shop. The shared screen tokens and shop rules are at the end of theme.css. Frosted navigation, scroll controls, filters, product cards, editable samples, purchase bars and help pages use the existing palettes. Keep the laptop screen on its own layer to avoid a seam during rotation. Chrome and Edge passed local checks on all 15 pages at 320, 390, 768, 1024 and 1366 CSS px with each mode, plus search, mobile menu, FAQ, Budget sample edit and reset, remembered mode, laptop spin and scene changes. Phone layouts were emulated. No payments tested. Product photography, links and launch state unchanged. Private downloads have separate styling in the private workspace and remain off GitHub. No Payhip replacement. Pull main before editing the older PC checkout. Recovery point 59817d89. |
@@ -42,11 +43,10 @@ The 01:15 changes were tested in Chromium at phone, tablet and desktop sizes. Th
 
 ## Next
 
-1. **Edition 4.** The planners on sale until then lose sight of a buyer's entries if they press the × on the welcome strip and later reopen the file, so the new files need to go on Payhip before launch.
-2. Once all 11 new files are on Payhip, and not before, bring this branch into `main`: `git fetch`, `git switch main`, `git pull`, `git merge origin/edition-4`, `git push`. The preview updates a minute or two later. If the planners change again first, rerun `planner-shots.mjs`, `stills.mjs` and `share.mjs`, and check `facts` in the build script and `about` and `tabs` in products.js.
-3. Look at the preview on a real phone and in Safari.
-4. Before launch, the owner fills in the seller details (`TRADER` in `mintfold-shop-build.js`).
-5. Launching at mintfoldnorth.co.uk needs the owner's clear yes. The steps are in `README.txt`.
+1. When a planner's screens change, rerun `planner-shots.mjs`, `stills.mjs` and `share.mjs`, and check `facts` in the build script and `about` and `tabs` in products.js still match.
+2. Look at the preview on a real phone and in Safari.
+3. Before launch, the owner fills in the seller details (`TRADER` in `mintfold-shop-build.js`).
+4. Launching at mintfoldnorth.co.uk needs the owner's clear yes. The steps are in `README.txt`.
 
 ## Rules from the owner
 
