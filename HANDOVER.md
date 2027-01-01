@@ -15,7 +15,7 @@ Read this before you change anything. Update it in the same commit as every chan
 - Commit with a GitHub no-reply address, never a personal one.
 - There's a preview at https://gojo-code-suu.github.io/mintfold-shop/, which the owner asked for. Anyone with the link can open it. Every push to `main` updates it, so check your work before you push.
 - This repository is public. Never commit private details, passwords or customer information.
-- mintfoldnorth.co.uk isn't connected to anything. Every page asks search engines not to list it, and visits aren't counted.
+- **The shop is live at https://mintfoldnorth.co.uk since 1 January 2027, 02:19.** It is hosted free on Cloudflare Pages, project `mintfold-north`, in the owner's account; www goes to the same site. A push here only changes the preview. To change the live site, follow GOING LIVE in README.txt. The preview still asks search engines not to list it and doesn't count visits.
 - All code changes happen in this repository, on `main`. The owner's PC has the same folder open in VS Code.
 - The full history is in `PROJECT_LOG.md` and `Mintfold-North-Project.md`. Both are on the owner's PC, one folder up, and aren't on GitHub. If you can't open them, add your notes here.
 
@@ -23,6 +23,7 @@ Read this before you change anything. Update it in the same commit as every chan
 
 | When (UK) | Who | What |
 | --- | --- | --- |
+| 1 Jan 2027, 02:25 | Claude | Launched at the owner's request. Built from commit 89c6c38. Checked on the live address: https, http going to https, www, and the opening screen at computer and phone size. All 12 Buy buttons open the right Payhip product at the right price (nothing was bought). |
 | 1 Jan 2027, 02:20 | Claude | The owner asked for the same product photos as the Payhip shop. The first photo is on every planner card, and all five are in an "At a glance" strip on each planner's page. The 3D laptops stay in the opening scene and at the top of each planner's page. Files are in img/shop, made by `laptop-source/shop-photos.py`; the words for them are in `shots` in the build script. When the Payhip photos change, update both. Checked: 56 of 56 click tests, 81 page sizes, accessibility on all pages, and the launch copy. |
 | 1 Jan 2027, 01:58 | Claude | New pictures of all 11 planners from the Edition 9 files on Payhip, and new wording for what's inside. Added Mintfold One (£14.99) as the 12th product: first and biggest in the list, with its own page, working sample and link preview. `theirs` in products.js marks it as a bundle, so the six planners in it suggest it. Two new questions (Mintfold One or a single planner, changing the look). `planner-shots.mjs` now also makes the laptop screens, with a fixed date so the example looks full. Checked: 56 of 56 click tests, 162 page sizes, accessibility, and the launch build under its own security rules. |
 | 28 Dec 2026, 18:35 | Claude | The owner asked for the mistakes in the 3D version to be fixed and the site improved. Fixed: vague opening words (now “Planners you keep.”, “Your money.”, “Your training.”, “And 8 more.”), an opening that took too long to scroll past (three screens of scrolling, now under two), words fading over the laptop, a “Sound off” label always showing, a dark line across the laptop screen as it turned (`.rig` must stay flat, or the shadow cuts through it), a headline hidden behind the laptop on small phones, a page jump while loading (`animating` is now in index.html), mixed corner sizes, and styles nothing used. Improved: computers get the same colours and 3D objects per scene as phones (`paintScene` in home.js), bigger laptops on the cards, “How buying works” matches the real checkout, related planners swipe on phones, smaller laptop screen pictures (`img/screens/*-small.avif`). The old unused files are still here; the owner hasn't been asked to delete them. Checks in Chrome only: 56 of 56 interactions, 162 page and size combinations with no findings, axe clean on the pages it covers, a scratch launch build under its security rules, Lighthouse home 97 on mobile (was 90) and 100 on desktop. Not tested on a real phone or in Safari. Previous version 855dbcf. |
@@ -57,8 +58,8 @@ The 01:15 changes were tested in Chromium at phone, tablet and desktop sizes. Th
 
 1. When a planner's screens change, rerun `planner-shots.mjs` and `look-2-pictures.mjs`, and check `facts` in the build script and `about` and `tabs` in products.js still match.
 2. Look at the preview on a real phone and in Safari.
-3. Before launch, the owner fills in the seller details (`TRADER` in `mintfold-shop-build.js`).
-4. Launching at mintfoldnorth.co.uk needs the owner's clear yes. The steps are in `README.txt`.
+3. The owner still needs to fill in the seller details (`TRADER` in `mintfold-shop-build.js`), then the live site needs updating.
+4. Updating the live site needs the owner's yes, and the owner picks the file on the Cloudflare page. The steps are in `README.txt`.
 
 ## Rules from the owner
 

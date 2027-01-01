@@ -1,4 +1,4 @@
-Mintfold North shop website (updated 1 January 2027). The owner said yes to launching on 1 January 2027; HANDOVER.md says if it is live. The preview is at
+Mintfold North shop website (updated 1 January 2027). Live at https://mintfoldnorth.co.uk since 1 January 2027. The preview is at
 https://gojo-code-suu.github.io/mintfold-shop/ that anyone with the link can open. Search engines are asked not to list it.
 
 Open index.html to look at it. Nothing to install.
@@ -35,12 +35,12 @@ fonts               Instrument Serif and Instrument Sans, under the SIL Open Fon
 After changing products.js, run this in this folder (it needs Node.js):
     node mintfold-shop-build.js
 
-GOING LIVE at https://mintfoldnorth.co.uk, only after the owner says yes
+GOING LIVE at https://mintfoldnorth.co.uk, or updating it, only after the owner says yes
 1. In mintfold-shop-build.js set TRADER to the seller's name and address. UK rules normally want both shown.
 2. Make the folder to upload, outside this one:  node laptop-source/make-launch-folder.cjs <new empty folder>
    It builds a copy with --launch, which lets search engines in and starts the visit counts, and leaves out what the site doesn't use.
-3. In the owner's Cloudflare account, upload that folder to a Pages project. For a later update, make a new deployment in the same project.
-4. Add mintfoldnorth.co.uk to that project as its custom domain, and send www.mintfoldnorth.co.uk to it.
+3. In the owner's Cloudflare account, upload that folder to a Pages project. The project is mintfold-north: for an update, open it and choose Create deployment.
+4. The address is already connected to it (both mintfoldnorth.co.uk and www, done 1 January 2027).
 5. Check that http:// goes to https://, and try www, a wrong address, a link preview and one Buy button.
 
 No passwords or keys belong in these files. The Payhip keys in products.js are public product addresses, not secrets.
