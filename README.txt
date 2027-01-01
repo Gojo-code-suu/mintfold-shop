@@ -24,6 +24,7 @@ img                 pictures of the planners on the 3D laptop (names with laptop
                     img/props for the small 3D objects on phones and img/share for link previews.
                     img/ui has photos of the real planners. Whenever the downloads change, run laptop-source/planner-shots.mjs first
                     (it makes img/ui, img/screens and the phones in img/props), then laptop-source/look-2-pictures.mjs.
+                    img/shop has the same five photos as each Payhip page, made by laptop-source/shop-photos.py.
 look-2              only sends people on to the same page of the shop. The owner shared links to it, so keep it. Made by the build.
 not used any more   desk.js, img/desk, stills.mjs, share.mjs and desk.src.js (the 3D desk of the version before), laptop-source/laptop.src.js,
                     and the older pictures in img (names with hero, glow, lid or collection). Kept on purpose.

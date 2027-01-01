@@ -129,6 +129,16 @@ if (page) {
   }
 }
 
+// The photo strip scrolls by itself. On computers two buttons move it one photo at a time.
+const strip = $('#strip')
+if (strip) {
+  const turn = [...document.querySelectorAll('.turn button')]
+  const ends = () => { turn[0].disabled = strip.scrollLeft < 8; turn[1].disabled = strip.scrollLeft > strip.scrollWidth - strip.clientWidth - 8 }
+  turn.forEach((b, i) => { b.onclick = () => strip.scrollBy({left: (i ? 1 : -1) * (strip.children[1].offsetLeft - strip.children[0].offsetLeft), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}) })
+  strip.addEventListener('scroll', ends, {passive: true})
+  new ResizeObserver(ends).observe(strip)
+}
+
 // Look inside: one picture per tab of the planner. Arrow keys move along the tabs.
 const tabs = [...document.querySelectorAll('.looktabs button')]
 if (tabs.length) {

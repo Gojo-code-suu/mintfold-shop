@@ -46,6 +46,27 @@ const laptop = (p, sizes, more = {}) => picture({name: p.file + '-laptop', set: 
 const tab = (p, i, sizes) => picture({name: `ui/${p.file}-tab${i + 1}`, set: [['-small', 640], ['', 1140], ['-large', 2280]], w: 1140, h: 640, sizes, alt: `The ${p.tabs[i][0]} page of ${called(p)}, filled in with an example`})
 const phone = (p, sizes) => `<span class="phonepic">${picture({name: `ui/${p.file}-phone-tab`, set: [['-small', 420], ['', 780]], w: 780, h: 1688, sizes, alt: `${called(p, 'The')} on a phone`})}</span>`
 
+// The same five pictures as on each planner's Payhip page, made small by laptop-source/shop-photos.py: the words on them, and the colour behind the first.
+const write1 = ['Write it in one sentence', 'It splits into parts. Check them, then save.'], onPhone = ['Laid out for a phone too', 'Shown at phone size. Opens in Chrome on Android.']
+const themes = ['Five themes of its own', 'Plus six classic scenes. Changing theme never changes your entries.']
+const five = (shade, line, ...page) => ({shade, line, rest: [themes, page, write1, onPhone]})
+const shots = {
+  'mintfold-one': {shade: '#0c1f2d', line: 'Habits, gym, money, meals, travel and study in one planner.', rest: [['Write one line', 'It sorts itself out. Check it, save it, undo it.'], ['The parts work together', 'Workouts, food shops, holidays and revision all count once.'], onPhone, ['Forty places to plan', 'Nine of them. Try each one on before you choose.']]},
+  habits: five('#e6e8d3', 'Habits, water, sleep and goals in one place.', 'Your year in balloons', 'Every habit you finish can fill one.'),
+  budget: five('#f0e9d6', 'See what’s free to spend after your bills.', 'Savings jars', 'Share out your pay and watch them fill.'),
+  gym: five('#2b2c30', 'Log the set. See the muscles you’ve worked.', 'Your exercises', 'Your best sets, and how each lift has changed.'),
+  meals: five('#ece8cf', 'Plan the week. The list writes itself.', 'Shopping list', 'Built from your meals, with your pantry taken off.'),
+  trip: five('#f8efde', 'Every booking, bag and bill in one place.', 'Packing', 'Watch the case fill as you pack.'),
+  home: five('#f6efe7', 'Know what needs doing today.', 'Room by room', 'Each room tidies up as you finish its jobs.'),
+  study: five('#ede1c9', 'Know what to revise next.', 'Your subjects', 'See how sure you are of every topic.'),
+  wedding: five('#f6efdf', 'Guests, money and the day itself.', 'Seating plan', 'Drag a guest to a table, or seat everyone in one press.'),
+  orders: five('#eceff4', 'See what to send and what you keep.', 'Earnings', 'What’s left after costs, by month and tax year.'),
+  content: five('#2f1a43', 'Plan the post. Learn from the results.', 'Results', 'Compare posts from the numbers you type in.'),
+  'cafe-menu': five('#f3e8d4', 'Change a price. Print a fresh menu.', 'Eight styles', 'Pick a look and see your page change.')
+}
+const shot = (p, n, sizes) => { const [title, line] = n ? shots[p.id].rest[n - 1] : [p.name, shots[p.id].line]
+  return picture({name: `shop/${p.file}-${n + 1}`, set: [['-small', 480], ['', 900], ['-large', 1440]], w: 900, h: 900, sizes, alt: `${title}. ${line}`}) }
+
 // WHAT THE PLANNERS DO. Every page takes these sentences from here, so they only need changing once.
 // Checked on 1 January 2027 against the 11 Edition 9 files and Mintfold One, in Chrome at computer and phone size.
 const facts = {
@@ -134,9 +155,9 @@ const layout = ({head, body, tone, scripts = ''}) => `<!DOCTYPE html>
 <meta charset="utf-8">
 ${head}<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fcfaf5">
-<script src="theme.js?v=3d3"></script>
-<link rel="stylesheet" href="shop.css?v=3d3">
-<link rel="stylesheet" href="theme.css?v=3d3">
+<script src="theme.js?v=3d4"></script>
+<link rel="stylesheet" href="shop.css?v=3d4">
+<link rel="stylesheet" href="theme.css?v=3d4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -145,7 +166,7 @@ ${body}
 ${footer}
 ${scripts}<script src="lenis.js"></script>
 <script src="moves.js"></script>
-<script src="shop.js?v=3d3"></script>
+<script src="shop.js?v=3d4"></script>
 <script src="choices.js"></script>
 </body>
 </html>
@@ -153,7 +174,7 @@ ${scripts}<script src="lenis.js"></script>
 const crumbs = steps => `<nav class="crumbs" aria-label="Breadcrumb"><ol>${steps.map(([name, href]) => `<li>${href ? `<a href="${href}">${name}</a>` : `<span aria-current="page">${name}</span>`}</li>`).join('')}</ol></nav>`
 const save = p => `<button class="heart" type="button" data-save="${p.id}" aria-pressed="false" aria-label="Save ${p.name}">${heart}</button>`
 const card = (p, sizes, shop) => `<article data-id="${p.id}">
-      <div class="shelf"><a class="tile" href="${p.page}" tabindex="-1">${laptop(p, sizes)}</a>${save(p)}</div>
+      <div class="shelf"><a class="tile shot" style="--photo:${shots[p.id].shade}" href="${p.page}" tabindex="-1">${shot(p, 0, sizes)}</a>${save(p)}</div>
       <div class="name"><h3><a href="${p.page}">${p.name}</a></h3><b>${price(p)}</b></div>
       <p>${p.line}</p>${shop ? `
       <div class="row"><a class="btn buy" href="${buy(p)}" aria-label="Buy now: ${p.name}, ${price(p)}">Buy now</a><a class="btn try" href="${p.page}" aria-label="Try it: ${p.name}, free sample">Try it</a></div>` : ''}
@@ -214,6 +235,10 @@ for (const p of products) {
           <button class="opens" type="button" aria-expanded="false" aria-controls="ways" aria-describedby="later" aria-label="Show ways to send it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
     </div>
     <div class="paybar"><b>${price(p)}</b><span>Pay once with PayPal or card.<span class="wide"> No account needed.</span></span><a class="btn buy" href="${buy(p)}" aria-label="Buy now: ${p.name}, ${price(p)}">Buy now</a></div>
+  </section>
+  <section class="photos" aria-labelledby="photos">
+    <div class="head"><h2 id="photos">At a glance</h2><div class="turn"><button type="button" aria-label="Earlier photos" aria-controls="strip">${arrow}</button><button type="button" aria-label="More photos" aria-controls="strip">${arrow}</button></div></div>
+    <ul id="strip" class="strip" tabindex="0" aria-label="Photos of ${called(p)}">${[0, 1, 2, 3, 4].map(n => `<li>${shot(p, n, '(max-width:640px) 84vw, (max-width:1240px) 50vw, 620px')}</li>`).join('')}</ul>
   </section>
   <section class="look" data-id="${p.id}" aria-labelledby="look">
     <div class="head"><h2 id="look">Look inside</h2><p>These are real pictures of the ${p.id === 'cafe-menu' ? 'menu maker' : 'planner'}, filled in with its own example.</p></div>
