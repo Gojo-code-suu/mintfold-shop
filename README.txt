@@ -36,10 +36,9 @@ After changing products.js, run this in this folder (it needs Node.js):
 
 GOING LIVE at https://mintfoldnorth.co.uk, only after the owner says yes
 1. In mintfold-shop-build.js set TRADER to the seller's name and address. UK rules normally want both shown.
-2. Run the build with:  node mintfold-shop-build.js --launch
-   Without --launch every page tells search engines to stay away. --launch also starts the visit counts.
-3. In the owner's Cloudflare account make a Pages project and upload everything here except this file, HANDOVER.md, AGENTS.md,
-   mintfold-shop-build.js, laptop-source, desk.js, img/desk, .nojekyll, .git, .gitignore and .gitattributes.
+2. Make the folder to upload, outside this one:  node laptop-source/make-launch-folder.cjs <new empty folder>
+   It builds a copy with --launch, which lets search engines in and starts the visit counts, and leaves out what the site doesn't use.
+3. In the owner's Cloudflare account, upload that folder to a Pages project. For a later update, make a new deployment in the same project.
 4. Add mintfoldnorth.co.uk to that project as its custom domain, and send www.mintfoldnorth.co.uk to it.
 5. Check that http:// goes to https://, and try www, a wrong address, a link preview and one Buy button.
 
