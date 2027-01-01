@@ -7,7 +7,7 @@ Read this before you change anything. Update it in the same commit as every chan
 ## Now
 
 - **The owner said yes to launching on 1 January 2027**, and chose to do it without a seller name and address for now. UK rules normally want both shown, so add them to `TRADER` as soon as the owner has an address to use. Never suggest a home address or a made-up one.
-- There are 12 products: the 11 planners (Edition 9) and Mintfold One, the all-in-one planner.
+- There are 12 products: the 11 planners (Edition 9) and Mintfold One (second edition since 1 January 2027), the all-in-one planner.
 - The look is the 3D one (ChatGPT's design, with the opening laptop), chosen by the owner and friends.
 - The other look (Claude's, with the 3D desk) is kept whole on the branch `claude-version`. Don't delete that branch.
 - `look-2/` now only sends people to the same page of the main site, because the owner shared links to it.
@@ -23,6 +23,7 @@ Read this before you change anything. Update it in the same commit as every chan
 
 | When (UK) | Who | What |
 | --- | --- | --- |
+| 1 Jan 2027, 18:25 | Claude | Mintfold One's second edition is on Payhip, so its page here matches it: 44 themes, a Sanctuary page under “Look inside”, and three new photos (`img/shop/Mintfold-One-6` to `-8`; number 5 is no longer used, kept on purpose). Changed pictures get a new file number because browsers keep the old one for a week. `files` in `shots` holds the numbers. Checked in Chrome at 390, 768 and 1366 wide: pictures load, no sideways scrolling, no errors, launch copy builds. Not tested on a real phone or in Safari. **The live site still needs this update:** the owner picks the zip on the Cloudflare page. |
 | 1 Jan 2027, 02:25 | Claude | Launched at the owner's request. Built from commit 89c6c38. Checked on the live address: https, http going to https, www, and the opening screen at computer and phone size. All 12 Buy buttons open the right Payhip product at the right price (nothing was bought). |
 | 1 Jan 2027, 02:20 | Claude | The owner asked for the same product photos as the Payhip shop. The first photo is on every planner card, and all five are in an "At a glance" strip on each planner's page. The 3D laptops stay in the opening scene and at the top of each planner's page. Files are in img/shop, made by `laptop-source/shop-photos.py`; the words for them are in `shots` in the build script. When the Payhip photos change, update both. Checked: 56 of 56 click tests, 81 page sizes, accessibility on all pages, and the launch copy. |
 | 1 Jan 2027, 01:58 | Claude | New pictures of all 11 planners from the Edition 9 files on Payhip, and new wording for what's inside. Added Mintfold One (£14.99) as the 12th product: first and biggest in the list, with its own page, working sample and link preview. `theirs` in products.js marks it as a bundle, so the six planners in it suggest it. Two new questions (Mintfold One or a single planner, changing the look). `planner-shots.mjs` now also makes the laptop screens, with a fixed date so the example looks full. Checked: 56 of 56 click tests, 162 page sizes, accessibility, and the launch build under its own security rules. |

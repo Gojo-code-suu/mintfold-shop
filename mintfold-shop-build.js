@@ -46,12 +46,13 @@ const laptop = (p, sizes, more = {}) => picture({name: p.file + '-laptop', set: 
 const tab = (p, i, sizes) => picture({name: `ui/${p.file}-tab${i + 1}`, set: [['-small', 640], ['', 1140], ['-large', 2280]], w: 1140, h: 640, sizes, alt: `The ${p.tabs[i][0]} page of ${called(p)}, filled in with an example`})
 const phone = (p, sizes) => `<span class="phonepic">${picture({name: `ui/${p.file}-phone-tab`, set: [['-small', 420], ['', 780]], w: 780, h: 1688, sizes, alt: `${called(p, 'The')} on a phone`})}</span>`
 
-// The same five pictures as on each planner's Payhip page, made small by laptop-source/shop-photos.py: the words on them, and the colour behind the first.
+// The same pictures as on each planner's Payhip page, made small by laptop-source/shop-photos.py: the words on them, and the colour behind the first.
+// files gives the file numbers when they aren't 1 to 5. Give a changed picture a new number, because browsers keep the old one for a week.
 const write1 = ['Write it in one sentence', 'It splits into parts. Check them, then save.'], onPhone = ['Laid out for a phone too', 'Shown at phone size. Opens in Chrome on Android.']
 const themes = ['Five themes of its own', 'Plus six classic scenes. Changing theme never changes your entries.']
 const five = (shade, line, ...page) => ({shade, line, rest: [themes, page, write1, onPhone]})
 const shots = {
-  'mintfold-one': {shade: '#0c1f2d', line: 'Habits, gym, money, meals, travel and study in one planner.', rest: [['Write one line', 'It sorts itself out. Check it, save it, undo it.'], ['The parts work together', 'Workouts, food shops, holidays and revision all count once.'], onPhone, ['Forty places to plan', 'Nine of them. Try each one on before you choose.']]},
+  'mintfold-one': {shade: '#0c1f2d', line: 'Habits, gym, money, meals, travel and study in one planner.', rest: [['Write one line', 'It sorts itself out. Check it, save it, undo it.'], ['The parts work together', 'Workouts, food shops, holidays and revision all count once.'], onPhone, ['Your day as a place', 'Tick a habit and its blossom opens by the lake.'], ['Four new places', 'Blossom mountains, a koi pond, a night sky and mint hills.'], ['Forty-four places to plan', 'Nine of them. Try each one on before you choose.']], files: [1, 2, 3, 4, 6, 7, 8]},
   habits: five('#e6e8d3', 'Habits, water, sleep and goals in one place.', 'Your year in balloons', 'Every habit you finish can fill one.'),
   budget: five('#f0e9d6', 'See what’s free to spend after your bills.', 'Savings jars', 'Share out your pay and watch them fill.'),
   gym: five('#2b2c30', 'Log the set. See the muscles you’ve worked.', 'Your exercises', 'Your best sets, and how each lift has changed.'),
@@ -65,7 +66,7 @@ const shots = {
   'cafe-menu': five('#f3e8d4', 'Change a price. Print a fresh menu.', 'Eight styles', 'Pick a look and see your page change.')
 }
 const shot = (p, n, sizes) => { const [title, line] = n ? shots[p.id].rest[n - 1] : [p.name, shots[p.id].line]
-  return picture({name: `shop/${p.file}-${n + 1}`, set: [['-small', 480], ['', 900], ['-large', 1440]], w: 900, h: 900, sizes, alt: `${title}. ${line}`}) }
+  return picture({name: `shop/${p.file}-${shots[p.id].files?.[n] ?? n + 1}`, set: [['-small', 480], ['', 900], ['-large', 1440]], w: 900, h: 900, sizes, alt: `${title}. ${line}`}) }
 
 // WHAT THE PLANNERS DO. Every page takes these sentences from here, so they only need changing once.
 // Checked on 1 January 2027 against the 11 Edition 9 files and Mintfold One, in Chrome at computer and phone size.
@@ -188,7 +189,7 @@ const questions = [
   ['Can I move it to another device?', `Yes. ${facts.move}`],
   ['I have an earlier version. Can I keep my entries?', 'Yes. Keep the old file until you’ve checked everything is there. Open the new planner in the same browser and it offers to bring in the entries it finds. If it finds none, use a backup from the old planner.'],
   ['Should I get Mintfold One or a single planner?', `If you only need one or two planners, buy those. Mintfold One costs ${price(one)} and has habits, gym, budget, meals, travel and study in one file, where they update each other. The six bought separately come to £${sum.toFixed(2)}. You can bring your entries into Mintfold One later.`],
-  ['Can I change how it looks?', 'Yes. Each planner has five themes made for it, plus six classic ones. Mintfold One has 40. Changing the theme never changes your entries.'],
+  ['Can I change how it looks?', 'Yes. Each planner has five themes made for it, plus six classic ones. Mintfold One has 44. Changing the theme never changes your entries.'],
   ['Do I need an account?', 'No. You type an email address so your receipt and download link can reach you. Payhip runs the payment page, and you can ignore its “Log in” link.'],
   ['Can I get a refund?', 'Not for a change of mind once your download has started, so try the free sample first. You’ll tick a box to agree to this before you pay. If a file is faulty or isn’t what we described, we’ll fix it, replace it or give your money back. <a href="terms.html#cancel">Read the refund rules</a>'],
   ['What does paying by card ask for?', 'Your card details, name, postcode and mobile number. The card form is run by PayPal, but you don’t need a PayPal account. If you do have PayPal, that button is quicker.'],
@@ -238,7 +239,7 @@ for (const p of products) {
   </section>
   <section class="photos" aria-labelledby="photos">
     <div class="head"><h2 id="photos">At a glance</h2><div class="turn"><button type="button" aria-label="Earlier photos" aria-controls="strip">${arrow}</button><button type="button" aria-label="More photos" aria-controls="strip">${arrow}</button></div></div>
-    <ul id="strip" class="strip" tabindex="0" aria-label="Photos of ${called(p)}">${[0, 1, 2, 3, 4].map(n => `<li>${shot(p, n, '(max-width:640px) 84vw, (max-width:1240px) 50vw, 620px')}</li>`).join('')}</ul>
+    <ul id="strip" class="strip" tabindex="0" aria-label="Photos of ${called(p)}">${[0, ...shots[p.id].rest.keys()].map((_, n) => `<li>${shot(p, n, '(max-width:640px) 84vw, (max-width:1240px) 50vw, 620px')}</li>`).join('')}</ul>
   </section>
   <section class="look" data-id="${p.id}" aria-labelledby="look">
     <div class="head"><h2 id="look">Look inside</h2><p>These are real pictures of the ${p.id === 'cafe-menu' ? 'menu maker' : 'planner'}, filled in with its own example.</p></div>

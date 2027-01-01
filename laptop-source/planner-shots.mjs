@@ -14,7 +14,7 @@ const pages = {
   Study: ['today', 'week', 'subjects', 'cards', 'results', 'themes'], Wedding: ['plan', 'guests', 'money', 'seats', 'theday', 'themes'],
   Orders: ['orders', 'people', 'products', 'earnings', 'themes'], Social: ['plan', 'posts', 'library', 'results', 'themes'],
   'Cafe-Menu': ['menu', 'service', 'design', 'allergens', 'versions', 'themes'],
-  'Mintfold-One': ['home', 'calendar', 'habits', 'fitness', 'money', 'meals', 'travel', 'study', 'themes']
+  'Mintfold-One': ['home', 'calendar', 'habits', 'fitness', 'money', 'meals', 'travel', 'study', 'themes', 'sanctuary']
 }
 // The planners name four times of day. The shop's pictures use three of them.
 const when = {day: 'afternoon', sunset: 'sunset', night: 'night'}
@@ -57,8 +57,10 @@ async function one([name, file]) {
       await sharp(await p.screenshot({clip: {x: box.x, y, width: box.width, height: Math.min(box.width * 640 / 1140, 900 - y)}})).resize(2280, 1280).png().toFile(`${out}/${name}-tab${i + 1}.png`)
       continue
     }
-    await go(p, page); await top(p, afterHero, 14)
-    await p.evaluate(() => { document.querySelector('#main').style.minHeight = '1600px' }); await top(p, afterHero, 14)
+    // The scenery is the point of the Sanctuary page, so its picture shows that instead of what's under it.
+    const at = page === 'sanctuary' ? [['> .sanct'], 40] : [afterHero, 14]
+    await go(p, page); await top(p, ...at)
+    await p.evaluate(() => { document.querySelector('#main').style.minHeight = '1600px' }); await top(p, ...at)
     await shot(p, 'tab' + (i + 1), {clip: {x: 246, y: 0, width: 1140, height: 640}})
   }
   await p.context().close()
