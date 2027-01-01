@@ -4,6 +4,9 @@ const num = n => n.toLocaleString('en-GB', {maximumFractionDigits: 2})
 const cash = n => n.toLocaleString('en-GB', {style: 'currency', currency: 'GBP'})
 
 const demos = {
+  'mintfold-one': ['One linked day', 'Change one thing and the other parts follow.',
+    [['Workout (minutes)', 20, 0, 600, 1], ['Food shop (£)', 24.5], ['Saved for a trip (£)', 30], ['Revision session done', true]],
+    ([move, shop, trip, done]) => ['Movement today', num(move) + ' of 30 min', (shop > 60 ? cash(shop - 60) + ' over your £60 food budget' : cash(60 - shop) + ' left of your £60 food budget') + ' · Trip jar ' + cash(200 + trip) + ' · Study habit ' + (done ? 'ticked' : 'to do'), move / 30, shop > 60]],
   habits: ['Three runs a week', 'Tap the days you went. Missing one is fine.',
     [['Weekly target', 3, 1, 7, 1], ...['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d, i) => [d, i === 0 || i === 3])],
     ([goal, ...days]) => { const n = days.filter(Boolean).length; return ['Days done', n + ' of ' + goal, n >= goal ? 'Weekly target reached' : (goal - n) + ' more to reach your target', n / goal] }],

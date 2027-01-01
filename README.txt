@@ -1,4 +1,4 @@
-Mintfold North shop website (updated 28 December 2026). NOT LAUNCHED. There is a preview at
+Mintfold North shop website (updated 1 January 2027). The owner said yes to launching on 1 January 2027; HANDOVER.md says if it is live. The preview is at
 https://gojo-code-suu.github.io/mintfold-shop/ that anyone with the link can open. Search engines are asked not to list it.
 
 Open index.html to look at it. Nothing to install.
@@ -7,7 +7,7 @@ This folder is the only copy to work in. Save changes to GitHub from here: githu
 Every push to main updates the preview.
 
 index.html          the front page. Edit by hand, except the parts marked "made by the build".
-planner pages       habit-tracker.html and the other ten, terms.html, privacy.html, 404.html, robots.txt,
+planner pages       mintfold-one.html and the other eleven, terms.html, privacy.html, 404.html, robots.txt,
                     site.webmanifest and _headers. Made by mintfold-shop-build.js, so edit that file, not these.
 products.js         names, prices, page names, Payhip keys, descriptions and search words. Change prices here AND on Payhip.
 demos.js            the working samples
@@ -22,9 +22,8 @@ lenis.js            smooth mouse-wheel scrolling (Lenis, MIT License)
 shop.css            the look
 img                 pictures of the planners on the 3D laptop (names with laptop or detail), img/screens for the laptop's screen,
                     img/props for the small 3D objects on phones and img/share for link previews.
-                    Made by laptop-source/look-2-pictures.mjs.
-                    img/ui has photos of the real planners, made by laptop-source/planner-shots.mjs.
-                    Run both again whenever the downloads change.
+                    img/ui has photos of the real planners. Whenever the downloads change, run laptop-source/planner-shots.mjs first
+                    (it makes img/ui, img/screens and the phones in img/props), then laptop-source/look-2-pictures.mjs.
 look-2              only sends people on to the same page of the shop. The owner shared links to it, so keep it. Made by the build.
 not used any more   desk.js, img/desk, stills.mjs, share.mjs and desk.src.js (the 3D desk of the version before), laptop-source/laptop.src.js,
                     and the older pictures in img (names with hero, glow, lid or collection). Kept on purpose.

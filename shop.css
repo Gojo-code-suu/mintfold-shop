@@ -80,12 +80,12 @@ h1{font-size:clamp(3.4rem,min(9.4vw,19svh),11rem);letter-spacing:-.035em;line-he
 #grid article{display:flex;flex-direction:column}
 .tile{display:grid;grid-template:100%/100%;height:clamp(290px,29vw,470px);border-radius:8px;background:linear-gradient(var(--from,#cfdad4),var(--to,#e2e9e5));overflow:hidden}
 /* Each planner's own colour, taken from its screens. */
-[data-id=habits]{--from:#cadaae;--to:#e1e9d0}[data-id=budget]{--from:#b8cbe6;--to:#dae4f0}[data-id=gym]{--from:#d6e59a;--to:#e7f0ca}[data-id=meals]{--from:#ecc8a5;--to:#f2e3d1}[data-id=trip]{--from:#a8d3e4;--to:#d5e8ef}[data-id=home]{--from:#aad8d1;--to:#d5eae6}[data-id=study]{--from:#c0bde4;--to:#dedef0}[data-id=wedding]{--from:#e8bec7;--to:#f0dfe2}[data-id=orders]{--from:#e1b7a2;--to:#eedcd1}[data-id=content]{--from:#d1bae6;--to:#e7ddf0}[data-id=cafe-menu]{--from:#e3d29d;--to:#eee7cc}
+[data-id=mintfold-one]{--from:#a9b7ea;--to:#d9dff5}[data-id=habits]{--from:#cadaae;--to:#e1e9d0}[data-id=budget]{--from:#b8cbe6;--to:#dae4f0}[data-id=gym]{--from:#d6e59a;--to:#e7f0ca}[data-id=meals]{--from:#ecc8a5;--to:#f2e3d1}[data-id=trip]{--from:#a8d3e4;--to:#d5e8ef}[data-id=home]{--from:#aad8d1;--to:#d5eae6}[data-id=study]{--from:#c0bde4;--to:#dedef0}[data-id=wedding]{--from:#e8bec7;--to:#f0dfe2}[data-id=orders]{--from:#e1b7a2;--to:#eedcd1}[data-id=content]{--from:#d1bae6;--to:#e7ddf0}[data-id=cafe-menu]{--from:#e3d29d;--to:#eee7cc}
 .shelf{position:relative}
 .tile img{height:100%;width:100%;object-fit:contain;padding:14px;transform:perspective(900px) rotateY(calc(var(--x,0)*11deg)) rotateX(calc(var(--y,0)*-8deg)) translate(calc(var(--x,0)*9px),calc(var(--y,0)*7px)) scale(var(--big,1));transition:--big .5s cubic-bezier(.2,.7,.2,1)}
 @property --big{syntax:"<number>";inherits:false;initial-value:1}
 article:hover .tile img{--big:1.06}
-#grid.all article:first-child{grid-column:span 2}
+#grid.all article:first-child{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}#grid.all article:first-child .shelf{flex:1}#grid.all article:first-child .tile{height:100%;min-height:0}
 #grid.all article:first-child .tile{background:radial-gradient(70% 90% at 50% 45%,#1d6b53,#0d3f31)}
 .name{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:18px 0 8px}
 .name a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s var(--ease)}
@@ -273,7 +273,8 @@ html.lenis{height:auto;scroll-behavior:auto}
   h1{font-size:clamp(5rem,16vw,9rem)}
 
   #grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{height:42vw}
-  #grid.all article:first-child .tile{height:56vw}
+  #grid.all article:first-child{grid-row:auto}#grid.all article:first-child .tile{height:56vw}
+  #grid.all article:last-child{grid-column:1/-1}#grid.all article:last-child .tile{height:50vw}
   .top{grid-template:"intro" "panel" "about" "pay"/minmax(0,1fr)}.intro h1{margin-bottom:10px}.intro{margin-bottom:12px}
   .trybox,.questions{grid-template-columns:minmax(0,1fr)}
   #picks{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gut)*-1);padding:4px var(--gut)}#picks button{flex:none;min-height:48px}
@@ -302,7 +303,7 @@ html.lenis{height:auto;scroll-behavior:auto}
   #groups{width:auto;flex:0 0 calc(100% + 2*var(--gut));flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gut)*-1);padding:4px var(--gut)}.sort{width:150px}#groups button{flex:none}
   #grid{gap:34px 12px}
   .tile{height:46vw}#grid.all article:first-child .tile{height:74vw}.row .buy{max-width:none}
-  /* Two planners in a row. The first one has the full width. */
+  /* Two planners in a row. The first and last have the full width. */
   #grid article:not(.all article:first-child) :is(.name,.row){flex-direction:column;align-items:stretch;gap:6px}#grid article:not(.all article:first-child) p{font-size:.92rem;line-height:1.4}#grid article:not(.all article:first-child) .btn{min-height:46px;padding:0 10px;flex:none}#grid article:not(.all article:first-child) h3{font-size:1.55rem}#grid article:not(.all article:first-child) .name b{font-size:1.35rem}#grid article:not(.all article:first-child) .tile img{padding:4px}
   #grid article:not(.all article:first-child) .heart{width:44px;height:44px;right:4px;top:4px;padding:11px;background:none;box-shadow:none}
   .panel,.top .panel{min-height:0;padding:44vw 10px 10px}.panel>picture img{left:-18%;top:-3%;width:136%}
@@ -351,3 +352,4 @@ html.lenis{height:auto;scroll-behavior:auto}
 }
 /* The laptops fill more of their cards. */
 @media(min-width:641px){#grid,.cards{--big:1.16}article:hover .tile img{--big:1.23}#grid.all article:first-child .tile img{--big:1.3}#grid.all article:first-child:hover .tile img{--big:1.37}.tile img{--big:1.16}}
+@media(min-width:961px){#grid.all article:first-child .tile img{--big:1.1}#grid.all article:first-child:hover .tile img{--big:1.14}}

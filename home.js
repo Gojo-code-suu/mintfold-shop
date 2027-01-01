@@ -7,6 +7,9 @@ function change(kind, update) {
   document.startViewTransition(update).finished.finally(() => root.classList.remove(kind))
 }
 
+// Mintfold One is a name of its own, so it has no "the".
+const called = (p, the = 'the') => p.theirs ? p.name : `${the} ${p.name}`
+
 // The planner cards are already in the page. Searching, filtering and sorting only hides and reorders them.
 const grid = $('#grid'), search = $('#search'), clear = $('.find button'), sort = $('.sort > button')
 const cards = new Map([...grid.children].map(el => [products.find(p => p.id === el.dataset.id), el]))
@@ -27,7 +30,7 @@ function draw(list) {
   showing = list
   for (const [p, el] of cards) el.hidden = !list.includes(p)
   grid.append(...list.map(p => cards.get(p)))
-  // With all 11 showing, the first one is double width so the rows end evenly.
+  // With all 12 showing, the first one is two wide and two tall so the rows end evenly.
   grid.classList.toggle('all', list.length === products.length)
   $('#groups').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', nameOf(b) === group))
   $('#none').hidden = list.length > 0
@@ -76,11 +79,11 @@ $('#picks').innerHTML = products.map(p => `<button type="button" data-id="${p.id
 function pick(p) {
   $('#picks').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === p.id))
   $('.picktext p').textContent = p.line
-  $('.picktext a span').textContent = `See the ${p.name}, ${price(p)}`
+  $('.picktext a span').textContent = `See ${called(p)}, ${price(p)}`
   $('.picktext a').href = p.page
   const panel = $('#trypanel')
   panel.className = 'panel'
-  panel.innerHTML = `<picture><source type="image/avif" srcset="img/${p.file}-laptop-small.avif 640w, img/${p.file}-laptop.avif 1600w" sizes="(max-width:640px) 136vw, (max-width:960px) 112vw, 78vw"><img src="img/${p.file}-laptop.webp" width="1100" height="880" alt="The ${p.name} open on a laptop" loading="lazy"></picture><div></div>`
+  panel.innerHTML = `<picture><source type="image/avif" srcset="img/${p.file}-laptop-small.avif 640w, img/${p.file}-laptop.avif 1600w" sizes="(max-width:640px) 136vw, (max-width:960px) 112vw, 78vw"><img src="img/${p.file}-laptop.webp" width="1100" height="880" alt="${called(p, 'The')} open on a laptop" loading="lazy"></picture><div></div>`
   mountDemo(panel.lastChild, p)
 }
 $('#picks').onclick = e => { const p = products.find(p => p.id === e.target.dataset.id); if (p) { change('picking', () => pick(p)); count('sample/' + p.id) } }
@@ -264,7 +267,7 @@ function setupShowroom() {
   function fetchModel(){
     if(navigator.connection?.saveData || !window.WebGL2RenderingContext) return document.dispatchEvent(new Event('laptop'))
     const file=document.createElement('script')
-    file.src='laptop.js?v=3d2'
+    file.src='laptop.js?v=3d3'
     file.onerror=()=>document.dispatchEvent(new Event('laptop'))
     document.body.append(file)
   }

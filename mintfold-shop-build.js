@@ -1,4 +1,4 @@
-// Makes the pages of the Mintfold North shop that share one layout: the 11 planner pages, terms, privacy,
+// Makes the pages of the Mintfold North shop that share one layout: the 12 planner pages, terms, privacy,
 // page not found, robots.txt, sitemap.xml, site.webmanifest and _headers. It also refreshes the marked parts of index.html.
 // Run it after changing products.js or this file:   node mintfold-shop-build.js
 // Do not edit the made pages by hand. The next run replaces them.
@@ -27,6 +27,8 @@ const read = name => fs.readFileSync(path.join(out, name), 'utf8')
 const demoHtml = new Function(read('moves.js').match(/const drawnCheck = .*/)[0] + '\n' + read('demos.js') + ';return demoHtml')()
 
 const contact = 'https://payhip.com/MintfoldNorth/contact'
+// The planner's name inside a sentence. Mintfold One is a name of its own, so it has no "the".
+const called = (p, the = 'the') => p.theirs ? p.name : `${the} ${p.name}`
 const price = p => '£' + p.price.toFixed(2)
 const buy = p => 'https://payhip.com/buy?link=' + p.key
 const json = x => `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, '\\u003c')}</script>\n`
@@ -40,18 +42,18 @@ const mailIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6h17
 // are in img/ui, made by laptop-source/planner-shots.mjs. Each has a small and a large AVIF file, and an older kind for
 // browsers that can't open AVIF. sizes tells the browser how wide the picture will be, so a phone only downloads the small one.
 const picture = ({name, set, old = 'webp', w, h, alt, sizes, now}) => `<picture><source type="image/avif" srcset="${set.map(([end, width]) => `img/${name}${end}.avif ${width}w`).join(', ')}" sizes="${sizes}"><img src="img/${name}.${old}" width="${w}" height="${h}" alt="${alt}" ${now ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}></picture>`
-const laptop = (p, sizes, more = {}) => picture({name: p.file + '-laptop', set: [['-small', 640], ['', 1600]], w: 1100, h: 880, alt: `The ${p.name} open on a laptop`, sizes, ...more})
-const tab = (p, i, sizes) => picture({name: `ui/${p.file}-tab${i + 1}`, set: [['-small', 640], ['', 1140], ['-large', 2280]], w: 1140, h: 640, sizes, alt: `The ${p.tabs[i][0]} page of the ${p.name}, filled in with an example`})
-const phone = (p, sizes) => `<span class="phonepic">${picture({name: `ui/${p.file}-phone-tab`, set: [['-small', 420], ['', 780]], w: 780, h: 1688, sizes, alt: `The ${p.name} on a phone`})}</span>`
+const laptop = (p, sizes, more = {}) => picture({name: p.file + '-laptop', set: [['-small', 640], ['', 1600]], w: 1100, h: 880, alt: `${called(p, 'The')} open on a laptop`, sizes, ...more})
+const tab = (p, i, sizes) => picture({name: `ui/${p.file}-tab${i + 1}`, set: [['-small', 640], ['', 1140], ['-large', 2280]], w: 1140, h: 640, sizes, alt: `The ${p.tabs[i][0]} page of ${called(p)}, filled in with an example`})
+const phone = (p, sizes) => `<span class="phonepic">${picture({name: `ui/${p.file}-phone-tab`, set: [['-small', 420], ['', 780]], w: 780, h: 1688, sizes, alt: `${called(p, 'The')} on a phone`})}</span>`
 
 // WHAT THE PLANNERS DO. Every page takes these sentences from here, so they only need changing once.
-// Checked on 28 December 2026 against the 11 Edition 4 files, in Chrome at computer and phone size.
+// Checked on 1 January 2027 against the 11 Edition 9 files and Mintfold One, in Chrome at computer and phone size.
 const facts = {
   works: 'Best on a computer, in Chrome, Edge or Firefox. The layout changes to fit a phone.',
   saves: 'By itself, in the browser you use. Download a backup from Settings now and then, because clearing your browser’s data clears your entries.',
   move: 'In Settings, save a copy with your entries and send that file to your other device. Devices don’t update each other.',
   phone: 'On Android, open it with Chrome from the Files app. On an iPhone or iPad, Safari can’t open a saved planner, so you’d need another app that runs web page files.',
-  get: 'A ZIP file with the planner and a short guide. There’s a filled-in example to look at. It works offline and it’s yours to keep.'
+  get: 'A ZIP file with the planner and a short guide, and a PDF guide for phones. There’s a filled-in example to look at. It works offline and it’s yours to keep.'
 }
 const index = fs.readFileSync(path.join(out, 'index.html'), 'utf8')
 // Splits a heading so its words can rise one after another.
@@ -79,8 +81,8 @@ ${noindex || !SITE ? `<meta name="robots" content="noindex${SITE ? '' : ', nofol
 <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 ${icons}`
 const home = {title: 'Mintfold North: digital planners you buy once', page: '', image: 'shop',
-  description: '11 digital planners and templates from £2.99, best on a computer. Try a working sample of each one free, pay once and download. No subscription.',
-  alt: 'A green laptop showing the Mintfold North Habit Tracker'}
+  description: '12 digital planners and templates from £2.99, best on a computer. Try a working sample of each one free, pay once and download. No subscription.',
+  alt: 'A green laptop showing Mintfold One'}
 
 const footer = `<footer data-tone="dark">
   <p class="big">Mintfold North</p>
@@ -132,9 +134,9 @@ const layout = ({head, body, tone, scripts = ''}) => `<!DOCTYPE html>
 <meta charset="utf-8">
 ${head}<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fcfaf5">
-<script src="theme.js?v=3d2"></script>
-<link rel="stylesheet" href="shop.css?v=3d2">
-<link rel="stylesheet" href="theme.css?v=3d2">
+<script src="theme.js?v=3d3"></script>
+<link rel="stylesheet" href="shop.css?v=3d3">
+<link rel="stylesheet" href="theme.css?v=3d3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
@@ -143,7 +145,7 @@ ${body}
 ${footer}
 ${scripts}<script src="lenis.js"></script>
 <script src="moves.js"></script>
-<script src="shop.js?v=3d2"></script>
+<script src="shop.js?v=3d3"></script>
 <script src="choices.js"></script>
 </body>
 </html>
@@ -158,11 +160,14 @@ const card = (p, sizes, shop) => `<article data-id="${p.id}">
     </article>`
 const question = (q, a) => `<details><summary>${q}</summary><p>${a}</p></details>`
 // The questions people ask before paying. The first four are also on every planner's own page.
+const one = products.find(p => p.theirs), sum = one.theirs.reduce((t, id) => t + products.find(p => p.id === id).price, 0)
 const questions = [
   ['Will it work on my phone?', `Choose it for a computer first. The same file changes its layout to fit a phone, but we’ve only checked that on a computer, not on a real phone. ${facts.phone}`],
   ['How does it save?', `${facts.saves} Nothing you type is sent to us, and private or incognito windows don’t keep it.`],
   ['Can I move it to another device?', `Yes. ${facts.move}`],
   ['I have an earlier version. Can I keep my entries?', 'Yes. Keep the old file until you’ve checked everything is there. Open the new planner in the same browser and it offers to bring in the entries it finds. If it finds none, use a backup from the old planner.'],
+  ['Should I get Mintfold One or a single planner?', `If you only need one or two planners, buy those. Mintfold One costs ${price(one)} and has habits, gym, budget, meals, travel and study in one file, where they update each other. The six bought separately come to £${sum.toFixed(2)}. You can bring your entries into Mintfold One later.`],
+  ['Can I change how it looks?', 'Yes. Each planner has five themes made for it, plus six classic ones. Mintfold One has 40. Changing the theme never changes your entries.'],
   ['Do I need an account?', 'No. You type an email address so your receipt and download link can reach you. Payhip runs the payment page, and you can ignore its “Log in” link.'],
   ['Can I get a refund?', 'Not for a change of mind once your download has started, so try the free sample first. You’ll tick a box to agree to this before you pay. If a file is faulty or isn’t what we described, we’ll fix it, replace it or give your money back. <a href="terms.html#cancel">Read the refund rules</a>'],
   ['What does paying by card ask for?', 'Your card details, name, postcode and mobile number. The card form is run by PayPal, but you don’t need a PayPal account. If you do have PayPal, that button is quicker.'],
@@ -178,11 +183,12 @@ const buying = (open = start) => `<ol class="steps">
 
 for (const p of products) {
   const group = p.group.toLowerCase()
-  // Three others to look at: the same group first, then the ones that follow in the list.
+  // Three others to look at: the bundle this planner is part of, then the same group, then the ones that follow in the list.
   const next = [...products.slice(products.indexOf(p) + 1), ...products.slice(0, products.indexOf(p))]
-  const more = [...next.filter(x => x.group === p.group), ...next.filter(x => x.group !== p.group)].slice(0, 3)
+  const near = x => p.theirs?.includes(x.id) ? 4 : x.theirs ? (x.theirs.includes(p.id) ? 0 : 3) : x.group === p.group ? 1 : 2
+  const more = next.sort((a, b) => near(a) - near(b)).slice(0, 3)
   const description = `${p.line} Try a working sample free, then download it for ${price(p)}. Best on a computer.`
-  const alt = `The ${p.name} open on a laptop`
+  const alt = `${called(p, 'The')} open on a laptop`
   write(p.page, layout({
     head: meta({title: `${p.title} | Mintfold North`, description, page: p.page, image: p.id, alt}) + json({
       '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.about, category: 'Digital planner', sku: p.key,
@@ -225,14 +231,14 @@ for (const p of products) {
   <section class="more">
     <div class="head"><h2>You might also like</h2></div>
     <div class="cards">${more.map(x => card(x, '(max-width:640px) 100vw, (max-width:960px) 50vw, 33vw')).join('')}</div>
-    <a class="seeall" href="index.html#planners"><span class="stack" aria-hidden="true">${more.map(x => `<i>${laptop(x, '310px').replace(/alt="[^"]*"/, 'alt=""')}</i>`).join('')}</span><b>See all 11 planners</b>${arrow}</a>
+    <a class="seeall" href="index.html#planners"><span class="stack" aria-hidden="true">${more.map(x => `<i>${laptop(x, '310px').replace(/alt="[^"]*"/, 'alt=""')}</i>`).join('')}</span><b>See all 12 planners</b>${arrow}</a>
   </section>
 </main>`,
     scripts: '<script src="products.js"></script>\n<script src="demos.js"></script>\n'
   }))
 }
 
-const legal = ({page, title, description, body, updated = '28 December 2026'}) => write(page, layout({
+const legal = ({page, title, description, body, updated = '1 January 2027'}) => write(page, layout({
   head: meta({title: `${title} | Mintfold North`, description, page, image: 'shop', alt: home.alt}),
   body: `<main id="main" class="words" data-tone="light">
   ${crumbs([['Home', 'index.html'], [title]])}
@@ -250,7 +256,7 @@ legal({page: 'terms.html', title: 'Terms',
   <h2>Who you’re buying from</h2>
   <p>${TRADER ? TRADER + '. ' : ''}Mintfold North is a small UK shop selling digital planners and templates. The quickest way to reach us is to <a href="${contact}">send a message</a>. We reply within 2 working days.</p>
   <h2>What you get</h2>
-  <p>A ZIP file to download. Nothing is posted to you. Ten of the products are planners and one is a menu maker, and they all open in a web browser. They need an up-to-date Chrome, Edge or Firefox that runs downloaded web pages and allows downloads. They’re best on a computer. The layout fits a phone too, but Safari on an iPhone or iPad can’t open a saved planner. Each product’s page lists what’s inside, and you can try a sample before you buy.</p>
+  <p>A ZIP file and a PDF phone guide to download. Nothing is posted to you. Eleven of the products are planners and one is a menu maker, and they all open in a web browser. They need an up-to-date Chrome, Edge or Firefox that runs downloaded web pages and allows downloads. They’re best on a computer. The layout fits a phone too, but Safari on an iPhone or iPad can’t open a saved planner. Each product’s page lists what’s inside, and you can try a sample before you buy.</p>
   <p>Photos inside the planners are AI-generated. The names, figures and bookings in our pictures and samples are examples.</p>
   <h2>Price and payment</h2>
   <p>Prices are in pounds and you pay once. There’s no subscription. Payhip runs the payment page, and it shows the full total, including any tax, before you pay. Your order is agreed when Payhip confirms your payment.</p>
@@ -274,7 +280,7 @@ legal({page: 'terms.html', title: 'Terms',
   <p><a href="${contact}">Tell us</a> first and we’ll try to put it right. These terms follow the law of England and Wales. If you live in Scotland or Northern Ireland, you can also use the courts there. If you live in another country, you keep the consumer rights you have there.</p>
   <p>If we change this page, the version you bought under is the one that counts for that order.</p>`})
 
-legal({page: 'privacy.html', title: 'Privacy', updated: '28 December 2026',
+legal({page: 'privacy.html', title: 'Privacy', updated: '1 January 2027',
   description: 'What Mintfold North knows about you when you visit this shop, buy a planner or send a message, and how to ask for it to be deleted.',
   body: `  <p class="lead">This website sets no cookies and shows no adverts. We see your details only if you buy something or write to us.</p>
   <h2>Who we are</h2>
@@ -301,10 +307,10 @@ legal({page: 'privacy.html', title: 'Privacy', updated: '28 December 2026',
 
 // Hosts show this page at any address, however deep, so once live its links must start from the top of the site.
 const lost = layout({
-  head: meta({title: 'Page not found | Mintfold North', description: 'That page isn’t here. See all 11 Mintfold North planners instead.', page: '404.html', image: 'shop', alt: home.alt, noindex: true}),
+  head: meta({title: 'Page not found | Mintfold North', description: 'That page isn’t here. See all 12 Mintfold North planners instead.', page: '404.html', image: 'shop', alt: home.alt, noindex: true}),
   body: `<main id="main" class="lost" data-tone="light">
   ${laptop(products[0], '130vw', {now: true, alt: ''})}
-  <div class="say"><h1 class="rise">${words('This page isn’t here.')}</h1><p>The address may have changed, or have a typo in it. All 11 planners are still in the shop.</p><a class="btn main" href="index.html#planners">See the planners</a></div>
+  <div class="say"><h1 class="rise">${words('This page isn’t here.')}</h1><p>The address may have changed, or have a typo in it. All 12 planners are still in the shop.</p><a class="btn main" href="index.html#planners">See the planners</a></div>
 </main>`
 })
 // Before launch that top is the preview's address: gojo-code-suu.github.io/mintfold-shop/
